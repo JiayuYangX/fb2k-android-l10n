@@ -777,7 +777,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Track"
-msgstr ""
+msgstr "音轨"
 
 #: elf:0x1e014f
 #. refs=1
@@ -819,7 +819,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "New Playlist"
-msgstr ""
+msgstr "新建播放列表"
 
 #: elf:0x1e0277
 #. refs=1
@@ -6903,7 +6903,7 @@ msgstr "监视音乐文件夹的变动"
 #. refs=1
 msgctxt "elf"
 msgid "No album art picture"
-msgstr ""
+msgstr "无专辑封面"
 
 #: elf:0x1f372e
 #. refs=1
@@ -11439,7 +11439,7 @@ msgstr "设置"
 #. refs=1
 msgctxt "elf"
 msgid "Duplicate"
-msgstr "复制副本"
+msgstr "复制"
 
 #: elf:0x2025a5
 #. refs=1
@@ -12567,7 +12567,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "License & Credits"
-msgstr ""
+msgstr "许可与致谢"
 
 #: elf:0x2062fe
 #. refs=1
@@ -12675,7 +12675,7 @@ msgstr "变速"
 #. refs=1
 msgctxt "elf"
 msgid "Gain"
-msgstr ""
+msgstr "增益"
 
 #: elf:0x206685
 #. refs=1
@@ -13773,7 +13773,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Crossfeed"
-msgstr ""
+msgstr "交叉反馈"
 
 #: elf:0x209fe3
 #. refs=1
@@ -14805,7 +14805,7 @@ msgstr "按日期排序专辑"
 #. refs=1
 msgctxt "elf"
 msgid "UPnP streaming settings"
-msgstr ""
+msgstr "UPnP 串流设置"
 
 #: elf:0x20d546
 #. refs=1
@@ -16407,7 +16407,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Forum"
-msgstr ""
+msgstr "论坛"
 
 #: elf:0x2130bb
 #. refs=1
@@ -17073,7 +17073,7 @@ msgstr "索引 CUE 表"
 #. refs=7
 msgctxt "elf"
 msgid "ReplayGain"
-msgstr ""
+msgstr "播放增益"
 
 #: elf:0x215282
 #. refs=1
@@ -18069,7 +18069,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Web Site"
-msgstr ""
+msgstr "网站"
 
 #: elf:0x218b7c
 #. refs=1
@@ -21237,7 +21237,7 @@ msgstr ""
 #: layout:fragment_picktracks.xml
 msgctxt "layout"
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: layout:fragment_picktracks.xml
 msgctxt "layout"
@@ -21257,12 +21257,12 @@ msgstr ""
 #: layout:fragment_playback.xml
 msgctxt "layout"
 msgid "Album"
-msgstr ""
+msgstr "专辑"
 
 #: layout:fragment_playback.xml
 msgctxt "layout"
 msgid "Track"
-msgstr ""
+msgstr "音轨"
 
 #: layout:fragment_playback.xml
 msgctxt "layout"
@@ -22047,7 +22047,7 @@ msgstr "重新扫描"
 #: smali:PrefsLibraryAdapter
 msgctxt "smali"
 msgid "Forget"
-msgstr ""
+msgstr "忘记"
 
 #: smali:PrefsLibraryAdapter
 msgctxt "smali"
@@ -22496,3 +22496,11 @@ msgstr "重置"
 msgctxt "smali"
 msgid "OK"
 msgstr "确定"
+
+msgctxt "layout"
+msgid "OK"
+msgstr "确定"
+
+msgctxt "smali"
+msgid "DSP : "
+msgstr "DSP："

@@ -175,7 +175,7 @@ def scan_layout(tree):
         txt = open(path, encoding='utf-8').read()
         for m in TEXT_RE.finditer(txt):
             val = m.group(1)
-            if len(val) < 3 or len(val) > 90:
+            if len(val) < 2 or len(val) > 90:
                 continue
             out.append(po.Entry(ctxt='layout', msgid=val,
                                 refs=['layout:%s' % name]))
