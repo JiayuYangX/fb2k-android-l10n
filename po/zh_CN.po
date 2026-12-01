@@ -99,13 +99,13 @@ msgstr "音频"
 #. refs=1
 msgctxt "elf"
 msgid "Prompt for file access permissions"
-msgstr ""
+msgstr "请求文件访问权限"
 
 #: elf:0x1de12c
 #. refs=1
 msgctxt "elf"
 msgid "Remote indexing threads"
-msgstr ""
+msgstr "远程索引线程数"
 
 #: elf:0x1de15d
 #. refs=1
@@ -123,7 +123,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Browse for skin file..."
-msgstr ""
+msgstr "浏览皮肤文件…"
 
 #: elf:0x1de1c4
 #. refs=2
@@ -171,7 +171,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Convert mono to stereo"
-msgstr ""
+msgstr "单声道转立体声"
 
 #: elf:0x1de3da
 #. refs=1
@@ -657,19 +657,19 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder browsing: show album art"
-msgstr ""
+msgstr "文件夹浏览：显示专辑封面"
 
 #: elf:0x1dfe49
 #. refs=1
 msgctxt "elf"
 msgid "Hide duplicate tracks"
-msgstr ""
+msgstr "隐藏重复曲目"
 
 #: elf:0x1dfe5f
 #. refs=1
 msgctxt "elf"
 msgid "Album grid view"
-msgstr ""
+msgstr "专辑网格视图"
 
 #: elf:0x1dfe6f
 #. refs=1
@@ -747,7 +747,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Downmix channels to stereo"
-msgstr ""
+msgstr "声道混合为立体声"
 
 #: elf:0x1e0037
 #. refs=1
@@ -759,7 +759,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Reverb"
-msgstr ""
+msgstr "混响"
 
 #: elf:0x1e00f1
 #. refs=1
@@ -1419,7 +1419,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Sample rate (Hz)"
-msgstr ""
+msgstr "采样率 (Hz)"
 
 #: elf:0x1e1edd
 #. refs=1
@@ -1443,7 +1443,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Channels"
-msgstr ""
+msgstr "声道"
 
 #: elf:0x1e2082
 #. refs=1
@@ -1977,13 +1977,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Main Screen"
-msgstr ""
+msgstr "主界面"
 
 #: elf:0x1e412f
 #. refs=1
 msgctxt "elf"
 msgid "Preamp without ReplayGain"
-msgstr ""
+msgstr "无回放增益时的前置放大"
 
 #: elf:0x1e4156
 #. refs=1
@@ -2559,13 +2559,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Library"
-msgstr ""
+msgstr "媒体库"
 
 #: elf:0x1e6144
 #. refs=1
 msgctxt "elf"
 msgid "Loop emulated game music files indefinitely"
-msgstr ""
+msgstr "模拟游戏音乐文件无限循环"
 
 #: elf:0x1e6170
 #. refs=4
@@ -3207,13 +3207,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Skinned playback screen"
-msgstr ""
+msgstr "使用皮肤的播放界面"
 
 #: elf:0x1e7ee3
 #. refs=1
 msgctxt "elf"
 msgid "Allow untrusted HTTPS sources"
-msgstr ""
+msgstr "允许不受信任的 HTTPS 来源"
 
 #: elf:0x1e7f18
 #. refs=1
@@ -3279,7 +3279,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Skip Silence"
-msgstr ""
+msgstr "跳过静音"
 
 #: elf:0x1e82a0
 #. refs=1
@@ -3297,7 +3297,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Quality"
-msgstr ""
+msgstr "音质"
 
 #: elf:0x1e8304
 #. refs=1
@@ -3339,7 +3339,7 @@ msgstr ""
 #. refs=5
 msgctxt "elf"
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #: elf:0x1e83b3
 #. refs=1
@@ -3885,7 +3885,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Downmix channels to mono"
-msgstr ""
+msgstr "声道混合为单声道"
 
 #: elf:0x1e9e02
 #. refs=1
@@ -3897,7 +3897,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Playback Rate Shift"
-msgstr ""
+msgstr "播放速率调整"
 
 #: elf:0x1e9e99
 #. refs=1
@@ -4431,7 +4431,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Split multi-artists by \"feat.\" etc"
-msgstr ""
+msgstr "按 \"feat.\" 等拆分多位艺术家"
 
 #: elf:0x1ebaff
 #. refs=2
@@ -4479,7 +4479,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Resampler (Speex)"
-msgstr ""
+msgstr "重采样器 (Speex)"
 
 #: elf:0x1ebca2
 #. refs=1
@@ -5049,7 +5049,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Network Folders"
-msgstr ""
+msgstr "网络文件夹"
 
 #: elf:0x1eda97
 #. refs=1
@@ -5109,13 +5109,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Restrict mask"
-msgstr ""
+msgstr "限制掩码"
 
 #: elf:0x1edbc1
 #. refs=1
 msgctxt "elf"
 msgid "Local library"
-msgstr ""
+msgstr "本地媒体库"
 
 #: elf:0x1edc0e
 #. refs=2
@@ -5745,7 +5745,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Meier Crossfeed"
-msgstr ""
+msgstr "Meier 交叉馈送"
 
 #: elf:0x1efe17
 #. refs=1
@@ -6849,7 +6849,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Random"
-msgstr ""
+msgstr "随机"
 
 #: elf:0x1f35b9
 #. refs=1
@@ -6879,25 +6879,25 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Tweaks"
-msgstr ""
+msgstr "调整"
 
 #: elf:0x1f3604
 #. refs=1
 msgctxt "elf"
 msgid "Show back buttons"
-msgstr ""
+msgstr "显示返回按钮"
 
 #: elf:0x1f3616
 #. refs=1
 msgctxt "elf"
 msgid "Show album art in notification / lockscreen"
-msgstr ""
+msgstr "在通知/锁屏显示专辑封面"
 
 #: elf:0x1f3642
 #. refs=1
 msgctxt "elf"
 msgid "Monitor music folders for changes"
-msgstr ""
+msgstr "监视音乐文件夹的变动"
 
 #: elf:0x1f3679
 #. refs=1
@@ -7539,7 +7539,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Use system black/white theme colors"
-msgstr ""
+msgstr "使用系统黑/白主题配色"
 
 #: elf:0x1f5647
 #. refs=1
@@ -7551,7 +7551,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Scroll playlist to playing item"
-msgstr ""
+msgstr "滚动播放列表到正在播放的曲目"
 
 #: elf:0x1f56a7
 #. refs=2
@@ -7611,7 +7611,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Audio-Stretch"
-msgstr ""
+msgstr "音频伸缩"
 
 #: elf:0x1f5877
 #. refs=1
@@ -8079,37 +8079,37 @@ msgstr "缓冲区长度"
 #. refs=1
 msgctxt "elf"
 msgid "UPnP/DLNA find tracks scan depth"
-msgstr ""
+msgstr "UPnP/DLNA 查找曲目的扫描深度"
 
 #: elf:0x1f74e8
 #. refs=1
 msgctxt "elf"
 msgid "Use system file/folder picker"
-msgstr ""
+msgstr "使用系统文件/文件夹选择器"
 
 #: elf:0x1f7506
 #. refs=1
 msgctxt "elf"
 msgid "Exclude other media in folders containing cuesheets"
-msgstr ""
+msgstr "含 CUE 表的文件夹中排除其他媒体"
 
 #: elf:0x1f753a
 #. refs=1
 msgctxt "elf"
 msgid "Media Servers: discover SMB"
-msgstr ""
+msgstr "媒体服务器：发现 SMB"
 
 #: elf:0x1f7556
 #. refs=1
 msgctxt "elf"
 msgid "Cache images"
-msgstr ""
+msgstr "缓存图片"
 
 #: elf:0x1f7598
 #. refs=1
 msgctxt "elf"
 msgid "Name"
-msgstr ""
+msgstr "名称"
 
 #: elf:0x1f759d
 #. refs=1
@@ -8457,7 +8457,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Black"
-msgstr ""
+msgstr "黑色"
 
 #: elf:0x1f85ae
 #. refs=1
@@ -8967,7 +8967,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "White"
-msgstr ""
+msgstr "白色"
 
 #: elf:0x1fa355
 #. refs=1
@@ -9027,7 +9027,7 @@ msgstr ""
 #. refs=7
 msgctxt "elf"
 msgid "Echo"
-msgstr ""
+msgstr "回声"
 
 #: elf:0x1fa848
 #. refs=2
@@ -9099,7 +9099,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Decoding speed test"
-msgstr ""
+msgstr "解码速度测试"
 
 #: elf:0x1faeb6
 #. refs=1
@@ -9135,13 +9135,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: last active view"
-msgstr ""
+msgstr "上下文菜单：上次的视图"
 
 #: elf:0x1fafd5
 #. refs=1
 msgctxt "elf"
 msgid "Download"
-msgstr ""
+msgstr "下载"
 
 #: elf:0x1fafde
 #. refs=1
@@ -9219,13 +9219,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Exclude mask"
-msgstr ""
+msgstr "排除掩码"
 
 #: elf:0x1fb173
 #. refs=1
 msgctxt "elf"
 msgid "User Skins"
-msgstr ""
+msgstr "用户皮肤"
 
 #: elf:0x1fb1f0
 #. refs=2
@@ -9681,7 +9681,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Create a new playlist"
-msgstr ""
+msgstr "新建播放列表"
 
 #: elf:0x1fccb6
 #. refs=2
@@ -10299,7 +10299,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Edit icon URL"
-msgstr ""
+msgstr "编辑图标地址"
 
 #: elf:0x1fe9cb
 #. refs=1
@@ -10323,7 +10323,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Play location..."
-msgstr ""
+msgstr "播放位置…"
 
 #: elf:0x1fea5d
 #. refs=1
@@ -10905,19 +10905,19 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "About"
-msgstr ""
+msgstr "关于"
 
 #: elf:0x200b05
 #. refs=1
 msgctxt "elf"
 msgid "Start playback when plugging headphones"
-msgstr ""
+msgstr "插入耳机时开始播放"
 
 #: elf:0x200b2d
 #. refs=1
 msgctxt "elf"
 msgid "Show playback screen upon selecting track to play"
-msgstr ""
+msgstr "选择要播放的曲目时显示播放界面"
 
 #: elf:0x200b5f
 #. refs=2
@@ -11439,7 +11439,7 @@ msgstr "设置"
 #. refs=1
 msgctxt "elf"
 msgid "Duplicate"
-msgstr ""
+msgstr "复制副本"
 
 #: elf:0x2025a5
 #. refs=1
@@ -11475,7 +11475,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Search: asymmetric matching"
-msgstr ""
+msgstr "搜索：非对称匹配"
 
 #: elf:0x2026b3
 #. refs=3
@@ -11535,7 +11535,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Crossfader"
-msgstr ""
+msgstr "交叉淡化"
 
 #: elf:0x2028e4
 #. refs=1
@@ -12147,13 +12147,13 @@ msgstr "顺序"
 #. refs=1
 msgctxt "elf"
 msgid "Enable UPnP remote control"
-msgstr ""
+msgstr "启用 UPnP 远程控制"
 
 #: elf:0x204632
 #. refs=1
 msgctxt "elf"
 msgid "Preamp with ReplayGain"
-msgstr ""
+msgstr "有回放增益时的前置放大"
 
 #: elf:0x204649
 #. refs=1
@@ -12573,7 +12573,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu"
-msgstr ""
+msgstr "上下文菜单"
 
 #: elf:0x20630b
 #. refs=1
@@ -12645,19 +12645,19 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show help buttons"
-msgstr ""
+msgstr "显示帮助按钮"
 
 #: elf:0x206471
 #. refs=1
 msgctxt "elf"
 msgid "Exclude folders with .nomedia from indexing"
-msgstr ""
+msgstr "索引时排除含 .nomedia 的文件夹"
 
 #: elf:0x20649d
 #. refs=1
 msgctxt "elf"
 msgid "Prompt to authorize new clients"
-msgstr ""
+msgstr "新客户端连接时请求授权"
 
 #: elf:0x20662c
 #. refs=1
@@ -12669,7 +12669,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Tempo Shift"
-msgstr ""
+msgstr "变速"
 
 #: elf:0x20667c
 #. refs=1
@@ -13137,7 +13137,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Edit radio URL"
-msgstr ""
+msgstr "编辑电台地址"
 
 #: elf:0x207ed4
 #. refs=1
@@ -13173,7 +13173,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Choose download format:"
-msgstr ""
+msgstr "选择下载格式："
 
 #: elf:0x207fb0
 #. refs=2
@@ -13197,13 +13197,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder browsing: show non-audio files"
-msgstr ""
+msgstr "文件夹浏览：显示非音频文件"
 
 #: elf:0x208040
 #. refs=1
 msgctxt "elf"
 msgid "Show auto-detected storage devices in main page"
-msgstr ""
+msgstr "在主页面显示自动检测的存储设备"
 
 #: elf:0x208070
 #. refs=1
@@ -13221,13 +13221,13 @@ msgstr "网络电台"
 #. refs=1
 msgctxt "elf"
 msgid "Media Servers: discover FTP"
-msgstr ""
+msgstr "媒体服务器：发现 FTP"
 
 #: elf:0x2080dc
 #. refs=1
 msgctxt "elf"
 msgid "Processing"
-msgstr ""
+msgstr "处理方式"
 
 #: elf:0x2080e7
 #. refs=2
@@ -13683,7 +13683,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Add new"
-msgstr ""
+msgstr "添加新的"
 
 #: elf:0x209cbc
 #. refs=1
@@ -13719,19 +13719,19 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show dimmed screen with system time instead of playback controls"
-msgstr ""
+msgstr "显示暗色屏幕并用系统时间替代播放控制"
 
 #: elf:0x209d8e
 #. refs=1
 msgctxt "elf"
 msgid "Use read-ahead for playing files over network"
-msgstr ""
+msgstr "网络文件使用预读"
 
 #: elf:0x209dd1
 #. refs=1
 msgctxt "elf"
 msgid "Default Skins"
-msgstr ""
+msgstr "默认皮肤"
 
 #: elf:0x209ddf
 #. refs=1
@@ -14199,7 +14199,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Enter new playlist name"
-msgstr ""
+msgstr "输入新的播放列表名称"
 
 #: elf:0x20b839
 #. refs=2
@@ -14331,7 +14331,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Remote Control"
-msgstr ""
+msgstr "远程控制"
 
 #: elf:0x20bc58
 #. refs=1
@@ -14799,7 +14799,7 @@ msgstr "控制台"
 #. refs=1
 msgctxt "elf"
 msgid "Sort albums by date"
-msgstr ""
+msgstr "按日期排序专辑"
 
 #: elf:0x20d52e
 #. refs=1
@@ -14961,7 +14961,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Decoding Speed Test"
-msgstr ""
+msgstr "解码速度测试"
 
 #: elf:0x20dc01
 #. refs=1
@@ -15363,19 +15363,19 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Display"
-msgstr ""
+msgstr "显示"
 
 #: elf:0x20f5e3
 #. refs=1
 msgctxt "elf"
 msgid "Show next track info in playback screen"
-msgstr ""
+msgstr "在播放界面显示下一首信息"
 
 #: elf:0x20f60b
 #. refs=1
 msgctxt "elf"
 msgid "Local folders"
-msgstr ""
+msgstr "本地文件夹"
 
 #: elf:0x20f619
 #. refs=2
@@ -15417,7 +15417,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Advanced Limiter"
-msgstr ""
+msgstr "高级限幅器"
 
 #: elf:0x20f85f
 #. refs=4
@@ -15843,7 +15843,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Extract disc number from album title"
-msgstr ""
+msgstr "从专辑名提取碟号"
 
 #: elf:0x211372
 #. refs=3
@@ -15927,7 +15927,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Pitch Shift"
-msgstr ""
+msgstr "变调"
 
 #: elf:0x211678
 #. refs=1
@@ -16527,7 +16527,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Resampler (ARDFTSRC)"
-msgstr ""
+msgstr "重采样器 (ARDFTSRC)"
 
 #: elf:0x213574
 #. refs=1
@@ -17055,19 +17055,19 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Treat files/folders with names starting with a dot as hidden"
-msgstr ""
+msgstr "以点开头的文件/文件夹视为隐藏"
 
 #: elf:0x2151db
 #. refs=1
 msgctxt "elf"
 msgid "Use read-ahead for playing local files"
-msgstr ""
+msgstr "本地文件使用预读"
 
 #: elf:0x215202
 #. refs=1
 msgctxt "elf"
 msgid "Index cuesheets"
-msgstr ""
+msgstr "索引 CUE 表"
 
 #: elf:0x215212
 #. refs=7
@@ -17079,7 +17079,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Add More"
-msgstr ""
+msgstr "添加更多"
 
 #: elf:0x2152f6
 #. refs=1
@@ -17127,13 +17127,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Reverse stereo channels"
-msgstr ""
+msgstr "反转立体声声道"
 
 #: elf:0x2154b9
 #. refs=1
 msgctxt "elf"
 msgid "Sample Rate"
-msgstr ""
+msgstr "采样率"
 
 #: elf:0x21554b
 #. refs=1
@@ -17145,7 +17145,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Play on..."
-msgstr ""
+msgstr "播放到…"
 
 #: elf:0x2155c0
 #. refs=4
@@ -17643,7 +17643,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Volume"
-msgstr ""
+msgstr "音量"
 
 #: elf:0x216ff0
 #. refs=3
@@ -18093,7 +18093,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: now playing"
-msgstr ""
+msgstr "上下文菜单：正在播放"
 
 #: elf:0x218bdf
 #. refs=1
@@ -18189,13 +18189,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Hard -6dB limiter"
-msgstr ""
+msgstr "硬限幅 -6dB"
 
 #: elf:0x218f49
 #. refs=1
 msgctxt "elf"
 msgid "Exclude rates"
-msgstr ""
+msgstr "排除的采样率"
 
 #: elf:0x218f63
 #. refs=1
@@ -18723,7 +18723,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Local network"
-msgstr ""
+msgstr "本地网络"
 
 #: elf:0x262aa4
 #. refs=1
@@ -19695,7 +19695,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Default"
-msgstr ""
+msgstr "默认"
 
 #: elf:0x2bc1a2
 #. refs=1
@@ -20001,7 +20001,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "(Unknown Album)"
-msgstr ""
+msgstr "（未知专辑）"
 
 #: elf:0x2c33d6
 #. refs=1
@@ -21147,7 +21147,7 @@ msgstr ""
 #: layout:downloader.xml
 msgctxt "layout"
 msgid "Download"
-msgstr ""
+msgstr "下载"
 
 #: layout:downloader.xml
 msgctxt "layout"
@@ -21557,12 +21557,12 @@ msgstr ""
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "Additional decoding (DTS etc)"
-msgstr ""
+msgstr "附加解码（DTS 等）"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "Preload file to memory"
-msgstr ""
+msgstr "预载文件到内存"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
@@ -21572,7 +21572,7 @@ msgstr ""
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "Decoding Speed Test"
-msgstr ""
+msgstr "解码速度测试"
 
 #: smali:BrowseItem
 msgctxt "smali"
@@ -22132,7 +22132,7 @@ msgstr ""
 #: smali:RadioBrowserDialog
 msgctxt "smali"
 msgid "Play on..."
-msgstr ""
+msgstr "播放到…"
 
 #: smali:RadioBrowserDialog
 msgctxt "smali"
@@ -22348,3 +22348,131 @@ msgstr "foobar2000 音乐文件夹"
 msgctxt "elf"
 msgid "Up"
 msgstr "上移"
+
+msgctxt "elf"
+msgid "Rename playlist"
+msgstr "重命名播放列表"
+
+msgctxt "elf"
+msgid "to:"
+msgstr "改为："
+
+msgctxt "elf"
+msgid "This playlist will be deleted"
+msgstr "此播放列表将被删除"
+
+msgctxt "elf"
+msgid "This removes only the playlist, not the songs present in the playlist."
+msgstr "只会移除播放列表，不会删除其中的歌曲。"
+
+msgctxt "elf"
+msgid "Continue?"
+msgstr "继续？"
+
+msgctxt "elf"
+msgid "Icon URL for:"
+msgstr "图标地址："
+
+msgctxt "smali"
+msgid "BEGIN DOWNLOAD"
+msgstr "开始下载"
+
+msgctxt "smali"
+msgid "foobar2000 music folder"
+msgstr "foobar2000 音乐文件夹"
+
+msgctxt "elf"
+msgid "Nowhere to search, library is empty"
+msgstr "没有可搜索的内容，媒体库为空"
+
+msgctxt "elf"
+msgid "Please add some music first."
+msgstr "请先添加一些音乐。"
+
+msgctxt "smali"
+msgid "Play location"
+msgstr "播放位置"
+
+msgctxt "smali"
+msgid "MEDIA FOLDERS"
+msgstr "媒体文件夹"
+
+msgctxt "smali"
+msgid "PLAYLIST FOLDERS"
+msgstr "播放列表文件夹"
+
+msgctxt "elf"
+msgid "Address"
+msgstr "地址"
+
+msgctxt "elf"
+msgid "Allowed"
+msgstr "允许的协议"
+
+msgctxt "elf"
+msgid "tempo"
+msgstr "速度"
+
+msgctxt "elf"
+msgid "fade duration"
+msgstr "淡入淡出时长"
+
+msgctxt "elf"
+msgid "delay"
+msgstr "延迟"
+
+msgctxt "elf"
+msgid "feedback"
+msgstr "反馈"
+
+msgctxt "elf"
+msgid "strength"
+msgstr "强度"
+
+msgctxt "elf"
+msgid "Playback rate"
+msgstr "播放速率"
+
+msgctxt "elf"
+msgid "minimum silence duration"
+msgstr "最短静音时长"
+
+msgctxt "elf"
+msgid "silence detection threshold"
+msgstr "静音检测阈值"
+
+msgctxt "elf"
+msgid "drytime"
+msgstr "干声时长"
+
+msgctxt "elf"
+msgid "wettime"
+msgstr "湿声时长"
+
+msgctxt "elf"
+msgid "dampness"
+msgstr "阻尼"
+
+msgctxt "elf"
+msgid "roomwidth"
+msgstr "房间宽度"
+
+msgctxt "elf"
+msgid "roomsize"
+msgstr "房间大小"
+
+msgctxt "elf"
+msgid "AUDIO"
+msgstr "音频"
+
+msgctxt "smali"
+msgid "Volume"
+msgstr "音量"
+
+msgctxt "elf"
+msgid "REPLAYGAIN"
+msgstr "播放增益"
+
+msgctxt "smali"
+msgid "Default"
+msgstr "默认"
