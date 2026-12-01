@@ -1,0 +1,146 @@
+"""Command line entry point: python -m fb2kl10n <command>."""
+import argparse
+import os
+import subprocess
+import sys
+
+from . import build as build_mod
+from . import device, po, scan, width
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def cmd_scan(a):
+    scan.scan(a.apk, a.lang, ROOT)
+
+
+def cmd_build(a):
+    build_mod.build(a.apk, a.lang, ROOT, out=a.out, keep_tree=a.keep_tree)
+
+
+def cmd_verify(a):
+    build_mod.verify(a.apk)
+    entries = po.load(os.path.join(ROOT, 'po', '%s.po' % a.lang))
+    bad = []
+    for e in entries:
+        if not e.msgstr:
+            continue
+        ok, budget, actual = width.check(e.msgid, e.msgstr)
+        if not ok:
+            bad.append((e, budget, actual))
+    if bad:
+        print('\n%d translations are wider than the English original '
+              '(may be clipped):' % len(bad))
+        for e, b, act in bad[:20]:
+            print('  %-40r %s -> %s  (%d > %d)' % (e.msgid, e.msgstr, e.ctxt, act, b))
+    return 0
+
+
+def cmd_preview(a):
+    entries = po.load(os.path.join(ROOT, 'po', '%s.po' % a.lang))
+    out = os.path.join(ROOT, 'build', 'preview.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    rows = []
+    for e in entries:
+        ok, budget, actual = width.check(e.msgid, e.msgstr) if e.msgstr else (True, 0, 0)
+        status = 'todo' if not e.msgstr else ('wide' if not ok else 'ok')
+        rows.append((e.ctxt, e.msgid, e.msgstr, status, budget, actual,
+                     ' '.join(e.refs)))
+    order = {'todo': 0, 'wide': 1, 'ok': 2}
+    rows.sort(key=lambda r: (order[r[3]], r[0], r[1]))
+    html = ['<!doctype html><meta charset="utf-8"><title>translation preview</title>',
+            '<style>body{font:14px/1.5 system-ui;margin:24px}table{border-collapse:collapse;width:100%}'
+            'th,td{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}'
+            '.todo{background:#fff4e5}.wide{background:#ffe8e8}.ok{color:#666}'
+            'code{color:#666;font-size:12px}</style>',
+            '<h1>%s</h1>' % a.lang,
+            '<p>%d entries, %d translated, %d pending</p>'
+            % (len(rows), sum(1 for r in rows if r[3] != 'todo'),
+               sum(1 for r in rows if r[3] == 'todo')),
+            '<table><tr><th>layer</th><th>English</th><th>translation</th>'
+            '<th>width</th><th>status</th><th>where</th></tr>']
+    for ctxt, en, zh, st, b, act, refs in rows:
+        html.append('<tr class="%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                    '<td>%s</td><td><code>%s</code></td></tr>'
+                    % (st, ctxt, _h(en), _h(zh), ('%d/%d' % (act, b)) if zh else '',
+                       st, _h(refs[:80])))
+    html.append('</table>')
+    open(out, 'w', encoding='utf-8').write('\n'.join(html))
+    print('wrote', out)
+
+
+def _h(s):
+    return (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def cmd_test(a):
+    serial = a.serial
+    devs = device.devices()
+    if not devs:
+        print('no device; run `adb connect 127.0.0.1:<port>` first')
+        return 1
+    device.install(a.apk, serial=serial or devs[0])
+    device.launch(serial=serial or devs[0])
+    shot = os.path.join(ROOT, 'build', 'screenshot.png')
+    device.screenshot(shot, serial=serial or devs[0])
+    bad = device.crashes(serial=serial or devs[0])
+    print('screenshot:', shot)
+    print('crashes:', len(bad))
+    for l in bad[:5]:
+        print('  ', l)
+    return 0 if not bad else 1
+
+
+def cmd_key(a):
+    ks = os.path.join(ROOT, 'keystore.p12')
+    if os.path.exists(ks):
+        print('keystore.p12 already exists - keep it, releases must share it')
+        return 0
+    keytool = 'keytool'
+    subprocess.run([keytool, '-genkeypair', '-keystore', ks, '-storetype', 'PKCS12',
+                    '-alias', 'fb2k', '-keyalg', 'RSA', '-keysize', '2048',
+                    '-validity', '10000', '-dname', 'CN=fb2k l10n',
+                    '-storepass', 'android', '-keypass', 'android'], check=True)
+    print('generated', ks, '- BACK THIS FILE UP, losing it forces users to reinstall')
+    return 0
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog='fb2kl10n')
+    sub = p.add_subparsers(dest='cmd', required=True)
+
+    s = sub.add_parser('scan', help='scan an APK and refresh po/<lang>.po')
+    s.add_argument('--apk', required=True)
+    s.add_argument('--lang', default='zh_CN')
+    s.set_defaults(func=cmd_scan)
+
+    b = sub.add_parser('build', help='produce a localized APK')
+    b.add_argument('--apk', required=True)
+    b.add_argument('--lang', default='zh_CN')
+    b.add_argument('-o', '--out')
+    b.add_argument('--keep-tree', action='store_true')
+    b.set_defaults(func=cmd_build)
+
+    v = sub.add_parser('verify', help='check the signature and translation widths')
+    v.add_argument('apk')
+    v.add_argument('--lang', default='zh_CN')
+    v.set_defaults(func=cmd_verify)
+
+    pv = sub.add_parser('preview', help='render build/preview.html')
+    pv.add_argument('--lang', default='zh_CN')
+    pv.set_defaults(func=cmd_preview)
+
+    t = sub.add_parser('test', help='install on the connected device and screenshot')
+    t.add_argument('apk')
+    t.add_argument('--serial')
+    t.set_defaults(func=cmd_test)
+
+    k = sub.add_parser('key', help='generate keystore.p12 (once)')
+    k.set_defaults(func=cmd_key)
+
+    a = p.parse_args(argv)
+    return a.func(a) or 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

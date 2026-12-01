@@ -1,0 +1,42 @@
+# 翻译数据
+
+`<lang>.po` 是这个项目**唯一的翻译真源**。其他格式（`values-zh-rCN/*.xml`、`.so` 补丁参数）
+都是构建时从 PO 现生成的，不要手改产物。
+
+## 加一门新语言
+
+```bash
+cp po/zh_CN.po po/ja.po
+# 清空 msgstr，或者用 Poedit 新建
+python -m fb2kl10n scan  --apk xxx.apk --lang ja
+python -m fb2kl10n build --apk xxx.apk --lang ja
+```
+
+不需要改代码，也不需要改仓库名。
+
+## 字段说明
+
+```po
+#: elf:0x1efa4e        ← 生成的位置注释，不要手改
+#. refs=3              ← 这条字符串被引用了多少次
+msgctxt "elf"          ← 层名：elf / arsc / layout / smali / skin
+msgid "Media Library"  ← 英文原文，跨版本匹配靠它
+msgstr "媒体库"         ← 你翻译的内容
+```
+
+- **`msgctxt` 只有层名，没有地址**，所以翻译能在版本间保留；
+- **`msgid` 变了就是新条目**，旧译文不会自动跟过来（见 `docs/upgrade.md`）；
+- 同一个英文在不同层可以有不同的译法（`elf` 和 `smali` 分开算）。
+
+## 工具
+
+- [Poedit](https://poedit.net/)：桌面编辑器，支持筛选"未翻译"
+- `python -m fb2kl10n preview`：生成 HTML 对照表，带宽度预警
+- `python -m fb2kl10n verify <apk>`：检查签名 + 译文是否比原文宽
+
+## 规则
+
+1. 译文**不要比原文宽**（中文常宽于英文，会被界面截断）
+2. 保留占位符：`%s`、`%d`、`%1$s` 必须原样保留
+3. 保留首尾空格：有些字符串靠空格拼接
+4. 术语统一看 `glossary.tsv`

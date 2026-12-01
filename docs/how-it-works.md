@@ -1,0 +1,91 @@
+# 原理：文案到底藏在哪里
+
+这份文档写给接手的人。看完你就知道为什么不能像普通 APK 那样改 `strings.xml`。
+
+## 1. 五个存放位置
+
+```
+lib/arm64-v8a/libfoobar2000.so   ← 主界面 90% 的文案
+resources.arsc                   ← 只有 43 条 string，其中 15 条是 app 自己的
+res/layout/*.xml                 ← 向导等少数界面的硬编码 android:text
+classes.dex                      ← 页面标题、列表分组标题
+res/*.fbskin                     ← 皮肤里的 "Not Playing" / "Next:"
+```
+
+## 2. `.so` 里的字面量怎么找、怎么改
+
+`.rodata` 里是以 NUL 结尾的 ASCII 字符串，但它们**没有索引表**，代码是这样取地址的：
+
+```asm
+adrp x0, page          ; 页基址
+add  x0, x0, #lo12     ; + 页内偏移 = 字符串地址
+```
+
+或者更常见的是：结构体初始化时放一个 8 字节指针，由 `R_AARCH64_RELATIVE`
+重定位在加载时填好（`r_addend` 就是字符串地址）。
+
+所以改法分三步（`fb2kl10n/elf.py`）：
+
+1. **把中文塞进一个新的 PT_LOAD 段**，追加在文件末尾，长度不限；
+2. **改写所有 `adrp+add` 指令对**，让它们指向新地址；
+3. **改写 `.rela.dyn` 里对应的 `r_addend`**。
+
+这样就不受"译文不能比原文长"的限制——这是和网上旧教程最不一样的地方。
+
+### 程序头表：原地复用 PT_NOTE
+
+第一版把程序头表挪到文件末尾、改 `e_phoff`，在真机/模拟器上报过：
+
+```
+patch_houdini_phdr_fix: base+e_phoff invalid, use phdr at base+0x40
+```
+
+有的加载器要求 `e_phoff` 落在已映射的镜像里。现在改成**原地把 `PT_NOTE` 那一项
+改写成新的 `PT_LOAD`**，`e_phoff` / `e_phnum` 都不动，布局完全标准。
+
+### 宽度限制
+
+`.so` 里的字符串本身不限长，但**界面控件可能有宽度上限**。实测：
+
+- `Console` → `控制台` 显示成 `控制_`（被截）
+- 改成 `日志` 就正常
+
+规律是：列表行按英文原文的宽度排版。所以 `verify` 会算宽度差，超了就警告。
+
+## 3. `resources.arsc`
+
+`res/values*/` 在 APK 里已经被编译进 `resources.arsc`，看不到 XML；apktool 解码时会还原成
+`res/values/strings.xml`。我们的做法是不动原文件，额外生成
+`res/values-zh-rCN/fb2k.xml`，apktool 会把它一起编进去。
+
+注意：`values-zh-rCN/strings.xml` 里已经有 28 条 androidx 自带的中文，那是库的，不用管。
+
+## 4. `layout` 里的硬编码
+
+向导页面的标题是直接写死在 `res/layout/first_run_*.xml` 的 `android:text` 里的，既不在
+`strings.xml` 也不在 `.so`。改法是纯文本替换，`build.apply_layouts()` 负责。
+
+## 5. `smali`（TODO）
+
+页面标题（`Settings`）、分组标题（`PLAYBACK`、`UTILITIES`）是 Java 层字符串常量，
+通常在 `headerBuilder("...")` 里。计划：apktool 解码出 smali，按 `const-string`
+替换，再回编。风险是回编后 dex 会变，需要回归测试。
+
+## 6. 构建链路
+
+```
+apktool d          → build/apktool/（每次重新解码，保证可复现）
+  改 .so / values / layouts
+apktool b          → build/rebuilt.apk
+zipalign -P 16 -f 4 → .so 不压缩 + 16 KiB 页对齐
+apksigner sign     → v1 关、v2/v3 开
+apksigner verify   → 门禁
+```
+
+`zipalign -P 16` 是必须的：`extractNativeLibs=false` 时系统直接 mmap APK 里的 `.so`，
+偏移必须按页对齐。16 KiB 对齐同时满足 4 KiB 页的老设备。
+
+## 7. 为什么不用 apktool 直接改 `.so`
+
+apktool 会把 `lib/` 原样复制进解码目录、回编时原样打回去——它不理解 `.so` 内部结构。
+所以我们先把原始 `.so` 从 APK 里抽出来打补丁，再放进解码目录让 apktool 打包。

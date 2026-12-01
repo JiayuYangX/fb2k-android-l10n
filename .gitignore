@@ -1,0 +1,15 @@
+# generated / local only
+build/
+*.apk
+keystore.p12
+*.idsig
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+
+# jetbrains / vscode
+.idea/
+.vscode/

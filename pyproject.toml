@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fb2kl10n"
+version = "0.1.0"
+description = "Localization pipeline for foobar2000 mobile (Android)"
+requires-python = ">=3.9"
+dependencies = ["capstone>=5.0"]
+
+[project.scripts]
+fb2kl10n = "fb2kl10n.__main__:main"
+
+[tool.setuptools]
+packages = ["fb2kl10n"]

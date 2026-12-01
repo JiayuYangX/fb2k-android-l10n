@@ -1,0 +1,279 @@
+"""fb2kpatch - retarget hard-coded UI strings inside libfoobar2000.so.
+
+Strategy
+--------
+The UI text of foobar2000 mobile is compiled into libfoobar2000.so .rodata as
+NUL terminated literals.  A literal is addressed either
+
+  * inline   : `adrp xN, page` + `add xN, xN, #lo12`   (pc-relative, 2 insns)
+  * via reloc: an 8 byte pointer initialised by an R_AARCH64_RELATIVE entry
+               in .rela.dyn whose r_addend is the string address.
+
+Both forms can be *rewritten*, so the bytes of the literal do not have to fit
+in the original slot.  New, arbitrarily long UTF-8 text is appended in a fresh
+PT_LOAD segment (program header table moved to the end of the file), and every
+reference is repointed at it.
+
+This module is import-only; see patch_cli.py for the command line.
+"""
+import struct
+
+PAGE = 0x4000          # 16 KiB: Android 15+ requires 16 KiB page alignment
+PT_LOAD = 1
+R_AARCH64_RELATIVE = 1027
+
+
+# ---------------------------------------------------------------- ELF helpers
+class Elf:
+    def __init__(self, b):
+        self.b = b
+        assert b[:4] == b'\x7fELF' and b[4] == 2, 'need 64-bit ELF'
+        self.e_phoff = struct.unpack_from('<Q', b, 0x20)[0]
+        self.e_phentsize = struct.unpack_from('<H', b, 0x36)[0]
+        self.e_phnum = struct.unpack_from('<H', b, 0x38)[0]
+        self.e_shoff = struct.unpack_from('<Q', b, 0x28)[0]
+        self.e_shentsize = struct.unpack_from('<H', b, 0x3a)[0]
+        self.e_shnum = struct.unpack_from('<H', b, 0x3c)[0]
+        self.e_shstrndx = struct.unpack_from('<H', b, 0x3e)[0]
+        self.phdrs = []
+        for i in range(self.e_phnum):
+            o = self.e_phoff + i * self.e_phentsize
+            t, fl = struct.unpack_from('<II', b, o)
+            off, va, pa, fsz, msz, al = struct.unpack_from('<QQQQQQ', b, o + 8)
+            self.phdrs.append(dict(idx=i, type=t, flags=fl, off=off, va=va,
+                                   pa=pa, filesz=fsz, memsz=msz, align=al))
+        self.sections = {}
+        if self.e_shoff and self.e_shnum:
+            s0 = self._sh(self.e_shstrndx)
+            base = s0['off']
+            def nm(n):
+                s = b[base + n:]
+                return s[:s.index(b'\0')].decode()
+            for i in range(self.e_shnum):
+                s = self._sh(i)
+                self.sections[nm(s['name'])] = s
+
+    def _sh(self, i):
+        o = self.e_shoff + i * self.e_shentsize
+        name, typ, flags, addr, off, size, link, info, align, entsize = \
+            struct.unpack_from('<IIQQQQIIQQ', self.b, o)
+        return dict(name=name, typ=typ, flags=flags, addr=addr, off=off,
+                    size=size, entsize=entsize, index=i)
+
+    # -- virtual <-> file translation, using PT_LOAD only (sections may be gone)
+    def va2off(self, va):
+        for p in self.phdrs:
+            if p['type'] == PT_LOAD and p['va'] <= va < p['va'] + p['filesz']:
+                return p['off'] + (va - p['va'])
+        raise KeyError('va %#x not mapped by any PT_LOAD' % va)
+
+    def off2va(self, off):
+        for p in self.phdrs:
+            if p['type'] == PT_LOAD and p['off'] <= off < p['off'] + p['filesz']:
+                return p['va'] + (off - p['off'])
+        raise KeyError('off %#x not in any PT_LOAD' % off)
+
+    @property
+    def bss_end(self):
+        return max(p['va'] + p['memsz'] for p in self.phdrs if p['type'] == PT_LOAD)
+
+
+# --------------------------------------------------------------- string table
+def rodata_strings(b, elf):
+    ro = elf.sections['.rodata']
+    d = b[ro['off']:ro['off'] + ro['size']]
+    out = {}
+    i, n = 0, len(d)
+    while i < n:
+        if 0x20 <= d[i] < 0x7f:
+            j = i
+            while j < n and 0x20 <= d[j] < 0x7f:
+                j += 1
+            if j < n and d[j] == 0:
+                out[ro['addr'] + i] = d[i:j].decode('ascii')
+            i = j
+        else:
+            i += 1
+    return out
+
+
+# ------------------------------------------------------------------ reference
+def find_refs(b, elf, wanted):
+    """Return (adrp_pairs, rela_entries) for the addresses in `wanted`."""
+    from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+    from capstone.arm64 import ARM64_OP_IMM
+    text = elf.sections['.text']
+    code = b[text['off']:text['off'] + text['size']]
+    md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+    md.detail = True
+    adrp = {}
+    pairs, conflicts = [], {}
+    for ins in md.disasm(code, text['addr']):
+        m = ins.mnemonic
+        if m == 'adrp' and len(ins.operands) == 2:
+            try:
+                adrp[ins.operands[0].reg] = (ins.operands[1].imm, ins.address)
+            except Exception:
+                pass
+            continue
+        elif m == 'add' and len(ins.operands) == 3:
+            try:
+                rd, rn, o2 = ins.operands[0].reg, ins.operands[1].reg, ins.operands[2]
+                if o2.type == ARM64_OP_IMM and rn in adrp:
+                    page, a_addr = adrp[rn]
+                    tgt = (page + o2.imm) & 0xffffffffffffffff
+                    if tgt in wanted:
+                        pairs.append(dict(adrp_addr=a_addr, add_addr=ins.address,
+                                          tgt=tgt, rd=rd, rn=rn))
+            except Exception:
+                pass
+        try:
+            for w in ins.regs_access()[1]:
+                adrp.pop(w, None)
+        except Exception:
+            pass
+
+    rela = elf.sections['.rela.dyn']
+    rel = b[rela['off']:rela['off'] + rela['size']]
+    relocs = []
+    for o in range(0, len(rel), 24):
+        off, info, add = struct.unpack_from('<QQq', rel, o)
+        if (info & 0xffffffff) == R_AARCH64_RELATIVE and add in wanted:
+            relocs.append(dict(entry_off=rela['off'] + o, addend_off=rela['off'] + o + 16,
+                               slot=off, addend=add))
+    return pairs, relocs
+
+
+# ------------------------------------------------------------------- rewriting
+def encode_adrp(pc, target, rd):
+    delta = (target & ~0xfff) - (pc & ~0xfff)
+    if delta % 0x1000:
+        raise ValueError('unaligned adrp delta')
+    imm21 = delta >> 12
+    if not (-(1 << 20) <= imm21 < (1 << 20)):
+        raise ValueError('adrp out of range')
+    immlo = imm21 & 3
+    immhi = (imm21 >> 2) & 0x7FFFF
+    return (1 << 31) | (immlo << 29) | (0b10000 << 24) | (immhi << 5) | rd
+
+
+def encode_add_imm(pc, page, target, rd, rn, sf=1):
+    off = target - page
+    if not (0 <= off < 0x1000):
+        raise ValueError('add imm12 out of range: %#x' % off)
+    return ((sf << 31) | (0b100010 << 23) | (off << 10) | (rn << 5) | rd)
+
+
+def apply(b, elf, translations, verbose=True):
+    """translations: {english: chinese}.  Returns (new_bytes, report)."""
+    b = bytearray(b)
+    strs = rodata_strings(b, elf)
+    by_text = {}
+    for va, s in strs.items():
+        by_text.setdefault(s, []).append(va)
+
+    todo = {}
+    missing = []
+    for en, zh in translations.items():
+        if en not in by_text:
+            missing.append(en)
+            continue
+        todo[en] = by_text[en]
+    if missing:
+        for m in missing:
+            print('  !! not found in .rodata: %r' % m)
+
+    wanted = set()
+    for vas in todo.values():
+        wanted.update(vas)
+    pairs, relocs = find_refs(b, elf, wanted)
+
+    # ---- build the new string blob in a fresh PT_LOAD segment
+    base_off = (len(b) + PAGE - 1) // PAGE * PAGE
+    base_va = (elf.bss_end + PAGE - 1) // PAGE * PAGE
+    blob = bytearray()
+    new_va = {}
+    for en in todo:
+        zh = translations[en]
+        new_va[en] = base_va + len(blob)
+        blob += zh.encode('utf-8') + b'\0'
+    if len(blob) == 0:
+        return bytes(b), dict(applied=0)
+
+    pad = base_off - len(b)
+    out = bytearray(b) + bytearray(pad)
+    out += blob
+
+    # ---- program headers: reuse an in-image slot if possible.
+    # Moving the whole phdr table past the end of the file works on bionic, but
+    # some loaders (MuMu's ARM translator logs "base+e_phoff invalid") treat the
+    # table as part of the mapped image.  Repurposing the PT_NOTE entry keeps
+    # e_phoff/e_phnum untouched, which every loader handles identically.
+    new_phdr = struct.pack('<IIQQQQQQ', PT_LOAD, 4, base_off, base_va,
+                           base_va, len(blob), len(blob), PAGE)
+    note_idx = next((p['idx'] for p in elf.phdrs if p['type'] == 4), None)  # PT_NOTE
+    if note_idx is not None:
+        struct.pack_into('<IIQQQQQQ', out, elf.e_phoff + note_idx * elf.e_phentsize,
+                         PT_LOAD, 4, base_off, base_va, base_va, len(blob),
+                         len(blob), PAGE)
+        phdr_mode = 'in-place (PT_NOTE repurposed)'
+    else:
+        phoff = (len(out) + 7) // 8 * 8
+        out += bytearray(phoff - len(out))
+        phdrs = [struct.pack('<IIQQQQQQ', p['type'], p['flags'], p['off'],
+                             p['va'], p['pa'], p['filesz'], p['memsz'], p['align'])
+                 for p in elf.phdrs]
+        phdrs.append(new_phdr)
+        out += b''.join(phdrs)
+        struct.pack_into('<Q', out, 0x20, phoff)
+        struct.pack_into('<H', out, 0x38, len(phdrs))
+        phdr_mode = 'relocated to end of file'
+
+    # ---- retarget inline adrp+add
+    new_for_va = {}
+    for en, vas in todo.items():
+        for va in vas:
+            new_for_va[va] = new_va[en]
+    patched_adds = 0
+    bad = []
+    # group adds by their adrp so a shared adrp is written once
+    per_adrp = {}
+    for p in pairs:
+        per_adrp.setdefault(p['adrp_addr'], []).append(p)
+    for a_addr, ps in per_adrp.items():
+        tgt_new = new_for_va[ps[0]['tgt']]
+        if any(new_for_va[p['tgt']] != tgt_new for p in ps):
+            bad.append(a_addr)
+            continue
+        page_new = tgt_new & ~0xfff
+        a_off = elf.va2off(a_addr)
+        word = struct.unpack_from('<I', out, a_off)[0]
+        rd = word & 0x1f
+        try:
+            struct.pack_into('<I', out, a_off, encode_adrp(a_addr, tgt_new, rd))
+        except ValueError as e:
+            bad.append((a_addr, str(e)))
+            continue
+        for p in ps:
+            d_off = elf.va2off(p['add_addr'])
+            dword = struct.unpack_from('<I', out, d_off)[0]
+            if (dword >> 22) & 3:      # sh == 1 (lsl #12) -> not expected
+                bad.append((p['add_addr'], 'shifted add'))
+                continue
+            sf = dword >> 31
+            rd2 = dword & 0x1f
+            rn2 = (dword >> 5) & 0x1f
+            struct.pack_into('<I', out, d_off,
+                             encode_add_imm(p['add_addr'], page_new, tgt_new, rd2, rn2, sf))
+            patched_adds += 1
+
+    # ---- retarget relocation addends
+    for r in relocs:
+        struct.pack_into('<Q', out, r['addend_off'], new_for_va[r['addend']])
+
+    report = dict(applied=len(todo), strings=sum(len(v) for v in todo.values()),
+                  adrp_adrps=len(per_adrp), adds=patched_adds, relocs=len(relocs),
+                  blob=len(blob), seg_off=base_off, seg_va=base_va,
+                  phdr=phdr_mode,
+                  missing=missing, bad=bad, new_va=new_va)
+    return bytes(out), report

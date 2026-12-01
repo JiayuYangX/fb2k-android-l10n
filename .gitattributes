@@ -1,0 +1,7 @@
+# keep LF in the repo: .po files and smali edits dislike CRLF
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.apk binary
+*.p12 binary
