@@ -9135,7 +9135,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: last active view"
-msgstr "上下文菜单：上次的视图"
+msgstr "上下文菜单：上一活动视图"
 
 #: elf:0x1fafd5
 #. refs=1
@@ -18891,7 +18891,7 @@ msgstr ""
 #. refs=5
 msgctxt "elf"
 msgid "One Track"
-msgstr ""
+msgstr "单曲"
 
 #: elf:0x277793
 #. refs=1
@@ -19689,7 +19689,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Shuffle"
-msgstr ""
+msgstr "随机播放"
 
 #: elf:0x2bbe9a elf:0x2c6378 elf:0x325770
 #. refs=1
