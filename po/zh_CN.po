@@ -5619,7 +5619,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Radio Bookmarks"
-msgstr ""
+msgstr "电台书签"
 
 #: elf:0x1efb0e
 #. refs=2
@@ -7449,7 +7449,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Switch to dimmed screen"
-msgstr ""
+msgstr "切换到暗色屏幕"
 
 #: elf:0x1f5375
 #. refs=2
@@ -22488,3 +22488,11 @@ msgstr "搜索设置"
 msgctxt "layout"
 msgid "search for station, country, language"
 msgstr "搜索电台、国家、语言"
+
+msgctxt "elf"
+msgid "RESET"
+msgstr "重置"
+
+msgctxt "smali"
+msgid "OK"
+msgstr "确定"
