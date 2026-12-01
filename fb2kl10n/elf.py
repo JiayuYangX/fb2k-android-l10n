@@ -317,6 +317,29 @@ def apply(b, elf, translations, verbose=True):
     for r in relocs:
         struct.pack_into('<Q', out, r['addend_off'], new_for_va[r['addend']])
 
+    # ---- strings we could not find any reference to
+    #
+    # Some literals are reached in ways this scanner does not model (the label
+    # of a menu entry, for instance, is "Volume" at an address with no
+    # adrp+add and no relocation).  When the translation is not longer than the
+    # original, overwrite the bytes in place instead - that works no matter how
+    # the address is obtained.
+    inplace = []
+    referenced = {p['tgt'] for p in pairs} | {r['addend'] for r in relocs}
+    for en, vas in todo.items():
+        if any(va in referenced for va in vas):
+            continue
+        zh = translations[en].encode('utf-8')
+        for va in vas:
+            old_len = len(en.encode('utf-8'))
+            if len(zh) > old_len:
+                continue
+            off = elf.va2off(va)
+            out[off:off + len(zh)] = zh
+            out[off + len(zh)] = 0
+            inplace.append(en)
+            break
+
     # ---- fix hard-coded string lengths at the call sites
     #
     # Some call sites pass the literal *and* its byte length as an immediate:
@@ -340,6 +363,7 @@ def apply(b, elf, translations, verbose=True):
 
     report = dict(applied=len(todo), strings=sum(len(v) for v in todo.values()),
                   adrp_adrps=len(per_adrp), adds=patched_adds, relocs=len(relocs),
+                  inplace=len(inplace),
                   len_immediates=len_fixed,
                   blob=len(blob), seg_off=base_off, seg_va=base_va,
                   phdr=phdr_mode,

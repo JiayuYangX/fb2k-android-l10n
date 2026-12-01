@@ -7413,7 +7413,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Mute"
-msgstr ""
+msgstr "静音"
 
 #: elf:0x1f50f4
 #. refs=18
