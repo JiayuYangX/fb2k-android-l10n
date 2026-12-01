@@ -164,6 +164,44 @@ def encode_add_imm(pc, page, target, rd, rn, sf=1):
     return ((sf << 31) | (0b100010 << 23) | (off << 10) | (rn << 5) | rd)
 
 
+def _fix_length_immediate(out, elf, add_addr, old_len, new_len):
+    """Look just past `add` for `movz wN, #old_len` and rewrite the immediate."""
+    from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+    from capstone.arm64 import ARM64_OP_IMM, ARM64_OP_REG
+    md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+    md.detail = True
+    off = elf.va2off(add_addr)
+    code = bytes(out[off:off + 0x20])
+    seen_add = False
+    changed = False
+    for ins in md.disasm(code, add_addr):
+        if not seen_add:
+            seen_add = ins.address == add_addr
+            continue
+        if ins.mnemonic not in ('mov', 'movz'):
+            if ins.mnemonic in ('ret', 'br', 'b', 'bl', 'blr'):
+                break
+            continue
+        if len(ins.operands) != 2:
+            continue
+        rd, imm = ins.operands
+        if rd.type != ARM64_OP_REG or imm.type != ARM64_OP_IMM:
+            continue
+        if imm.imm != old_len:
+            continue
+        reg = ins.reg_name(rd.reg) or ''
+        if not (reg.startswith('w') or reg.startswith('x')):
+            continue
+        w_off = elf.va2off(ins.address)
+        word = struct.unpack_from('<I', out, w_off)[0]
+        # MOVZ: keep everything, swap the 16-bit immediate field (bits 20:5)
+        word = (word & ~(0xFFFF << 5)) | ((new_len & 0xFFFF) << 5)
+        struct.pack_into('<I', out, w_off, word)
+        changed = True
+        break
+    return changed
+
+
 def apply(b, elf, translations, verbose=True):
     """translations: {english: chinese}.  Returns (new_bytes, report)."""
     b = bytearray(b)
@@ -203,6 +241,14 @@ def apply(b, elf, translations, verbose=True):
     pad = base_off - len(b)
     out = bytearray(b) + bytearray(pad)
     out += blob
+
+    # va -> english / chinese, used to fix hard-coded length immediates below
+    old_text = {}
+    new_for_va_text = {}
+    for en, vas in todo.items():
+        for va in vas:
+            old_text[va] = en
+            new_for_va_text[va] = translations[en]
 
     # ---- program headers: reuse an in-image slot if possible.
     # Moving the whole phdr table past the end of the file works on bionic, but
@@ -271,8 +317,30 @@ def apply(b, elf, translations, verbose=True):
     for r in relocs:
         struct.pack_into('<Q', out, r['addend_off'], new_for_va[r['addend']])
 
+    # ---- fix hard-coded string lengths at the call sites
+    #
+    # Some call sites pass the literal *and* its byte length as an immediate:
+    #
+    #     adrp x1, page ; add x1, x1, #lo   ; mov w2, #7 ; br x3
+    #                                        ^^^^^^^^^^^ strlen("Console")
+    #
+    # A longer translation handed to such a call gets truncated to the old
+    # length (that is why "Console" -> "控制台" rendered as "控制_").  Rewrite
+    # the immediate to the new byte length.
+    len_fixed = 0
+    for p in pairs:
+        new_len = len(new_for_va_text[p['tgt']].encode('utf-8'))
+        if new_len > 0xffff:
+            continue
+        old_len = len(old_text[p['tgt']].encode('utf-8'))
+        if new_len == old_len:
+            continue
+        if _fix_length_immediate(out, elf, p['add_addr'], old_len, new_len):
+            len_fixed += 1
+
     report = dict(applied=len(todo), strings=sum(len(v) for v in todo.values()),
                   adrp_adrps=len(per_adrp), adds=patched_adds, relocs=len(relocs),
+                  len_immediates=len_fixed,
                   blob=len(blob), seg_off=base_off, seg_va=base_va,
                   phdr=phdr_mode,
                   missing=missing, bad=bad, new_va=new_va)
