@@ -171,7 +171,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Convert mono to stereo"
-msgstr "单声道转立体声"
+msgstr "转换单声道为立体声"
 
 #: elf:0x1de3da
 #. refs=1
@@ -747,7 +747,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Downmix channels to stereo"
-msgstr "声道混合为立体声"
+msgstr "缩混声道为立体声"
 
 #: elf:0x1e0037
 #. refs=1
@@ -3279,7 +3279,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Skip Silence"
-msgstr "跳过静音"
+msgstr "跳过静音区域"
 
 #: elf:0x1e82a0
 #. refs=1
@@ -3885,7 +3885,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Downmix channels to mono"
-msgstr "声道混合为单声道"
+msgstr "缩混声道为单声道"
 
 #: elf:0x1e9e02
 #. refs=1
@@ -4479,7 +4479,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Resampler (Speex)"
-msgstr "重采样器 (Speex)"
+msgstr "重采样 (Speex)"
 
 #: elf:0x1ebca2
 #. refs=1
@@ -5745,7 +5745,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Meier Crossfeed"
-msgstr "Meier 交叉馈送"
+msgstr "Meier 交叉反馈"
 
 #: elf:0x1efe17
 #. refs=1
@@ -11535,7 +11535,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Crossfader"
-msgstr "交叉淡化"
+msgstr "交叉渐变器"
 
 #: elf:0x2028e4
 #. refs=1
@@ -16527,7 +16527,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Resampler (ARDFTSRC)"
-msgstr "重采样器 (ARDFTSRC)"
+msgstr "重采样 (ARDFTSRC)"
 
 #: elf:0x213574
 #. refs=1
@@ -18189,7 +18189,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Hard -6dB limiter"
-msgstr "硬限幅 -6dB"
+msgstr "硬 -6dB 限幅器"
 
 #: elf:0x218f49
 #. refs=1
