@@ -43,14 +43,30 @@ patch_houdini_phdr_fix: base+e_phoff invalid, use phdr at base+0x40
 有的加载器要求 `e_phoff` 落在已映射的镜像里。现在改成**原地把 `PT_NOTE` 那一项
 改写成新的 `PT_LOAD`**，`e_phoff` / `e_phnum` 都不动，布局完全标准。
 
-### 宽度限制
+### 长度限制的真相：调用点写死了字节数
 
-`.so` 里的字符串本身不限长，但**界面控件可能有宽度上限**。实测：
+一开始以为是控件宽度不够。实测发现不是——把 `Choose Skin` 换成 8 个汉字、
+`Network Passwords` 换成 10 个汉字，都能完整显示。真正的原因在调用点：
 
-- `Console` → `控制台` 显示成 `控制_`（被截）
-- 改成 `日志` 就正常
+```asm
+adrp x1, page
+add  x1, x1, #0x4f8     ; "Console"
+mov  w2, #7             ; ← strlen("Console"),编译器把长度当立即数传进去
+br   x3                 ; call(this, ptr, len)
+```
 
-规律是：列表行按英文原文的宽度排版。所以 `verify` 会算宽度差，超了就警告。
+有些调用点把**字符串长度也一起传**（`std::string_view` 风格），长度是编译期常量。
+我们换上 9 字节的「控制台」，对方只取 7 字节 → `控制` + 半个「台」→ 显示成 `控制_`。
+
+`fb2kl10n` 现在会顺带改掉这个立即数（`elf._fix_length_immediate`）：定位 `add` 之后的
+`movz wN, #旧长度`，把立即数换成新字符串的字节长度。
+
+所以：
+
+- 传长度的调用点：以前会被截，现在自动修正；
+- 不传长度的调用点（`const char*`，内部 `strlen`）：本来就不限制长度；
+- 只有极少数行是控件真的窄（目前没遇到）。
+
 
 ## 3. `resources.arsc`
 
