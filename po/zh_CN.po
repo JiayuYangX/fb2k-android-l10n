@@ -111,7 +111,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "ReplayGain Scanner"
-msgstr "回放增益扫描器"
+msgstr "播放增益扫描器"
 
 #: elf:0x1de170
 #. refs=1
