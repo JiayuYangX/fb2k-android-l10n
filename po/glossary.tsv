@@ -17,4 +17,5 @@ Composer	作曲
 Bit depth	位深	
 Buffer length	缓冲区长度	
 Output device	输出设备	
-Console	日志	不要用「控制台」，宽度会超
+Repeat	重复	与 PC 汉化版保持一致
+Console	控制台	用户偏好；实测会被截断，待解决	不要用「控制台」，宽度会超

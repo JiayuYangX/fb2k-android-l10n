@@ -879,7 +879,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "This skin requires a newer version of foobar2000 mobile"
-msgstr ""
+msgstr "该皮肤需要更新版本的 foobar2000 移动版"
 
 #: elf:0x1e03ef
 #. refs=2
@@ -2547,7 +2547,7 @@ msgstr "位深"
 #. refs=2
 msgctxt "elf"
 msgid "Repeat"
-msgstr "循环"
+msgstr "重复"
 
 #: elf:0x1e6126
 #. refs=1
@@ -14793,7 +14793,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Console"
-msgstr "日志"
+msgstr "控制台"
 
 #: elf:0x20d50f
 #. refs=1
@@ -16473,7 +16473,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "This will kill the current foobar2000 mobile instance. Are you sure"
-msgstr ""
+msgstr "这会强制结束当前的 foobar2000 移动版进程，确定吗？"
 
 #: elf:0x2132e3
 #. refs=1
@@ -21012,7 +21012,7 @@ msgstr "迷你播放器"
 #: layout:about.xml
 msgctxt "layout"
 msgid "foobar2000 Mobile"
-msgstr ""
+msgstr "foobar2000 移动版"
 
 #: layout:about.xml
 msgctxt "layout"
@@ -21172,7 +21172,7 @@ msgstr ""
 #: layout:first_run_done.xml
 msgctxt "layout"
 msgid "foobar2000 mobile"
-msgstr ""
+msgstr "foobar2000 移动版"
 
 #: layout:first_run_done.xml
 msgctxt "layout"
@@ -21187,7 +21187,7 @@ msgstr "请选择设备上存放音乐的文件夹。"
 #: layout:first_run_main.xml
 msgctxt "layout"
 msgid "Welcome to foobar2000 mobile"
-msgstr "欢迎使用 foobar2000 mobile"
+msgstr "欢迎使用 foobar2000 移动版"
 
 #: layout:first_run_main.xml
 msgctxt "layout"
@@ -21202,12 +21202,12 @@ msgstr "之后可以在设置中更改。"
 #: layout:first_run_music.xml
 msgctxt "layout"
 msgid "foobar2000 mobile setup"
-msgstr "foobar2000 mobile 设置"
+msgstr "foobar2000 移动版设置"
 
 #: layout:first_run_transfer.xml
 msgctxt "layout"
 msgid "Transfer music to foobar2000 mobile"
-msgstr "把音乐传输到 foobar2000 mobile"
+msgstr "把音乐传输到 foobar2000 移动版"
 
 #: layout:first_run_transfer.xml
 msgctxt "layout"
