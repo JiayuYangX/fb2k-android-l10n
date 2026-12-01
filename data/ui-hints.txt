@@ -1,0 +1,940 @@
+1. Browse
+
+# Browse (> Search) (> Tools)
+Album Artist / Album            >
+Album                           >
+Title                           >
+Shuffle All Tracks              >
+Shuffle All Albums              >
+Composer                        >
+Genre                           >
+Style                           >
+Advanced Search                 >
+foobar2000 Music Folder         >
+若干自定义媒体文件夹/网络位置（添加了才有） >
+内部存储设备（授予权限才有，为啥是中文的我不懂） >
+Playlists                       >
+若干自定义播放列表文件夹（添加了才有） >
+Internet Radio                  >
+Media Servers                   >
+
+
+1.1 Browse > 分类选项，从第一项到 Style
+
+# (<) 对应选项名 (> Search) (> Tools)
+
+//
+> Decoding speed test
+> Add to playlist
+
+点进去特殊条目有：
+(No Album Artist)
+(Unkown Album)
+(Unkown Composer)
+(Unkown Genre)
+(Unkonw Style)
+这里的()不表图标
+
+
+1.2 Browse > Advanced Search
+
+# (<) Advanced Search (> Search) (> Tools)
+Artist / Album                  >
+Album by Release                >
+Album by Artist                 >
+Compilation                     >
+Bits                            >
+Contributing Artist             >
+Conductor                       >
+Chorus                          >
+Orchestra                       >
+Soloists                        >
+Instrument                      >
+Period                          >
+Type                            >
+Year                            >
+
+下一级就是显示对应条目，特殊条目有：
+(Unkown Artist)
+[All Tracks]
+[Shuffle Albums]
+(Unkown Album)
+Yes
+(Bit Depth Not Set)
+(Unkown Constructor)
+(Unkown Chorus)
+(Unkown Orchestra)
+(Unkown Soloists)
+(Unkown Instrument)
+(Unkown Period)
+这里的()不表图标，[]不表按钮
+
+
+1.3 Browse > foobar2000 Music Folder、所有自定义媒体文件夹/网络位置、内部存储设备点进去：
+
+# (<) 对应选项名 (> Tools)
+若空：### The folder is empty.
+
+//
+> Download
+> Add to playlist    
+
+
+1.4 Browse > Playlists 和所有自定义播放列表文件夹
+
+# (<) 对应选项名 (Edit) (> Tools) (> Rename，其实是添加图标)
+点 (Edit) 后进入编辑界面，底下条目左边出现 (×)，可拖动排序，标题栏变为：
+# (<) 对应选项名 [END EDITING]
+
+//
+Delete
+> Rename
+Duplicate
+
+1.4.1 (> Rename)
+# (<) Rename
+### Enter new playlist name:
+{New Playlist} 或 {New Playlist (序号)}（大于一个时有序号，()不表图标）
+[OK]
+
+1.4.2 // > Rename
+# (<) Rename
+### Rename playlist:
+### 对应播放列表名称
+### to:
+{New Playlist} 或 {New Playlist (序号)}（大于一个时有序号，()不表图标）
+[OK]
+
+1.4.3 // > Delete
+弹窗：
+# Delete
+### This playlist will be deleted
+### This removes only the playlist, not the songs present in the playlist.
+###
+### Continue?
+[CANCEL] [OK]
+
+
+1.5 Browse > Internet Radio
+可以在 Radio Search 和 Radio Bookmarks 两个界面切换
+
+# (<) Radio Search (> Radio Bookmarks)
+{search for station, country, language}
+
+# (<) Radio Bookmarks (Edit) (> Radio Search) (> Edit Radio URL)
+点 (Edit) 后进入编辑界面，底下条目左边出现 (×)，可拖动排序，标题栏变为：
+# (<) Radio Bookmarks [END EDITING]
+
+//
+Delete
+> Edit radio URL
+> Play on...
+Edit icon URL
+
+1.5.1 (> Edit Radio URL) 或 // > Edit radio URL
+# (<) Edit Radio URL
+### Editing item:
+{https://example.com/enter-address-here}
+[OK]
+
+1.5.2 // > Play on...
+# (<) Play on...
+若空：### Searching for compatible device...
+
+1.5.3 // > Edit icon URL
+弹窗：
+### Icon URL for:
+### 对应的电台名称
+{}
+[OK]
+
+
+1.6 Browse > Media Servers
+
+# (<) Media Servers (> Tools)
+
+## BOOKMARKS
+添加的媒体服务器 >
+Add new > 见 6.2.1
+
+## LOCAL NETWORK
+若空：### Searching for devices...
+
+
+2. > Add to playlist
+
+# (<) Add to playlist
+
+已有的播放列表条目              >
+Create a new playlist           >
+
+点击后进入加入/创建的播放列表
+
+
+3. > Decoting speed test
+
+# (<) Decoding Speed Test
+
+XXX songs selected
+Preload file to memory          开关
+Additional decoding (DTS etc)   开关
+XX thread\n XX CPU detected     [-] [+]
+XX pass                         [-] [+]
+DSP (数量)                      > 见 6.4
+Sample format                   对应值，可展开
+[START]
+
+3.1 Sample format 展开
+弹窗：
+# Sample format
+no conversion
+16-bit
+16-bit dithered
+24-bit
+32-bit
+[OK]
+
+
+4. > Download
+
+(<) Downoad: 对应内容
+
+### Choose download format:
+### 对应格式
+[BEGIN DOWNLOAD]
+进度条1
+进度条2
+[...] ### Download to: 对应文件夹名
+
+4.1 [...] >
+### Choose download destination
+[foobar2000's private music folder] <
+[Pick other folder] > 打开文件管理器 <
+
+
+5. > Search
+
+# (<) Search
+{}
+
+点搜索图标如果啥文件夹都没添加过的话不会进这里，而是弹提示：
+Nowhere to search, library is empty.
+Please add some music first.
+
+
+6. > Tools
+
+# (<) Tools
+
+## SETTINGS
+Choose Skin                     >
+Media Library                   >
+Network Passwords               >
+DSP Manager                     >
+More Settings                   >
+
+## UTILITIES
+ReplayGain Scanner              >
+Console                         >
+Sync with TrueFUSION            >
+FTP Server                      >
+Export profile                  >
+Import profile                  >
+
+## HELP
+About                           >
+
+## PLAYBACK CONTROLS
+Show playback controls
+Stop
+Pause
+Play
+Previous
+Next
+Random
+Volume                          >
+Play location...                >
+
+## CONTEXT MENU
+Context menu: now playing       >
+ \n 若无：no name
+Context menu: last active view  >
+ \n xx tracks
+
+
+6.1 > Tools > Choose Skin
+
+# (<) Choose Skin
+
+## DEFAULT SKINS
+White
+Black
+
+## USER SKINS
+若无：### No user skins found.
+
+## ADD MORE
+Browse for skins file... > 打开文件管理器
+
+6.2 > Tools > Media Library
+
+# (<) Media Library (Help，点击会打开链接)
+
+## STATUS
+Status: idle 或 indexing...
+Rescan All
+Show Error Log >
+
+## MEDIA FOLDERS
+foobar2000 Music Folder
+自定义媒体文件夹，加了才有
+Add Folder > 打开文件管理器 <
+Add Network Location >
+
+## PLAYLIST FOLDERS
+Add Folder > 打开文件管理器 <
+
+//
+弹窗：
+# 对应文件夹/网络位置名称
+### Index contents
+开关
+[RESCAN] [FORGET] [EDIT LOCATION]
+
+6.2.1 Add Network Location >
+# (<) Network Folders
+若空：Serching for servers...
+[ENTER ADRESS MANUALLY]
+
+6.2.1.1 [ENTER ADRESS MANUALLY]
+# (<) Add Location (Help，点击会打开链接)
+### Address:
+{smb://myserver.local/share}
+### user: {} ### password: {}
+[ADD] [TEST]
+### Allowed:
+### FTP, HTTP, WebDAV, SMB shares, local filesystem paths
+
+6.2.2 // > [EDIT LOCATION]
+# (<) Edit Location (Help，点击会打开链接)
+### Address:
+{smb://myserver.local/share}
+### user: {} ### password: {}
+[ADD] [TEST]
+### Allowed:
+### FTP, HTTP, WebDAV, SMB shares, local filesystem paths
+
+6.2.3 // > [FORGET]
+弹窗：
+### Remove "对应文件夹/网络名称" from foobar2000 library?
+###
+### foobar2000 will no longer look for music in this location.
+[DON'T REMOVE] [REMOVE]
+
+
+6.3 > Tools > Network Passwords
+
+# (<) Network Passwords
+若无：### No network passwords saved。
+
+//
+Delete
+
+
+6.4 > Tools > DSP Manager
+
+# (<) DSP
+
+Advanced Limiter            开关
+Audio-Stretch               开关 (>)
+Convert mono to stereo      开关
+Crossfader                  开关 (>)
+Downmix channels to mono    开关
+Downmix channels to stereo  开关
+Echo                        开关 (>)
+Equalizer                   开关 (>)
+Hard -6dB limiter           开关
+Meier Crossfeed             开关 (>)
+Pitch Shift                 开关 (>)
+Playback Rate Shift         开关 (>)
+Resampler (ARDFTSRC)        开关 (>)
+Resampler (Speex)           开关 (>) 前一个()不表示图标
+Reverb                      开关 (>)
+Reverse stereo channels     开关
+Skip Silence                开关 (>)
+Tempo Shift                 开关 (>)
+
+6.4.1 Audio-Stretch (>)
+# (<) DSP : Audio-Stretch [RESET]
+### tempo
+{{}}
+
+6.4.2 Crossfader (>)
+# (<) DSP : Crossfader [RESET]
+### fade duration
+{{short, long}}
+
+6.4.3 Echo (>)
+# (<) DSP : Echo [RESET]
+### delay
+{{short, long}}
+### feedback
+{{less, more}}
+### volume
+{{quiet, loud}}
+
+6.4.4 Equalizer (>)
+# (<) Equalizer [LOAD] [SAVE] [RESET]
+### 55 Hz {{}}
+... 18 个一直到 ...
+### 20 kHz {{}}
+
+6.4.5 Meier Crossfeed (>)
+# (<) DSP : Crossfeed [RESET]
+### strength
+{{less, more}}
+
+6.4.6 Pitch Shift (>)
+# (<) DSP : Pitch Shift [RESET]
+### Pitch
+{{}} ±XX semistones
+
+6.4.7 Playback Rate Shift (>)
+# (<) DSP : Playback Rate Shift [RESET]
+### Playback rate
+{{}}
+
+6.4.8 Resampler (ARDFTSRC) (>) 前一个括号()不表示图标
+# (<) Resampler (ARDFTSRC) [RESET]
+Sample rate\n对应值
+Quality\n对应值
+Exclude rates\n对应值；若无：(empty)，()不表示图标
+
+6.4.8.1 Sample rate
+弹窗：
+# Sample rate (Hz)
+{}
+[CANCEL] [OK]
+
+6.4.8.2 Quality
+弹窗：
+# Quality
+fast
+standard
+default
+high
+insane
+max bandwidth
+min phase
+max bandwidth, min phase
+[OK]
+
+6.4.8.3 Exclude rates
+弹窗：
+# Exclude rates
+# E.g. 44100,48000
+{}
+[CANCEL][OK]
+
+6.4.9 Resampler (Speex) (>) 前一个括号()不表示图标
+# (<) Resampler (Speex) [RESET]
+Sample rate\n对应值
+Quality\n对应值
+Exclude rates\n对应值；若无：(empty)，()不表示图标
+
+6.4.9.1 Sample rate
+弹窗：
+# Sample rate (Hz)
+{}
+[CANCEL] [OK]
+
+6.4.9.2 Quality
+弹窗：
+# Quality
+Poor quality (15dB SNR), very fast, 76% BW. ()不表示图标
+Very fast, 58dB SNR, 82% BW.
+Fast, 65dB SNR, 88% BW.
+Decent quality, 94dB SNR, 89% BW.
+89dB SNR, 92% BW.
+101dB SNR, 92% BW.
+101dB SNR, 93% BW.
+101dB SNR, 94% BW.
+108dB SNR, 95% BW.
+128dB SNR, 96% BW.
+Best quality, 129dB SNR, 97% BW.
+[OK]
+
+6.4.9.3 Exclude rates
+弹窗：
+# Exclude rates
+# E.g. 44100,48000
+{}
+[CANCEL][OK]
+
+6.4.10 Reverb
+# (<) DSP : Reverb [RESET]
+### dry time
+{{}}
+### wet time
+{{}}
+dampness
+{{}}
+room width
+{{}}
+room size
+{{}}
+
+6.4.11 Skip Silence
+# (<) DSP : Skip Silence [RESET]
+### minimum silence duration
+{{short, long}}
+开关 ### leave the initial silence period
+### silence detection threshold
+{{quiet, loud}}
+
+6.4.12 Tempo Shift
+# (<) DSP : Tempo Shift [RESET]
+### Tempo
+{{}}
+
+
+6.5 > Tools > More Settings
+
+# (<) Settings (Help，点击会打开链接)
+
+{search settings}
+
+## PLAYBACK
+Order
+Repeat                                                              开关
+Stop after current                                                  开关
+Resume playback after app restart                                   开关
+
+## AUDIO
+Output device
+Bit depth
+Buffer length
+Smooth seek/pause/volume                                            开关
+
+## REPLAYGAIN
+Track/Album
+Processing
+Preamp with ReplayGain
+Preamp without ReplayGain
+
+## DISPLAY
+Folder browsing: show non-audio files                               开关
+Folder browsing: show album art                                     开关
+Show playback screen upon selecting track to play                   开关
+Show next track info in playback screen                             开关
+Show dimmed screen with system time instead of playback controls    开关
+Scroll playlist to playing item                                     开关
+Show auto-detected storage devices in main page                     开关
+No album art picture                                                [CHOOSE] [CLEAR]
+Use system black/white theme colors                                 开关
+Show back buttons                                                   开关
+Show help buttons                                                   开关
+Skinned playback screen                                             开关
+
+## LIBRARY
+Extract disc number from album title                                开关
+Split multi-artists by "feat." etc                                  开关
+Sort albums by date                                                 开关
+Hide duplicate tracks                                               开关
+Exclude folders with .nomedia from indexing                         开关
+Treat files/folders with names starting with a dot as hidden        开关
+Monitor music folders for changes                                   开关
+Index cuesheets                                                     开关
+Exclude other media in folders containing cuesheets                 开关
+Exclude mask
+Restrict mask
+
+## REMOTE CONTROL
+Enable UPnP remote controls                                         开关
+Name
+Prompt to authorize new clients                                     开关
+
+## MAIN SCREEN
+Local library                                                       开关
+Local folders                                                       开关
+Playlists                                                           开关
+Internet Radio
+Media Servers
+
+## TWEAKS
+Image cache: XXX files, XXX KB/MB/GB                                [CLEAR]
+Cache images
+Album grid view
+Start playback when plugging headphones                             开关
+Use read-ahead for playing files over network                       开关
+Use read-ahead for playing local files                              开关
+Allow untrusted HTTPS sources                                       开关
+Loop emulated game music files indefinitely                         开关
+UPnP/DLNA find tracks scan depth
+Remote indexing threads
+UPnP streaming settings                                             [EDIT] >
+Use system file/folder picker                                       开关
+Show album art in notification / lockscreen                         开关
+Prompt for file access permissions                                  开关
+Search: asymmetric matching                                         开关
+Media Servers: discover SMB                                         开关
+Media Servers: discover FTP                                         开关
+
+## OPENMPT
+Sample Rate
+Channels
+stereo
+Interpolation
+Loops
+Fade time
+Gain
+Stereo Separation
+Volume Ramping
+Use Amiga resampler for Amiga modules                               开关
+
+6.5.1 Order
+弹窗：
+# Order
+Default
+One Track
+Shuffle
+[OK]
+
+6.5.2 Output device
+弹窗：
+# Output device
+Default
+Built-in Earpiece on 设备名称
+Built-in Speaker on 设备名称
+[OK]
+
+6.5.3 Bit depth
+弹窗：
+# Bit depth
+16-bit
+16-bit dithered
+24-bit
+32-bit
+[OK]
+
+6.5.4 Buffer length
+弹窗：
+# Buffer length
+{{}}
+[OK]
+
+6.5.5 Track/Album
+弹窗：
+# Track/Album
+Track
+Album
+[OK]
+
+6.5.6 Processing
+弹窗：
+# Processing
+None
+Gain
+Gain+Peak
+Peak
+[OK]
+
+6.5.7 Preamp with ReplayGain
+弹窗：
+# Preamp with ReplayGain
+{{}}
+[OK]
+
+6.5.8 Preamp without ReplayGain
+弹窗：
+# Preamp without ReplayGain
+{{}}
+[OK]
+
+6.5.9 Exclude mask
+弹窗：
+# Exclude mask
+{}
+[CANCEL] [OK]
+
+6.5.10 Restrict mask
+弹窗：
+# Restrict mask
+{}
+[CANCEL] [OK]
+
+6.5.11 Name
+弹窗：
+# Name
+{foobar2000 on 设备名称}
+[CANCEL] [OK]
+
+6.5.12 Internet Radio
+弹窗：
+# Internet Radio
+Show
+Show bookmarks inline
+Hide
+[OK]
+
+6.5.13 Media Servers
+弹窗：
+# Media Servers
+Show
+Show bookmarks inline
+Hide
+[OK]
+
+6.5.14 Cache images
+弹窗：
+# Cache images
+Remote and local
+Remote only
+None
+[OK]
+
+6.5.15 Album grid view
+弹窗：
+# Album grid view
+Off
+With titles
+Covers only
+[OK]
+
+6.5.16 UPnP/DLNA find tracks scan depth
+弹窗：
+{}
+[CANCEL] [OK]
+
+6.5.17 Remote indexing threads
+弹窗：
+{}
+[CANCEL] [OK]
+
+6.5.18 UPnP streaming settings [EDIT] >
+# (<) UPnP streaming settings [LOAD] [SAVE] [RESET]
+{文本}
+
+6.5.19 Sample Rate
+弹窗：
+# Sample Rate
+32000 到 192000
+[OK]
+
+6.5.20 Channels
+弹窗：
+# Channels
+mono
+stereo
+surround
+[OK]
+
+6.5.21 Interpolation
+弹窗：
+# Interpolation
+none
+linear
+cubic
+sinc
+[OK]
+
+6.5.22 Loops
+弹窗：
+# Loops
+{{}} 最左端是 none，中间是 xx times，最右端是 infinite
+[OK]
+
+6.5.23 Fade time
+弹窗：
+# Fade time
+{{}}
+[OK]
+
+6.5.24 Gain
+弹窗：
+# Gain
+{{}}
+[OK]
+
+6.5.25 Stereo Separation
+弹窗：
+# Stereo Separation
+{{}}
+[OK]
+
+6.5.26 Volume Ramping
+弹窗：
+# Volume Ramping
+{{}} 最左端是 default
+[OK]
+
+
+6.6 > Tools > ReplayGain Scanner
+
+# (<) ReplayGain Scanner
+
+### Media library is empty
+或
+### (xx album(s))( and )(xx single track(s)) already have/has ReplayGain information.
+### (xx album(s))( and )(xx single track(s)) need(s) scanning.
+这个地方的单复数、人称和条件分支看起来相当复杂。
+### Available actions:
+Scan
+Scans your music to fill missing ReplayGain information.
+Clear
+Clears ReplayGain database.
+Reload from tags
+Reloads ReplayGain information from file tags.
+Save to tags
+Saves ReplayGain information to file tags.
+Show items that need scanning
+Shows which tracks and albums are missing ReplayGain info.
+[CANCEL]
+
+
+6.7 > Tools > Console
+
+# (<) Console (Save) (Delete)
+日志内容
+
+点保存图标可能弹两行提示：
+No longer saving console logs.
+Saving console logs. Use FTP server to retrieve saved logs.
+
+不过这些提示看起来都记入 Logs 里，包括之前无媒体库搜索时弹的。可能不需要翻译
+
+
+6.8 > Tools > Sync with TrueFUSION
+
+# (<) TrueFUSION
+
+### Searching for TrueFUSION sources
+
+### Please open TuneFUSION application on your computer,
+add new sync and choose foobar2000 mobile.
+
+[Get TuneFUSION]
+
+[USE PASSCODE > >]
+
+
+6.9 > Tools > FTP Server
+
+# (<) FTP Server (Help，点击会打开链接)
+
+Server running  开关
+Read-only       开关
+Require login   开关
+User name
+Password \n Click to edit
+Shared folder
+
+6.9.1 User name
+弹窗：
+# FTP user name
+{}
+[CANCEL] [OK]
+
+6.9.2 Password
+弹窗：
+# FTP password
+{}
+[CANCEL] [OK]
+
+6.9.3 Shared folder
+弹窗：
+# Shared folder
+Music library and foobar2000 data
+Specify other folder
+[OK]
+
+
+6.10 About
+
+# (<) About foobar2000
+
+### foobar2000 Mobile
+### © 年份 Peter Pawlowsi
+### Version:
+### 版本号
+### build #XXXX
+### 系统架构
+### FFmpeg version: XXX
+[Web Site] | [License & Credits] | [Forum]
+
+
+6.11 Volume
+
+# (<) Volume
+
+X.XX db
+
+Up
+Down
+Mute
+
+
+6.12 Play location...
+
+# (<) Play Location
+
+### Please enter location:
+{}
+[PLAY]
+[ADD TO PLAYLIST]
+[CREATE PLAYLIST]
+
+
+6.13 Context menu: now playing
+进入 Choose Tool
+
+
+6.14 Context menu: last active view
+
+# [ALL] [NONE] [PROCEED]
+
+上一个列表视图的曲目可勾选
+
+6.14.1 [PROCEED]
+进入 Choose Tool
+
+
+7. > Choose Tool
+
+(<) Choose Tool
+
+Utilities >
+Add radio bookmark
+Add to playlist > 见 2
+
+7.1 Utilities
+# (<) Utilities
+Decoding speed test > 见 3
+
+
+8. playback controls
+
+长按[albumart]打开菜单：
+//
+Show front cover full-size
+---
+列出该曲目的多个封面类型可选
+
+点击/长按[button] menu 类型打开菜单：
+//
+Switch to dimmed screen > 见 9
+More by: 作曲家
+More in: 流派
+Repeat              复选框（皮肤里出现了就不显示）
+Shuffle             复选框（皮肤里出现了就不显示）
+Stop after current  复选框（皮肤里出现了就不显示）
+---
+Add to playlist > 见 2
+
+
+9. dimmed screen
+
+长按打开菜单：
+//
+Pause 或 Resume
+Show playback controls > 见 8
