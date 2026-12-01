@@ -1,21 +1,22 @@
 # 术语表
 # 格式：english<TAB>chinese<TAB>备注
 # `verify` 会检查译文是否和这里一致；改术语请同时改 PO。
-Playlist	播放列表	不要用「歌单」，桌面版 foobar2000 中文习惯是「播放列表」
+Playlist	播放列表	不要用「歌单」，跟桌面版 foobar2000 中文习惯保持一致
 Playlists	播放列表	复数同译
 Shuffle	随机播放	不要用「乱序」
 Media Library	媒体库	不要用「音乐库」
 ReplayGain	回放增益	
 DSP	DSP	保留英文
+Repeat	重复	与 PC 汉化版统一（口语上「循环」更顺，但以统一为先）
 Album	专辑	
 Artist	艺术家	
 Album Artist	专辑艺术家	
 Title	标题	
-Track	单曲	单曲/专辑 里的用法
+Track	单曲	用在「单曲/专辑」里
 Genre	流派	
-Composer	作曲	
+Composer	作曲	待复核：桌面版也有译作「作曲家」
 Bit depth	位深	
 Buffer length	缓冲区长度	
 Output device	输出设备	
-Repeat	重复	与 PC 汉化版保持一致
-Console	控制台	用户偏好；实测会被截断，待解决	不要用「控制台」，宽度会超
+Console	控制台	用户偏好。注意：实测这一行会被截成「控制_」，见 README 已知问题
+foobar2000 mobile	foobar2000 移动版	产品名统一译法
