@@ -93,7 +93,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Audio"
-msgstr ""
+msgstr "音频"
 
 #: elf:0x1de109
 #. refs=1
@@ -1317,7 +1317,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Utilities"
-msgstr ""
+msgstr "实用工具"
 
 #: elf:0x1e1b2f
 #. refs=1
@@ -1407,7 +1407,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Equalizer"
-msgstr ""
+msgstr "均衡器"
 
 #: elf:0x1e1e8e
 #. refs=1
@@ -1503,7 +1503,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Next"
-msgstr ""
+msgstr "下一首"
 
 #: elf:0x1e22f1
 #. refs=1
@@ -2313,7 +2313,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Advanced"
-msgstr ""
+msgstr "高级"
 
 #: elf:0x1e5208
 #. refs=2
@@ -2523,7 +2523,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Shared folder"
-msgstr ""
+msgstr "共享文件夹"
 
 #: elf:0x1e60dc
 #. refs=5
@@ -2619,7 +2619,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Previous"
-msgstr ""
+msgstr "上一首"
 
 #: elf:0x1e63e8
 #. refs=1
@@ -3129,7 +3129,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Choose default cover picture"
-msgstr ""
+msgstr "选择默认封面"
 
 #: elf:0x1e7d12
 #. refs=1
@@ -4347,7 +4347,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Playback Controls"
-msgstr ""
+msgstr "播放控制"
 
 #: elf:0x1eb92c
 #. refs=1
@@ -5067,7 +5067,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Help"
-msgstr ""
+msgstr "帮助"
 
 #: elf:0x1edaf5
 #. refs=1
@@ -5829,7 +5829,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Bookmark"
-msgstr ""
+msgstr "书签"
 
 #: elf:0x1f014c
 #. refs=1
@@ -8049,7 +8049,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show playback controls"
-msgstr ""
+msgstr "显示播放控制"
 
 #: elf:0x1f7404
 #. refs=1
@@ -9123,7 +9123,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Add Network Location"
-msgstr ""
+msgstr "添加网络位置"
 
 #: elf:0x1faf87
 #. refs=1
@@ -9837,7 +9837,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Pause"
-msgstr ""
+msgstr "暂停"
 
 #: elf:0x1fd106
 #. refs=3
@@ -12207,7 +12207,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Play"
-msgstr ""
+msgstr "播放"
 
 #: elf:0x2048ff
 #. refs=2
@@ -15381,7 +15381,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Playback"
-msgstr ""
+msgstr "播放"
 
 #: elf:0x20f6a6
 #. refs=1
@@ -15495,7 +15495,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #: elf:0x20fd64
 #. refs=1
@@ -16485,7 +16485,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show"
-msgstr ""
+msgstr "显示"
 
 #: elf:0x213351
 #. refs=1
@@ -20982,7 +20982,7 @@ msgstr "索引内容"
 #: arsc:search_menu_title
 msgctxt "arsc"
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: arsc:theme_dark
 msgctxt "arsc"
@@ -21277,7 +21277,7 @@ msgstr ""
 #: layout:fragment_progress.xml
 msgctxt "layout"
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: layout:header_edit_end.xml
 msgctxt "layout"
@@ -21297,7 +21297,7 @@ msgstr ""
 #: layout:pick_folder_private_or_other.xml
 msgctxt "layout"
 msgid "Choose"
-msgstr ""
+msgstr "选择"
 
 #: layout:pick_folder_private_or_other.xml
 msgctxt "layout"
@@ -21317,7 +21317,7 @@ msgstr ""
 #: layout:play_location.xml
 msgctxt "layout"
 msgid "Play"
-msgstr ""
+msgstr "播放"
 
 #: layout:play_location.xml
 msgctxt "layout"
@@ -21342,7 +21342,7 @@ msgstr ""
 #: layout:prefs_advanced_row_button.xml
 msgctxt "layout"
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #: layout:rename_item.xml
 msgctxt "layout"
@@ -21417,7 +21417,7 @@ msgstr ""
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Yes"
-msgstr ""
+msgstr "是"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
@@ -21482,6 +21482,861 @@ msgstr ""
 #: layout:widget_miniplayer.xml
 msgctxt "layout"
 msgid "title"
+msgstr ""
+
+#: smali:AboutNSI
+msgctxt "smali"
+msgid "About foobar2000"
+msgstr "关于 foobar2000"
+
+#: smali:AboutNSI
+msgctxt "smali"
+msgid "FFmpeg version: "
+msgstr ""
+
+#: smali:AddURLDialog
+msgctxt "smali"
+msgid "Folder added."
+msgstr ""
+
+#: smali:AddURLDialog
+msgctxt "smali"
+msgid "Incorrect user name / password"
+msgstr ""
+
+#: smali:AddURLDialog
+msgctxt "smali"
+msgid "Network share requires user name & password"
+msgstr ""
+
+#: smali:AddURLDialog smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Edit Location"
+msgstr "编辑位置"
+
+#: smali:AddURLDialog
+msgctxt "smali"
+msgid "Add Location"
+msgstr "添加位置"
+
+#: smali:AddURLDialog
+msgctxt "smali"
+msgid "Add"
+msgstr "添加"
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "24-bit"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "32-bit"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "16-bit"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "16-bit dithered"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "Sample format"
+msgstr "采样格式"
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "Convert to integer format"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "Additional decoding (DTS etc)"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "Preload file to memory"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "1 song selected"
+msgstr ""
+
+#: smali:BenchmarkNSI
+msgctxt "smali"
+msgid "Decoding Speed Test"
+msgstr ""
+
+#: smali:BrowseItem
+msgctxt "smali"
+msgid "Delete"
+msgstr "删除"
+
+#: smali:BrowseNSI
+msgctxt "smali"
+msgid "Long-tap an item to begin dragging"
+msgstr ""
+
+#: smali:BrowseNSI
+msgctxt "smali"
+msgid "UI.albumsGridViewImageOnly"
+msgstr ""
+
+#: smali:c
+msgctxt "smali"
+msgid "Previous"
+msgstr "上一首"
+
+#: smali:c smali:Fb2kViewPager
+msgctxt "smali"
+msgid "Pause"
+msgstr "暂停"
+
+#: smali:c smali:RadioBrowserDialog
+msgctxt "smali"
+msgid "Play"
+msgstr "播放"
+
+#: smali:c
+msgctxt "smali"
+msgid "Next"
+msgstr "下一首"
+
+#: smali:c
+msgctxt "smali"
+msgid "Unknown artist - ?"
+msgstr ""
+
+#: smali:c
+msgctxt "smali"
+msgid "Error dispatching notification"
+msgstr ""
+
+#: smali:c
+msgctxt "smali"
+msgid "Notification refresh failure"
+msgstr ""
+
+#: smali:CanvasWrapper
+msgctxt "smali"
+msgid "CanvasWrapper: drawBitmap failure"
+msgstr ""
+
+#: smali:ConsoleNSI
+msgctxt "smali"
+msgid "Copy line"
+msgstr "复制此行"
+
+#: smali:ConsoleNSI
+msgctxt "smali"
+msgid "Copy all"
+msgstr "全部复制"
+
+#: smali:ConsoleNSI smali:PrefsAdvanced
+msgctxt "smali"
+msgid "Clear"
+msgstr "清除"
+
+#: smali:ConsoleNSI
+msgctxt "smali"
+msgid "Hide timestamps"
+msgstr "隐藏时间戳"
+
+#: smali:ConsoleNSI
+msgctxt "smali"
+msgid "Show timestamps"
+msgstr "显示时间戳"
+
+#: smali:ConsoleNSI
+msgctxt "smali"
+msgid "Console"
+msgstr "控制台"
+
+#: smali:DownloaderNSI
+msgctxt "smali"
+msgid "Cancel download"
+msgstr "取消下载"
+
+#: smali:DownloaderNSI
+msgctxt "smali"
+msgid "Begin download"
+msgstr "开始下载"
+
+#: smali:DownloaderNSI
+msgctxt "smali"
+msgid "Choose download destination"
+msgstr "选择下载目标"
+
+#: smali:DownloaderNSI
+msgctxt "smali"
+msgid "Download to: "
+msgstr ""
+
+#: smali:DSPEqualizerDialog
+msgctxt "smali"
+msgid "Not a foobar2000 equalizer preset file."
+msgstr ""
+
+#: smali:DSPEqualizerDialog smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Could not open file"
+msgstr ""
+
+#: smali:DSPEqualizerDialog
+msgctxt "smali"
+msgid "Import Equalizer Preset"
+msgstr "导入均衡器预设"
+
+#: smali:DSPEqualizerDialog
+msgctxt "smali"
+msgid "Export Equalizer Preset"
+msgstr "导出均衡器预设"
+
+#: smali:DSPEqualizerDialog
+msgctxt "smali"
+msgid "Please save with .feq extension."
+msgstr ""
+
+#: smali:DSPEqualizerDialog
+msgctxt "smali"
+msgid "Equalizer"
+msgstr "均衡器"
+
+#: smali:DSPEqualizerDialog smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Load"
+msgstr "载入"
+
+#: smali:DSPEqualizerDialog smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Save"
+msgstr "保存"
+
+#: smali:DSPEqualizerDialog smali:PrefsAdvanced smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Reset"
+msgstr "重置"
+
+#: smali:f
+msgctxt "smali"
+msgid "Image size: "
+msgstr ""
+
+#: smali:f
+msgctxt "smali"
+msgid "PlaybackFragment"
+msgstr ""
+
+#: smali:Fb2kMenuContext smali:foobar2000instance
+msgctxt "smali"
+msgid "Debug"
+msgstr ""
+
+#: smali:Fb2kMenuContext
+msgctxt "smali"
+msgid "Fb2kMenuContext: null stack passed!"
+msgstr ""
+
+#: smali:Fb2kViewPager
+msgctxt "smali"
+msgid "Resume"
+msgstr "继续"
+
+#: smali:Fb2kViewPager
+msgctxt "smali"
+msgid "Show playback controls"
+msgstr "显示播放控制"
+
+#: smali:FileSystem
+msgctxt "smali"
+msgid "Moving failed"
+msgstr ""
+
+#: smali:FileSystem
+msgctxt "smali"
+msgid "Renaming failed"
+msgstr ""
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Loading foobar2000 native code"
+msgstr ""
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Data path: "
+msgstr ""
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Initializing foobar2000 native code"
+msgstr ""
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Initialized foobar2000 native code"
+msgstr ""
+
+#: smali:foobar2000instance smali:PrefsAdvanced smali:PrefsTextEdit smali:Utility
+msgctxt "smali"
+msgid "Cancel"
+msgstr "取消"
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Abort"
+msgstr "中止"
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Yes"
+msgstr "是"
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "No"
+msgstr "否"
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Retry"
+msgstr "重试"
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Default:White"
+msgstr ""
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "Default:Black"
+msgstr ""
+
+#: smali:foobar2000instance
+msgctxt "smali"
+msgid "UI.skinPath"
+msgstr ""
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "FTP server has been shut down"
+msgstr ""
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Shared folder"
+msgstr "共享文件夹"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Music library and foobar2000 data"
+msgstr ""
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Specify other folder"
+msgstr ""
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "FTP password"
+msgstr "FTP 密码"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "FTP user name"
+msgstr "FTP 用户名"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "You can access the FTP Server feature later through the Tools menu."
+msgstr ""
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Choose shared folder"
+msgstr "选择共享文件夹"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "No local network detected!"
+msgstr "未检测到本地网络！"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "FTP Server"
+msgstr "FTP 服务器"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Click to edit"
+msgstr ""
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Password"
+msgstr "密码"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "User name"
+msgstr "用户名"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Require login"
+msgstr "需要登录"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Read-only"
+msgstr "只读"
+
+#: smali:FTPServerPage
+msgctxt "smali"
+msgid "Server running"
+msgstr "服务器运行中"
+
+#: smali:ImageTools
+msgctxt "smali"
+msgid "Could not load bitmap: "
+msgstr ""
+
+#: smali:ImageTools
+msgctxt "smali"
+msgid "Could not save bitmap, reason: "
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Local FragmentActivity "
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Opening path handed by system: "
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Folder picker returned: "
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Press back again to exit."
+msgstr "再按一次返回退出。"
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "PageActive"
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "UI.mainPageIndex"
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Showing context menu failed"
+msgstr ""
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Permissions needed"
+msgstr "需要权限"
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Don't show this again"
+msgstr "不再显示"
+
+#: smali:MainActivity
+msgctxt "smali"
+msgid "Permission request for permissions "
+msgstr ""
+
+#: smali:MainService
+msgctxt "smali"
+msgid "MainService start failure"
+msgstr ""
+
+#: smali:MainService
+msgctxt "smali"
+msgid "Sending album art to MediaSession failed"
+msgstr ""
+
+#: smali:MainService
+msgctxt "smali"
+msgid "Setting MediaSession metadata failed"
+msgstr ""
+
+#: smali:MainService
+msgctxt "smali"
+msgid "Could not acquire wake lock"
+msgstr ""
+
+#: smali:MainService
+msgctxt "smali"
+msgid "Could not toggle foreground status"
+msgstr ""
+
+#: smali:MainService
+msgctxt "smali"
+msgid "KeyEvent may not be null"
+msgstr ""
+
+#: smali:n
+msgctxt "smali"
+msgid "Error processing Notification image: "
+msgstr ""
+
+#: smali:NowPlayingInfo
+msgctxt "smali"
+msgid "Unknown artist"
+msgstr "未知艺术家"
+
+#: smali:PlaybackMenu
+msgctxt "smali"
+msgid "Show "
+msgstr ""
+
+#: smali:PlaybackViewSkinned
+msgctxt "smali"
+msgid "User input handling failure"
+msgstr ""
+
+#: smali:PlayLocationNSI
+msgctxt "smali"
+msgid "Play Location"
+msgstr "播放位置"
+
+#: smali:PrefsAdvanced
+msgctxt "smali"
+msgid "Settings"
+msgstr "设置"
+
+#: smali:PrefsAdvanced
+msgctxt "smali"
+msgid "Choose"
+msgstr "选择"
+
+#: smali:PrefsAdvanced
+msgctxt "smali"
+msgid "(empty)"
+msgstr ""
+
+#: smali:PrefsDSP
+msgctxt "smali"
+msgid "DSP"
+msgstr ""
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Rescan"
+msgstr "重新扫描"
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Forget"
+msgstr ""
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Remove \""
+msgstr ""
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Remove"
+msgstr ""
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Don't remove"
+msgstr ""
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Add folder"
+msgstr "添加文件夹"
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Add Network Location"
+msgstr "添加网络位置"
+
+#: smali:PrefsLibraryAdapter
+msgctxt "smali"
+msgid "Add Folder"
+msgstr "添加文件夹"
+
+#: smali:PrefsLibraryNSI
+msgctxt "smali"
+msgid "Status"
+msgstr "状态"
+
+#: smali:PrefsLibraryNSI
+msgctxt "smali"
+msgid "Media Folders"
+msgstr "媒体文件夹"
+
+#: smali:PrefsLibraryNSI
+msgctxt "smali"
+msgid "Playlist Folders"
+msgstr "播放列表文件夹"
+
+#: smali:PrefsLibraryNSI
+msgctxt "smali"
+msgid "Show Error Log"
+msgstr "显示错误日志"
+
+#: smali:PrefsLibraryNSI
+msgctxt "smali"
+msgid "Rescan All"
+msgstr "全部重新扫描"
+
+#: smali:PrefsLibraryNSI
+msgctxt "smali"
+msgid "Media Library"
+msgstr "媒体库"
+
+#: smali:PrefsReplayGainData
+msgctxt "smali"
+msgid "ReplayGain Scanner"
+msgstr "播放增益扫描器"
+
+#: smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Import UPnP Settings"
+msgstr ""
+
+#: smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Reset to default settings?"
+msgstr ""
+
+#: smali:PrefsTextEdit
+msgctxt "smali"
+msgid "Export UPnP Settings"
+msgstr ""
+
+#: smali:RadioBrowserDialog
+msgctxt "smali"
+msgid "Play on..."
+msgstr ""
+
+#: smali:RadioBrowserDialog
+msgctxt "smali"
+msgid "Bookmark"
+msgstr "书签"
+
+#: smali:RadioBrowserDialog
+msgctxt "smali"
+msgid "Station Details"
+msgstr ""
+
+#: smali:RadioBrowserDialog
+msgctxt "smali"
+msgid "Home Page"
+msgstr ""
+
+#: smali:RadioBrowserDialog
+msgctxt "smali"
+msgid "Radio Search"
+msgstr "电台搜索"
+
+#: smali:SearchNSI
+msgctxt "smali"
+msgid "Search"
+msgstr "搜索"
+
+#: smali:SecureSocket
+msgctxt "smali"
+msgid "TLS"
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Bluetooth Speaker"
+msgstr "蓝牙音箱"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Bluetooth Headset"
+msgstr "蓝牙耳机"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "USB Headset"
+msgstr "USB 耳机"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Telephony"
+msgstr "电话"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Dock"
+msgstr "底座"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "HDMI"
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Bluetooth Audio"
+msgstr "蓝牙音频"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Wired Headphones"
+msgstr "有线耳机"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Wired Headset"
+msgstr "有线耳麦"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Built-in Speaker"
+msgstr "内置扬声器"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Built-in Earpiece"
+msgstr "内置听筒"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "New Folder"
+msgstr "新建文件夹"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Please enter name"
+msgstr "请输入名称"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Create"
+msgstr "创建"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Could not check if the device is on AC power: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Android device info:"
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Manufacturer: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Product: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Model: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "API level: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Supported ABIs: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Choose default cover picture"
+msgstr "选择默认封面"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Choose skin file"
+msgstr "选择皮肤文件"
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Multicast log toggling failed: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "Toggling multicast lock: "
+msgstr ""
+
+#: smali:Utility
+msgctxt "smali"
+msgid "OFF"
+msgstr ""
+
+#: smali:DiscoveryView smali:MainView smali:PairingView smali:UnpairView
+msgctxt "smali"
+msgid "TuneFUSION"
+msgstr ""
+
+#: smali:PairingView
+msgctxt "smali"
+msgid "Folder cleared, pairing..."
+msgstr ""
+
+#: smali:PairingView
+msgctxt "smali"
+msgid "Clearing folder..."
+msgstr ""
+
+#: smali:PairingView
+msgctxt "smali"
+msgid "Pairing..."
+msgstr ""
+
+#: smali:PairingView
+msgctxt "smali"
+msgid "Selected folder: "
+msgstr ""
+
+#: smali:PairingView
+msgctxt "smali"
+msgid "(tap to configure)"
+msgstr "（点击配置）"
+
+#: smali:UnpairView
+msgctxt "smali"
+msgid "Pairing has been removed."
+msgstr ""
+
+#: smali:UnpairView
+msgctxt "smali"
+msgid "Deleted."
+msgstr ""
+
+#: smali:UnpairView
+msgctxt "smali"
+msgid "Deleting..."
 msgstr ""
 
 #. stale: not found in this build

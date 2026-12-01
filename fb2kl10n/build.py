@@ -38,20 +38,47 @@ def repack_elf(apk, tree, translations):
     return report
 
 
-def write_values(tree, lang, translations):
-    if not translations:
+def write_values(tree, lang, entries):
+    """Generate res/values-<lang>/fb2k.xml from the arsc entries.
+
+    The resource key comes from the entry's `arsc:<key>` reference; falling back
+    to a text lookup is ambiguous (several keys can share the same English
+    value, and picking the wrong one collides with the library's own zh-rCN).
+    """
+    if not entries:
         return 0
     d = os.path.join(tree, 'res', 'values-%s' % lang.replace('_', '-r'))
     os.makedirs(d, exist_ok=True)
     lines = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>']
-    for en, zh in sorted(translations.items()):
-        key = _arsc_key(tree, en)
-        if not key:
+    n = 0
+    existing = _existing_keys(d)
+    for e in entries:
+        key = _key_from_refs(e) or _arsc_key(tree, e.msgid)
+        if not key or key.startswith(('abc_', 'androidx_')):
             continue
-        lines.append('    <string name="%s">%s</string>' % (key, _xml_escape(zh)))
+        if key in existing:
+            # the library's values-zh-rCN already defines it; a second
+            # definition makes aapt2 abort with "conflicting value"
+            continue
+        lines.append('    <string name="%s">%s</string>' % (key, _xml_escape(e.msgstr)))
+        n += 1
     lines.append('</resources>')
     open(os.path.join(d, 'fb2k.xml'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-    return len(lines) - 3
+    return n
+
+
+def _existing_keys(values_dir):
+    path = os.path.join(values_dir, 'strings.xml')
+    if not os.path.exists(path):
+        return set()
+    return set(re.findall(r'<string name="([^"]+)"', open(path, encoding='utf-8').read()))
+
+
+def _key_from_refs(entry):
+    for r in entry.refs or ():
+        if r.startswith('arsc:'):
+            return r[5:]
+    return None
 
 
 def _arsc_key(tree, english):
@@ -91,6 +118,32 @@ def apply_layouts(tree, translations):
     return n
 
 
+SMALI_CONST = re.compile(r'(const-string(?:/jumbo)?\s+[vp]\d+\s*,\s*)"((?:[^"\\]|\\.)*)"')
+
+
+def apply_smali(tree, translations):
+    """Rewrite `const-string` values inside the app package's smali files."""
+    if not translations:
+        return 0, 0
+    files = hits = 0
+    for path in scan.smali_files(tree):
+        text = open(path, encoding='utf-8').read()
+
+        def repl(m):
+            nonlocal hits
+            if scan.smali_unescape(m.group(2)) in translations:
+                hits += 1
+                zh = translations[scan.smali_unescape(m.group(2))]
+                return m.group(1) + '"' + scan.smali_escape(zh) + '"'
+            return m.group(0)
+
+        new = SMALI_CONST.sub(repl, text)
+        if new != text:
+            open(path, 'w', encoding='utf-8', newline='\n').write(new)
+            files += 1
+    return files, hits
+
+
 def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     po_path = os.path.join(repo_root, 'po', '%s.po' % lang)
     entries = po.load(po_path)
@@ -100,11 +153,18 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
 
     tree = scan.decode(apk, os.path.join(repo_root, 'build', 'apktool'))
     report = repack_elf(apk, tree, tr.get('elf', {}))
-    n_vals = write_values(tree, lang, tr.get('arsc', {}))
+    n_vals = write_values(tree, lang, [e for e in entries
+                                       if e.ctxt == 'arsc' and e.msgstr])
     n_layout = apply_layouts(tree, tr.get('layout', {}))
+    n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {}))
 
     unsigned = os.path.join(repo_root, 'build', 'rebuilt.apk')
+    if os.path.exists(unsigned):
+        os.remove(unsigned)
     run([shutil.which('apktool'), 'b', tree, '-o', unsigned], 'apktool b')
+    if not os.path.exists(unsigned):
+        # apktool.bat returns 0 even when aapt2 fails; never trust the exit code
+        raise RuntimeError('apktool b produced no output - check the aapt2 errors above')
 
     zipalign, apksigner = find_tools()
     aligned = os.path.join(repo_root, 'build', 'aligned.apk')
@@ -127,6 +187,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
           % (report['applied'], report['adds'], report['relocs'], report['phdr']))
     print('arsc:    %d strings' % n_vals)
     print('layout:  %d files touched' % n_layout)
+    print('smali:   %d const-string replaced in %d files' % (n_smali, n_smali_files))
     print('built', out)
     if not keep_tree:
         shutil.rmtree(tree, ignore_errors=True)

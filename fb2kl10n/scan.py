@@ -72,6 +72,81 @@ def scan_elf(so_path):
     return out
 
 
+CONST_RE = re.compile(r'const-string(?:/jumbo)?\s+[vp]\d+\s*,\s*"((?:[^"\\]|\\.)*)"')
+APP_SMALI = os.path.join('com', 'foobar2000', 'foobar2000')
+# all-caps group titles (PLAYBACK, UTILITIES, ...), 3..18 chars, no punctuation
+HEADER_RE = re.compile(r'^[A-Z][A-Z ]{2,17}$')
+KEYLIKE = re.compile(r'^(Android|core|ui|display|library|playback)\.')
+
+
+def smali_unescape(s):
+    out, i = [], 0
+    while i < len(s):
+        c = s[i]
+        if c == '\\' and i + 1 < len(s):
+            n = s[i + 1]
+            if n == 'u' and i + 5 < len(s):
+                out.append(chr(int(s[i + 2:i + 6], 16)))
+                i += 6
+                continue
+            out.append({'n': '\n', 't': '\t', 'r': '\r', '"': '"', "'": "'",
+                        '\\': '\\'}.get(n, n))
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def smali_escape(s):
+    return (s.replace('\\', '\\\\').replace('"', '\\"')
+             .replace('\n', '\\n').replace('\t', '\\t').replace('\r', '\\r'))
+
+
+def smali_files(tree):
+    for name in sorted(os.listdir(tree)):
+        if not name.startswith('smali'):
+            continue
+        root = os.path.join(tree, name, APP_SMALI)
+        if not os.path.isdir(root):
+            continue
+        for dirpath, _dirs, files in os.walk(root):
+            for f in files:
+                if f.endswith('.smali'):
+                    yield os.path.join(dirpath, f)
+
+
+def is_smali_ui(s):
+    if not (2 <= len(s) <= 90):
+        return False
+    if any(c in s for c in '%\n\r\t\\{}<>'):
+        return False
+    if KEYLIKE.match(s) or s.startswith('http'):
+        return False
+    if HEADER_RE.match(s):
+        return True
+    if is_ui_text(s):
+        return True
+    # short button labels that the elf filter would reject (Add, Cancel, ...)
+    return bool(re.match(r'^[A-Z][a-z]{1,14}$', s))
+
+
+def scan_smali(tree):
+    out = []
+    for path in smali_files(tree):
+        try:
+            text = open(path, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        cls = os.path.basename(path)[:-6]
+        for m in CONST_RE.finditer(text):
+            val = smali_unescape(m.group(1))
+            if is_smali_ui(val):
+                out.append(po.Entry(ctxt='smali', msgid=val,
+                                    refs=['smali:%s' % cls]))
+    return out
+
+
 def scan_arsc(tree):
     path = os.path.join(tree, 'res', 'values', 'strings.xml')
     if not os.path.exists(path):
@@ -140,7 +215,8 @@ def scan(apk, lang='zh_CN', repo_root='.'):
     if not os.path.exists(so):
         raise RuntimeError('%s not found in the APK' % SO_NAME)
 
-    scanned = dedupe(scan_elf(so) + scan_arsc(tree) + scan_layout(tree))
+    scanned = dedupe(scan_elf(so) + scan_arsc(tree) + scan_layout(tree)
+                     + scan_smali(tree))
     po_path = os.path.join(repo_root, 'po', '%s.po' % lang)
     old = po.load(po_path)
     merged, stats = po.merge(old, scanned)

@@ -81,11 +81,22 @@ br   x3                 ; call(this, ptr, len)
 向导页面的标题是直接写死在 `res/layout/first_run_*.xml` 的 `android:text` 里的，既不在
 `strings.xml` 也不在 `.so`。改法是纯文本替换，`build.apply_layouts()` 负责。
 
-## 5. `smali`（TODO）
+## 5. `smali`（Java 层）
 
-页面标题（`Settings`）、分组标题（`PLAYBACK`、`UTILITIES`）是 Java 层字符串常量，
-通常在 `headerBuilder("...")` 里。计划：apktool 解码出 smali，按 `const-string`
-替换，再回编。风险是回编后 dex 会变，需要回归测试。
+**页面标题、对话框按钮、toast** 在 `classes.dex` 里，apktool 会反编译成
+`smali*/com/foobar2000/foobar2000/*.smali`，形如：
+
+```smali
+const-string v1, "About foobar2000"
+```
+
+`build.py` 在回编前按 `const-string` 做文本替换（`apply_smali`，会正确处理转义）。
+扫描时只取 app 自己的包（`com/foobar2000/foobar2000/**`），避免动到 androidx 的字符串。
+
+注意：分组标题（`SETTINGS` / `UTILITIES` / `HELP` / `PLAYBACK` / `AUDIO`）**不在这里**，
+它们是 `.so` 里的 title-case 字面量（`Settings`、`Utilities`…），界面渲染时转成大写。
+所以翻那几个词要改 elf 层。
+
 
 ## 6. 构建链路
 
