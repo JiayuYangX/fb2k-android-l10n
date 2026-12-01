@@ -154,11 +154,19 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     tr = po.as_map(entries)
 
     tree = scan.decode(apk, os.path.join(repo_root, 'build', 'apktool'))
-    report = repack_elf(apk, tree, tr.get('elf', {}))
+    # FB2K_SKIP=layout,smali,arsc,elf disables layers; used when bisecting a
+    # regression to find which layer caused it.
+    skip = {s.strip() for s in os.environ.get('FB2K_SKIP', '').split(',') if s.strip()}
+    elf_tr = dict(tr.get('elf', {}))
+    for x in (y for y in os.environ.get('FB2K_EXCLUDE', '').split('|') if y):
+        elf_tr.pop(x, None)
+    report = repack_elf(apk, tree, elf_tr) if 'elf' not in skip else {}
     n_vals = write_values(tree, lang, [e for e in entries
-                                       if e.ctxt == 'arsc' and e.msgstr])
-    n_layout = apply_layouts(tree, tr.get('layout', {}))
-    n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {}))
+                                       if e.ctxt == 'arsc' and e.msgstr]) \
+        if 'arsc' not in skip else 0
+    n_layout = apply_layouts(tree, tr.get('layout', {})) if 'layout' not in skip else 0
+    n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {})) \
+        if 'smali' not in skip else (0, 0)
 
     unsigned = os.path.join(repo_root, 'build', 'rebuilt.apk')
     if os.path.exists(unsigned):
@@ -186,7 +194,8 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     verify(out)
 
     print('elf:     %d strings, %d inline refs, %d relocations (%s)'
-          % (report['applied'], report['adds'], report['relocs'], report['phdr']))
+          % (report.get('applied', 0), report.get('adds', 0),
+             report.get('relocs', 0), report.get('phdr', 'skipped')))
     print('arsc:    %d strings' % n_vals)
     print('layout:  %d files touched' % n_layout)
     print('smali:   %d const-string replaced in %d files' % (n_smali, n_smali_files))

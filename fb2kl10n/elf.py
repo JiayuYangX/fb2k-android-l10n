@@ -16,6 +16,7 @@ reference is repointed at it.
 
 This module is import-only; see patch_cli.py for the command line.
 """
+import os
 import struct
 
 PAGE = 0x4000          # 16 KiB: Android 15+ requires 16 KiB page alignment
@@ -211,10 +212,16 @@ def apply(b, elf, translations, verbose=True):
         by_text.setdefault(s, []).append(va)
 
     todo = {}
+    forced_inplace = {}
+    forced_names = {x for x in os.environ.get('FB2K_FORCE_INPLACE', '').split('|') if x}
     missing = []
     for en, zh in translations.items():
         if en not in by_text:
             missing.append(en)
+            continue
+        if en in forced_names:
+            # keep the original address: some literals double as identity keys
+            forced_inplace[en] = by_text[en]
             continue
         todo[en] = by_text[en]
     if missing:
@@ -326,7 +333,18 @@ def apply(b, elf, translations, verbose=True):
     # the address is obtained.
     inplace = []
     referenced = {p['tgt'] for p in pairs} | {r['addend'] for r in relocs}
-    for en, vas in todo.items():
+    # entries the caller pinned to in-place patching (identity-sensitive keys)
+    for en, vas in forced_inplace.items():
+        zh = translations[en].encode('utf-8')
+        if len(zh) > len(en.encode('utf-8')):
+            print('  !! in-place only but too long: %r -> %r' % (en, zh))
+            continue
+        for va in vas:
+            off = elf.va2off(va)
+            out[off:off + len(zh)] = zh
+            out[off + len(zh)] = 0
+        inplace.append(en)
+    for en, vas in ({} if os.environ.get('FB2K_NO_INPLACE') else todo).items():
         if any(va in referenced for va in vas):
             continue
         zh = translations[en].encode('utf-8')
@@ -354,6 +372,8 @@ def apply(b, elf, translations, verbose=True):
     # the immediate to the new byte length.
     len_fixed = 0
     for p in pairs:
+        if os.environ.get('FB2K_NO_LENFIX'):
+            break
         new_len = len(new_for_va_text[p['tgt']].encode('utf-8'))
         if new_len > 0xffff:
             continue

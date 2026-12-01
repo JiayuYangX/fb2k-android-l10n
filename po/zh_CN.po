@@ -13137,7 +13137,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Edit radio URL"
-msgstr "编辑电台地址"
+msgstr ""
 
 #: elf:0x207ed4
 #. refs=1

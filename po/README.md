@@ -40,3 +40,30 @@ msgstr "媒体库"         ← 你翻译的内容
 2. 保留占位符：`%s`、`%d`、`%1$s` 必须原样保留
 3. 保留首尾空格：有些字符串靠空格拼接
 4. 术语统一看 `glossary.tsv`
+
+## 不要翻译的字符串（功能键）
+
+有些字符串**同时是功能标识**：程序会拿它的*内容*去比较，决定走哪条代码路径。
+把这类串翻掉，界面会静默地变成另一种功能——不报错，但行为错了。
+
+目前已知：
+
+| 字符串 | 翻了会怎样 |
+|---|---|
+| `Edit radio URL` | 电台书签的编辑页错用「重命名」布局（显示 `Rename:` / `To:`，而不是 `Editing item:`） |
+
+判定方法（下次遇到"某功能突然变样"时照做）：
+
+```bash
+# 1. 先确认不是别的层
+FB2K_SKIP=layout python -m fb2kl10n build --apk x.apk
+FB2K_SKIP=smali  python -m fb2kl10n build --apk x.apk
+FB2K_SKIP=elf    python -m fb2kl10n build --apk x.apk   # ← 这一步恢复正常就说明是 elf 层
+
+# 2. 再逐条排除可疑字符串
+FB2K_EXCLUDE='Edit radio URL' python -m fb2kl10n build --apk x.apk
+```
+
+定位到具体串之后，把它的 `msgstr` 留空，并在上面的表里记一笔。
+
+> 实测：即使**原地等长替换**（不改指针、不改长度）也会破坏，说明是内容比较而不是地址比较。
