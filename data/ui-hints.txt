@@ -335,7 +335,7 @@ Add Folder > 打开文件管理器 <
 6.3 > Tools > Network Passwords
 
 # (<) Network Passwords
-若无：### No network passwords saved。
+若无：### No network passwords saved.
 
 //
 Delete
@@ -357,7 +357,7 @@ Hard -6dB limiter           开关
 Meier Crossfeed             开关 (>)
 Pitch Shift                 开关 (>)
 Playback Rate Shift         开关 (>)
-Resampler (ARDFTSRC)        开关 (>)
+Resampler (ARDFTSRC)        开关 (>) 前一个()不表示图标
 Resampler (Speex)           开关 (>) 前一个()不表示图标
 Reverb                      开关 (>)
 Reverse stereo channels     开关

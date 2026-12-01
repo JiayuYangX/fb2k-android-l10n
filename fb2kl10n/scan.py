@@ -18,7 +18,7 @@ SKIP_ARSC = ('abc_', 'androidx_', 'action_bar', 'status_bar')
 # C++ identifiers, java descriptors, hex blobs, template placeholders
 UI_RE = re.compile(r'[%\n\r\t]|\\|://|::|NSt|0x[0-9a-fA-F]{4,}|\{\}|<[a-z]+>'
                    r'|^L[a-zA-Z0-9_/$]+;$|_')
-TEXT_RE = re.compile(r'android:text="([^"@][^"]*)"')
+TEXT_RE = re.compile(r'android:(?:text|hint|title|summary|contentDescription)="([^"@][^"]*)"')
 
 
 def run(cmd, what):

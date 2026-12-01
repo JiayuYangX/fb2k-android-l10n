@@ -330,15 +330,17 @@ def apply(b, elf, translations, verbose=True):
         if any(va in referenced for va in vas):
             continue
         zh = translations[en].encode('utf-8')
-        for va in vas:
-            old_len = len(en.encode('utf-8'))
-            if len(zh) > old_len:
-                continue
+        old_len = len(en.encode('utf-8'))
+        if len(zh) > old_len:
+            continue
+        patched_one = False
+        for va in vas:            # patch *every* copy, not just the first
             off = elf.va2off(va)
             out[off:off + len(zh)] = zh
             out[off + len(zh)] = 0
+            patched_one = True
+        if patched_one:
             inplace.append(en)
-            break
 
     # ---- fix hard-coded string lengths at the call sites
     #

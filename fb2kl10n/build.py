@@ -103,6 +103,7 @@ def apply_layouts(tree, translations):
     layout_dir = os.path.join(tree, 'res', 'layout')
     if not os.path.isdir(layout_dir):
         return 0
+    attrs = ('text', 'hint', 'title', 'summary', 'contentDescription')
     for name in os.listdir(layout_dir):
         if not name.endswith('.xml'):
             continue
@@ -110,8 +111,9 @@ def apply_layouts(tree, translations):
         txt = open(path, encoding='utf-8').read()
         out = txt
         for en, zh in translations.items():
-            out = out.replace('android:text="%s"' % en,
-                              'android:text="%s"' % _xml_escape(zh))
+            for a in attrs:
+                out = out.replace('android:%s="%s"' % (a, en),
+                                  'android:%s="%s"' % (a, _xml_escape(zh)))
         if out != txt:
             open(path, 'w', encoding='utf-8').write(out)
             n += 1

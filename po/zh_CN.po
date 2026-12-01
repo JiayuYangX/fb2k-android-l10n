@@ -219,7 +219,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Searching for compatible deivces..."
-msgstr ""
+msgstr "正在搜索兼容设备…"
 
 #: elf:0x1de526
 #. refs=1
@@ -2499,7 +2499,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Searching for devices..."
-msgstr ""
+msgstr "正在搜索设备…"
 
 #: elf:0x1e6089
 #. refs=3
@@ -8037,7 +8037,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Edit"
-msgstr ""
+msgstr "编辑"
 
 #: elf:0x1f73d2
 #. refs=1
@@ -8643,7 +8643,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "No user skins found."
-msgstr ""
+msgstr "未找到用户皮肤。"
 
 #: elf:0x1f8ff5
 #. refs=1
@@ -9207,7 +9207,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "No network passwords saved."
-msgstr ""
+msgstr "没有保存的网络密码。"
 
 #: elf:0x1fb14e
 #. refs=1
@@ -12579,7 +12579,7 @@ msgstr "上下文菜单"
 #. refs=1
 msgctxt "elf"
 msgid "The folder is empty."
-msgstr ""
+msgstr "文件夹为空。"
 
 #: elf:0x206320
 #. refs=1
@@ -13143,7 +13143,7 @@ msgstr "编辑电台地址"
 #. refs=1
 msgctxt "elf"
 msgid "Searching for servers..."
-msgstr ""
+msgstr "正在搜索服务器…"
 
 #: elf:0x207eed
 #. refs=2
@@ -19689,7 +19689,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Shuffle"
-msgstr "随机播放"
+msgstr "随机"
 
 #: elf:0x2bbe9a elf:0x2c6378 elf:0x325770
 #. refs=1
@@ -22476,3 +22476,15 @@ msgstr "播放增益"
 msgctxt "smali"
 msgid "Default"
 msgstr "默认"
+
+msgctxt "elf"
+msgid "OK"
+msgstr "确定"
+
+msgctxt "layout"
+msgid "search settings"
+msgstr "搜索设置"
+
+msgctxt "layout"
+msgid "search for station, country, language"
+msgstr "搜索电台、国家、语言"
