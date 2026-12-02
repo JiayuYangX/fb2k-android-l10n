@@ -8187,13 +8187,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: indexing..."
-msgstr ""
+msgstr "状态: 索引中…"
 
 #: elf:0x1f7857
 #. refs=1
 msgctxt "elf"
 msgid "Status: "
-msgstr ""
+msgstr "状态: "
 
 #: elf:0x1f7860
 #. refs=1
@@ -12765,7 +12765,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: idle; "
-msgstr ""
+msgstr "状态: 空闲; "
 
 #: elf:0x2068a4
 #. refs=1
@@ -14409,7 +14409,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: idle"
-msgstr ""
+msgstr "状态: 空闲"
 
 #: elf:0x20bdba
 #. refs=1
@@ -15825,7 +15825,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Image cache: "
-msgstr ""
+msgstr "图片缓存: "
 
 #: elf:0x21130d
 #. refs=1
@@ -21492,7 +21492,7 @@ msgstr "关于 foobar2000"
 #: smali:AboutNSI
 msgctxt "smali"
 msgid "FFmpeg version: "
-msgstr ""
+msgstr "FFmpeg 版本: "
 
 #: smali:AddURLDialog
 msgctxt "smali"
@@ -22032,7 +22032,7 @@ msgstr "选择"
 #: smali:PrefsAdvanced
 msgctxt "smali"
 msgid "(empty)"
-msgstr "（空）"
+msgstr "(空)"
 
 #: smali:PrefsDSP
 msgctxt "smali"
@@ -22540,3 +22540,7 @@ msgstr ""
 msgctxt "elf"
 msgid "FFmpeg version:"
 msgstr "FFmpeg 版本:"
+
+msgctxt "elf"
+msgid "reset"
+msgstr "重置"
