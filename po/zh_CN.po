@@ -3153,7 +3153,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "The folder is empty"
-msgstr ""
+msgstr "文件夹为空"
 
 #: elf:0x1e7d78
 #. refs=1
@@ -15825,7 +15825,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Image cache: "
-msgstr "图片缓存："
+msgstr "图片缓存: "
 
 #: elf:0x21130d
 #. refs=1
@@ -22544,3 +22544,7 @@ msgstr "FFmpeg 版本:"
 msgctxt "elf"
 msgid "reset"
 msgstr "重置"
+
+msgctxt "elf"
+msgid "Nowhere to search, library is empty.\nPlease add some music first."
+msgstr "没有可搜索的内容，媒体库为空。\n请先添加一些音乐。"

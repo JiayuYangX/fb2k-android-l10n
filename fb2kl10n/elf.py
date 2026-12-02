@@ -166,41 +166,64 @@ def encode_add_imm(pc, page, target, rd, rn, sf=1):
 
 
 def _fix_length_immediate(out, elf, add_addr, old_len, new_len):
-    """Look just past `add` for `movz wN, #old_len` and rewrite the immediate."""
+    """Find `movz wN, #old_len` near the call site and rewrite it.
+
+    The length immediate sits either just *after* adrp+add (the common case)
+    or a few instructions *before* it, when the compiler hoisted it above the
+    adrp pair - both shapes are matched here."""
     from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
     from capstone.arm64 import ARM64_OP_IMM, ARM64_OP_REG
     md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
     md.detail = True
-    off = elf.va2off(add_addr)
-    code = bytes(out[off:off + 0x20])
-    seen_add = False
-    changed = False
-    for ins in md.disasm(code, add_addr):
-        if not seen_add:
-            seen_add = ins.address == add_addr
-            continue
-        if ins.mnemonic not in ('mov', 'movz'):
-            if ins.mnemonic in ('ret', 'br', 'b', 'bl', 'blr'):
-                break
-            continue
-        if len(ins.operands) != 2:
-            continue
-        rd, imm = ins.operands
-        if rd.type != ARM64_OP_REG or imm.type != ARM64_OP_IMM:
-            continue
-        if imm.imm != old_len:
-            continue
-        reg = ins.reg_name(rd.reg) or ''
-        if not (reg.startswith('w') or reg.startswith('x')):
-            continue
-        w_off = elf.va2off(ins.address)
+
+    def _try(addr, length):
+        off = elf.va2off(addr)
+        code = bytes(out[off:off + length])
+        seen_add = False
+        for ins in md.disasm(code, addr):
+            if not seen_add:
+                seen_add = ins.address == add_addr
+                continue
+            if ins.mnemonic not in ('mov', 'movz'):
+                if ins.mnemonic in ('ret', 'br', 'b', 'bl', 'blr'):
+                    break
+                continue
+            if len(ins.operands) != 2:
+                continue
+            rd, imm = ins.operands
+            if rd.type != ARM64_OP_REG or imm.type != ARM64_OP_IMM:
+                continue
+            if imm.imm != old_len:
+                continue
+            reg = ins.reg_name(rd.reg) or ''
+            if not (reg.startswith('w') or reg.startswith('x')):
+                continue
+            w_off = elf.va2off(ins.address)
+            word = struct.unpack_from('<I', out, w_off)[0]
+            word = (word & ~(0xFFFF << 5)) | ((new_len & 0xFFFF) << 5)
+            struct.pack_into('<I', out, w_off, word)
+            return True
+        return False
+
+    if _try(add_addr, 0x20):
+        return True
+    # hoisted-before case: scan the 0x30 bytes leading up to the add
+    before = add_addr - 0x30
+    best = None
+    off = elf.va2off(before)
+    for ins in md.disasm(bytes(out[off:off + 0x30]), before):
+        if ins.mnemonic in ('mov', 'movz') and len(ins.operands) == 2:
+            rd, imm = ins.operands
+            if (rd.type == ARM64_OP_REG and imm.type == ARM64_OP_IMM
+                    and imm.imm == old_len):
+                best = ins.address
+    if best is not None:
+        w_off = elf.va2off(best)
         word = struct.unpack_from('<I', out, w_off)[0]
-        # MOVZ: keep everything, swap the 16-bit immediate field (bits 20:5)
         word = (word & ~(0xFFFF << 5)) | ((new_len & 0xFFFF) << 5)
         struct.pack_into('<I', out, w_off, word)
-        changed = True
-        break
-    return changed
+        return True
+    return False
 
 
 def apply(b, elf, translations, verbose=True):
