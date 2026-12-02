@@ -59,8 +59,24 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 
 ### 1.5 `skin`：还没做
 
-`.fbskin` 是改了后缀的 ZIP，里面是 `skindef.txt`（**UTF-16**）+ 各分辨率的布局 `.txt` + PNG。
-目前没做替换（见"未解决"里的皮肤名）。
+`.fbskin` 是改了后缀的 ZIP，里面是 `skindef.txt`（**UTF-16**）+ 各分辨率的布局 `.txt`
+（**也是 UTF-16**）+ PNG。目前没做替换（见"未解决"里的皮肤名）。
+
+因为都是 UTF-16，用 grep 搜 ASCII 是搜不到的，必须先解码——这一点在排查"找不到字面量"时
+很容易被忽略。
+
+皮肤布局里长这样（节选）：
+
+```
+[rectangle] background
+[albumart] ...
+[label] [font-info]Not Playing      ← 皮肤里也有硬编码文本
+[position] / [currentposition] / [length]
+[button] ...
+```
+
+`res/vO.fbskin` 里还带着一整套浏览树图标：`Folder-Album.png`、`Folder-Artist.png`、
+`Folder-All.png`…（见 4.4）。
 
 ---
 
