@@ -22552,3 +22552,7 @@ msgstr "没有可搜索的内容，媒体库为空。\n请先添加一些音乐�
 msgctxt "elf"
 msgid "Scanning folder failed:\n"
 msgstr "扫描文件夹失败：\n"
+
+msgctxt "elf"
+msgid "Created new playlist:\n"
+msgstr "已创建播放列表：\n"
