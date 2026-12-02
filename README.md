@@ -4,7 +4,7 @@ foobar2000 安卓版的汉化补丁与工具链。
 
 **仓库里不含原版 APK，也不含任何官方二进制。** 你自己提供 APK，本地构建出带翻译的包。
 
-当前进度：**简体中文，467 条已翻译**（向导、工具页、设置页、DSP、媒体库、回放增益扫描器、
+当前进度：**简体中文，494 条已翻译**（向导、工具页、设置页、DSP、媒体库、回放增益扫描器、
 关于页、皮肤页等）。剩余的未解决项和原因见 [docs/pitfalls.md](docs/pitfalls.md)。
 
 ---
@@ -19,6 +19,7 @@ foobar2000 安卓版的界面文案**不在 `strings.xml` 里**，而是编译�
 | `arsc` | `res/values/strings.xml` | 15 条 | 生成 `values-zh-rCN/` |
 | `layout` | `res/layout/*.xml` 里的 `text`/`hint`/`title`/`summary` | 数十条 | 直接改 XML |
 | `smali` | `classes.dex` 的字符串常量（页面标题、分组、按钮） | ~276 条 | 改 `const-string` 再回编 |
+| `display` | 运行时生成的界面文本（浏览树条目名等） | 27 条 | 在 Java getter 里加字典查表 |
 | `skin` | `.fbskin`（其实是 ZIP）里的字面量 | 少数 | **TODO** |
 
 细节见 [docs/how-it-works.md](docs/how-it-works.md)，坑和未解决项见
@@ -105,9 +106,9 @@ docs/
 - **必须卸载原版再装**。签名不同，`adb install -r` 会失败。数据（播放列表、设置）会丢，
   先自己备份 `/sdcard/Android/data/com.foobar2000.foobar2000/`。
 - **升级 APP 版本**时不要手改 PO，跑一遍 `scan` 让它自动对齐，见 [docs/upgrade.md](docs/upgrade.md)。
-- **浏览页的分类名改不了**（`Album` / `Title` / `Composer` / `Genre` / `Style` /
-  `Shuffle All Tracks` / `Advanced Search`）。它们是运行时由字段名或标识符生成的，
-  二进制里没有可直接替换的字面量。要解决得改生成函数。
+- **浏览页的分类名**（`Album` / `Title` / `Composer` / `Shuffle All Tracks` /
+  `Advanced Search` …）是运行时生成的，二进制里没有可直接替换的字面量。
+  现在由 `display` 层在**显示前**替换，见 [docs/pitfalls.md](docs/pitfalls.md) 的 1.6。
 
 
 

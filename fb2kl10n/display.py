@@ -1,7 +1,15 @@
-"""Generate a smali helper *inside* an existing class (BrowseItem) and hook its
-text getters - adding a brand new class file made apktool's smali choke.
+"""Display-time substitution for strings the app builds at runtime.
 
-Usage (build.py): display.apply_display(tree, [(en, zh), ...])
+The browse tree titles are not literals: they are produced from tag-field names
+(`album` -> `Album`).  Translating those names would break library lookups, so
+instead we translate **the text on its way to the screen**:
+
+  * append a static `l10ntr(String)String` to `BrowseItem.smali`, built from the
+    `msgctxt "display"` entries of the PO file;
+  * call it from `getTitle()` / `getSubTitle()` right after the native call
+    returns.
+
+The native side keeps its English identifiers; only the rendered string differs.
 """
 import os
 import re
@@ -18,12 +26,15 @@ HELPER = '''
 .end method
 '''
 
+HOOKS = ('getTitle', 'getSubTitle')
+
 
 def _escape(s):
     return s.replace('\\', '\\\\').replace('"', '\\"')
 
 
 def build_method(pairs):
+    """Return the smali source of l10ntr() for the given (english, chinese) list."""
     body = []
     last = len(pairs) - 1
     for i, (en, zh) in enumerate(pairs):
@@ -39,30 +50,27 @@ def build_method(pairs):
     return HELPER % ('\n'.join(body))
 
 
-HOOKS = ('getTitle', 'getSubTitle')
+def _app_package(tree):
+    for name in os.listdir(tree):
+        if not name.startswith('smali'):
+            continue
+        path = os.path.join(tree, name, 'com', 'foobar2000', 'foobar2000')
+        if os.path.isdir(path):
+            return path
+    return None
 
 
 def apply_display(tree, pairs):
+    """Append l10ntr() to BrowseItem and route its text getters through it."""
     if not pairs:
         return 0
-    limit = os.environ.get('FB2K_DISPLAY_LIMIT')
-    if limit:
-        pairs = pairs[:int(limit)]
-
-    target = None
-    for d in os.listdir(tree):
-        if not d.startswith('smali'):
-            continue
-        p = os.path.join(tree, d, 'com', 'foobar2000', 'foobar2000')
-        if os.path.isdir(p):
-            target = p
-            break
-    if target is None:
+    package = _app_package(tree)
+    if package is None:
         return 0
-
-    path = os.path.join(target, 'BrowseItem.smali')
+    path = os.path.join(package, 'BrowseItem.smali')
     if not os.path.exists(path):
         return 0
+
     text = open(path, encoding='utf-8').read()
     if 'fb2kl10n display-time' in text:
         return 0
@@ -74,15 +82,15 @@ def apply_display(tree, pairs):
         if not m:
             continue
         body = m.group(2)
-        mres = re.search(r'\n\s*move-result-object (p0|v0)', body)
-        if not mres:
+        result = re.search(r'\n\s*move-result-object (p0|v0)', body)
+        if not result:
             continue
-        reg = mres.group(1)
-        keep = mres.group(0)
-        ins = (keep + '\n\n    invoke-static {%s}, Lcom/foobar2000/foobar2000/'
-               'BrowseItem;->l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
-               '    move-result-object %s' % (reg, reg))
-        new_body = body[:mres.start()] + ins + body[mres.end():]
+        reg = result.group(1)
+        insert = (result.group(0) +
+                  '\n\n    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+                  'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                  '    move-result-object %s' % (reg, reg))
+        new_body = body[:result.start()] + insert + body[result.end():]
         text = text[:m.start(2)] + new_body + text[m.end(2):]
         hooked += 1
 

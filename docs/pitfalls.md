@@ -19,6 +19,7 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 | `arsc` | `res/values/strings.xml` | 15 条 | 读 XML | 生成 `values-zh-rCN/fb2k.xml` |
 | `layout` | `res/layout/*.xml` 的属性值 | 数十条 | 正则抓属性 | 直接改 XML |
 | `smali` | `classes.dex` 的 `const-string` | ~276 条 | 正则抓 `const-string` | 改 smali 再回编 |
+| `display` | 运行时生成的界面文本 | 27 条 | PO 里的 `msgctxt "display"` | 在 Java getter 里加一层字典查表 |
 | `skin` | `res/*.fbskin`（其实是 ZIP） | 少数 | 解包读 `skindef.txt` 等 | **未实现** |
 
 ### 1.1 `elf`：为什么要"重定向"而不是直接改字节
@@ -57,9 +58,7 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 `const-string` 遍布整个 dex，但只处理 `smali*/com/foobar2000/foobar2000/**`，
 避免动到 androidx 的文案。替换要处理转义（`\"` `\n` `\uXXXX`）。
 
-### 1.5 `skin`：还没做
-
-`.fbskin` 是改了后缀的 ZIP，里面是 `skindef.txt`（**UTF-16**）+ 各分辨率的布局 `.txt`
+### 1.5 `skin`：还没做`.fbskin` 是改了后缀的 ZIP，里面是 `skindef.txt`（**UTF-16**）+ 各分辨率的布局 `.txt`
 （**也是 UTF-16**）+ PNG。目前没做替换（见"未解决"里的皮肤名）。
 
 因为都是 UTF-16，用 grep 搜 ASCII 是搜不到的，必须先解码——这一点在排查"找不到字面量"时
@@ -77,6 +76,34 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 
 `res/vO.fbskin` 里还带着一整套浏览树图标：`Folder-Album.png`、`Folder-Artist.png`、
 `Folder-All.png`…（见 4.4）。
+
+### 1.6 `display`：只在"显示前"替换
+
+有些文本是运行时算出来的（浏览树的条目名就是），任何字面量替换都碰不到它们。
+但它们**最终都要经过 Java 的 getter 才显示**，所以可以在那一层做替换：
+
+```smali
+.method public getTitle()Ljava/lang/String;
+    iget-wide v0, p0, ...->mNativeObj:J
+    invoke-direct {p0, v0, v1}, ...->getTitleN(J)Ljava/lang/String;
+    move-result-object p0
+    invoke-static {p0}, ...->l10ntr(Ljava/lang/String;)Ljava/lang/String;   ← 插入
+    move-result-object p0
+    return-object p0
+.end method
+```
+
+`l10ntr()` 由构建脚本生成（一串 `equals` → 返回译文），内容来自 PO 里
+`msgctxt "display"` 的条目。原生代码里的英文标识符**一个字都没动**，所以：
+
+- 字段名、皮肤 id、命令名照常参与比较和查表；
+- 只有渲染出来的字符串变了。
+
+目前挂在 `BrowseItem.getTitle()` 上，解决的就是浏览树那一屏（含 Advanced Search 的 12 项）。
+
+> **写 smali 的坑**：这版 apktool 只认 `.end method`（中间有空格），
+> 写成 `.endmethod` 会报 `Error for input '.endmethod': Invalid directive`，
+> 而且报错行号指向方法末尾，很容易误判成语法/标签/编码问题。
 
 ---
 
@@ -324,7 +351,7 @@ smali（不区分大小写搜 `volume`，只命中 androidx 的 `ParcelableVolum
 - `1 album already has ReplayGain information.` / `4 albums need scanning.`
   （**复数模板**，`%d album(s) …` 之类，还没定位）
 
-### 4.4 运行时拼接（D-3）
+### 4.4 运行时拼接（D-3）——已用 `display` 层解决
 
 | 界面 | 显示 | 说明 |
 |---|---|---|
@@ -332,6 +359,11 @@ smali（不区分大小写搜 `volume`，只命中 androidx 的 `ParcelableVolum
 | 浏览页 | `Shuffle All Tracks` / `Shuffle All Albums` | 老版本是字面量（见下），新版没有 |
 | 浏览页 | `Advanced Search` | 任何层都搜不到 |
 | Advanced Search 内 | `Artist / Album`、`Album by Release`、`Compilation`、`Bits`、`Conductor`、`Chorus`、`Orchestra`、`Soloists`、`Instrument`、`Period`、`Type`、`Year` … | 同上 |
+
+**解决办法**：不动原生字符串，改在 `BrowseItem.getTitle()` 显示前查表替换（见 1.6）。
+PO 里对应条目的 `msgctxt` 是 `display`，构建时自动生成字典方法并挂钩。
+
+实测效果：整屏变中文，分组行为、tag 查询、Advanced Search 全部正常。
 
 证据：
 
@@ -417,7 +449,9 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
              ├─ 在布局里 → 注意 textAllCaps（搜 title-case 而不是全大写）、
              │              注意运行时可能被 Java 覆盖（坑 14）
              ├─ 在 smali 里 → 加 smali 条目即可（dex 不受长度限制）
-             └─ 都没有 → 字段名 / 标识符 / 拼接（见第三节 D 类），需要改代码
+             └─ 都没有 → 字段名 / 标识符 / 拼接（见第三节 D 类）
+                        不过别急着写"无解"：如果它最终要经过某个 Java getter
+                        才显示，可以挂到 `display` 层（见 1.6）在显示前替换
 ```
 
 ### 覆盖率报告：一次列出所有"漏掉的界面文本"
@@ -440,24 +474,26 @@ py -3 missing_ui.py            # → .so 候选 / smali 候选 / 布局候选
 
 `.so` 那部分的候选有 7000+ 条（大量是 SQL、编解码器、路径），噪声很大，主要看 smali 和布局两份。
 
-### 调试开关
+### 调试方法（曾经用的开关已移除）
 
-构建时可用环境变量定位问题：
+排查过程中临时加过一组环境变量开关（`FB2K_SKIP` / `FB2K_EXCLUDE` /
+`FB2K_FORCE_INPLACE` / `FB2K_NO_INPLACE` / `FB2K_NO_LENFIX`），用来逐层二分定位
+"改了没生效"的字符串。问题定位完之后这些开关已经从代码里删掉了，需要时按下面的思路复现：
 
-```bash
-FB2K_SKIP=layout,smali,arsc,elf      # 跳过某一层（二分定位用）
-FB2K_EXCLUDE='Edit radio URL|Scan'   # elf 层跳过指定 msgid（用 | 分隔）
-FB2K_FORCE_INPLACE='xxx'             # 强制某条走原地覆盖，保留原地址
-FB2K_NO_INPLACE=1                    # 关闭原地覆盖兜底
-FB2K_NO_LENFIX=1                     # 关闭长度立即数修补
+```python
+# 二分：先整层跳过，看现象是否消失
+#   elf     -> 注释掉 build() 里的 repack_elf(...)
+#   layout  -> 注释掉 apply_layouts(...)
+#   smali   -> 注释掉 apply_smali(...)
+#   display -> 注释掉 display.apply_display(...)
+# 再在层内逐条排除：把可疑 msgid 的 msgstr 清空后重建
 ```
 
 典型用法（怀疑某条字符串改坏了功能）：
 
-```bash
-FB2K_SKIP=elf  python -m fb2kl10n build --apk x.apk   # 恢复正常 → 问题在 elf 层
-FB2K_EXCLUDE='那条字符串' python -m fb2kl10n build --apk x.apk
-```
+1. 跳过 `elf` 层 → 现象消失，说明问题在 elf；
+2. 清空那条的译文 → 现象消失，就锁定到具体字符串；
+3. 记进 `po/README.md` 的"功能键"表，保持英文。
 
 ---
 

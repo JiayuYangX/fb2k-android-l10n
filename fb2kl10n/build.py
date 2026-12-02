@@ -154,23 +154,14 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     tr = po.as_map(entries)
 
     tree = scan.decode(apk, os.path.join(repo_root, 'build', 'apktool'))
-    # FB2K_SKIP=layout,smali,arsc,elf disables layers; used when bisecting a
-    # regression to find which layer caused it.
-    skip = {s.strip() for s in os.environ.get('FB2K_SKIP', '').split(',') if s.strip()}
-    elf_tr = dict(tr.get('elf', {}))
-    for x in (y for y in os.environ.get('FB2K_EXCLUDE', '').split('|') if y):
-        elf_tr.pop(x, None)
-    report = repack_elf(apk, tree, elf_tr) if 'elf' not in skip else {}
+    report = repack_elf(apk, tree, tr.get('elf', {}))
     n_vals = write_values(tree, lang, [e for e in entries
-                                       if e.ctxt == 'arsc' and e.msgstr]) \
-        if 'arsc' not in skip else 0
-    n_layout = apply_layouts(tree, tr.get('layout', {})) if 'layout' not in skip else 0
-    n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {})) \
-        if 'smali' not in skip else (0, 0)
+                                       if e.ctxt == 'arsc' and e.msgstr])
+    n_layout = apply_layouts(tree, tr.get('layout', {}))
+    n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {}))
     n_disp = display.apply_display(
         tree, [(e.msgid, e.msgstr) for e in entries
-               if e.ctxt == 'display' and e.msgstr]) \
-        if 'display' not in skip and os.environ.get('FB2K_DISPLAY') else 0
+               if e.ctxt == 'display' and e.msgstr])
 
     unsigned = os.path.join(repo_root, 'build', 'rebuilt.apk')
     if os.path.exists(unsigned):
