@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import zipfile
 
-from . import elf, po, scan, width
+from . import elf, po, scan, width, display
 
 SO_NAME = scan.SO_NAME
 TEXT_RE = scan.TEXT_RE
@@ -167,6 +167,10 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     n_layout = apply_layouts(tree, tr.get('layout', {})) if 'layout' not in skip else 0
     n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {})) \
         if 'smali' not in skip else (0, 0)
+    n_disp = display.apply_display(
+        tree, [(e.msgid, e.msgstr) for e in entries
+               if e.ctxt == 'display' and e.msgstr]) \
+        if 'display' not in skip and os.environ.get('FB2K_DISPLAY') else 0
 
     unsigned = os.path.join(repo_root, 'build', 'rebuilt.apk')
     if os.path.exists(unsigned):
@@ -199,6 +203,8 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     print('arsc:    %d strings' % n_vals)
     print('layout:  %d files touched' % n_layout)
     print('smali:   %d const-string replaced in %d files' % (n_smali, n_smali_files))
+    print('display: %d entries, %d getters hooked' % (
+        len([e for e in entries if e.ctxt == 'display' and e.msgstr]), n_disp))
     print('built', out)
     if not keep_tree:
         shutil.rmtree(tree, ignore_errors=True)

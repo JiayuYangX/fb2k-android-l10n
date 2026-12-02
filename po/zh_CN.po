@@ -22644,3 +22644,111 @@ msgstr "文件已存在"
 msgctxt "smali"
 msgid "file not found"
 msgstr "文件未找到"
+
+msgctxt "display"
+msgid "Album Artist / Album"
+msgstr "专辑艺术家 / 专辑"
+
+msgctxt "display"
+msgid "Album"
+msgstr "专辑"
+
+msgctxt "display"
+msgid "Title"
+msgstr "标题"
+
+msgctxt "display"
+msgid "Shuffle All Tracks"
+msgstr "随机播放所有曲目"
+
+msgctxt "display"
+msgid "Shuffle All Albums"
+msgstr "随机播放所有专辑"
+
+msgctxt "display"
+msgid "Composer"
+msgstr "作曲"
+
+msgctxt "display"
+msgid "Genre"
+msgstr "流派"
+
+msgctxt "display"
+msgid "Style"
+msgstr "风格"
+
+msgctxt "display"
+msgid "Advanced Search"
+msgstr "高级搜索"
+
+msgctxt "display"
+msgid "Artist / Album"
+msgstr "艺术家 / 专辑"
+
+msgctxt "display"
+msgid "Album by Release"
+msgstr "按发行时间排列的专辑"
+
+msgctxt "display"
+msgid "Album by Artist"
+msgstr "按艺术家排列的专辑"
+
+msgctxt "display"
+msgid "Compilation"
+msgstr "合辑"
+
+msgctxt "display"
+msgid "Bits"
+msgstr "位深"
+
+msgctxt "display"
+msgid "Contributing Artist"
+msgstr "参与艺术家"
+
+msgctxt "display"
+msgid "Conductor"
+msgstr "指挥"
+
+msgctxt "display"
+msgid "Chorus"
+msgstr "合唱"
+
+msgctxt "display"
+msgid "Orchestra"
+msgstr "乐团"
+
+msgctxt "display"
+msgid "Soloists"
+msgstr "独奏者"
+
+msgctxt "display"
+msgid "Instrument"
+msgstr "乐器"
+
+msgctxt "display"
+msgid "Period"
+msgstr "时期"
+
+msgctxt "display"
+msgid "Type"
+msgstr "类型"
+
+msgctxt "display"
+msgid "Year"
+msgstr "年份"
+
+msgctxt "display"
+msgid "Volume"
+msgstr "音量"
+
+msgctxt "display"
+msgid "RESET"
+msgstr "重置"
+
+msgctxt "display"
+msgid "White"
+msgstr "白色"
+
+msgctxt "display"
+msgid "Black"
+msgstr "黑色"
