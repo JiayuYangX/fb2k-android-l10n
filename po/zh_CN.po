@@ -1323,7 +1323,7 @@ msgstr "实用工具"
 #. refs=1
 msgctxt "elf"
 msgid "Down"
-msgstr "下移"
+msgstr "减少"
 
 #: elf:0x1e1b34
 #. refs=1
@@ -3219,7 +3219,7 @@ msgstr "允许不受信任的 HTTPS 来源"
 #. refs=1
 msgctxt "elf"
 msgid "Show bookmarks inline"
-msgstr ""
+msgstr "内嵌显示书签"
 
 #: elf:0x1e7f57
 #. refs=5
@@ -3309,7 +3309,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Volume Ramping"
-msgstr ""
+msgstr "音量渐变"
 
 #: elf:0x1e8323
 #. refs=1
@@ -3939,7 +3939,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Last rescanned: "
-msgstr ""
+msgstr "上次扫描: "
 
 #: elf:0x1ea0af
 #. refs=1
@@ -4491,7 +4491,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Loops"
-msgstr ""
+msgstr "循环次数"
 
 #: elf:0x1ebcf3
 #. refs=1
@@ -5097,7 +5097,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Stop after current"
-msgstr "当前曲目结束后停止"
+msgstr "当前曲目播完后停止"
 
 #: elf:0x1edb96
 #. refs=1
@@ -5649,7 +5649,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Smooth seek/pause/volume"
-msgstr "平滑跳转/暂停/音量"
+msgstr "平滑定位/暂停/音量"
 
 #: elf:0x1efc00
 #. refs=1
@@ -5757,7 +5757,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Use Amiga resampler for Amiga modules"
-msgstr ""
+msgstr "Amiga 模块使用 Amiga 重采样器"
 
 #: elf:0x1efeb5
 #. refs=4
@@ -6945,7 +6945,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Fade time"
-msgstr ""
+msgstr "淡出时间"
 
 #: elf:0x1f392f
 #. refs=1
@@ -7485,7 +7485,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Choose Tool"
-msgstr ""
+msgstr "选择工具"
 
 #: elf:0x1f54bb
 #. refs=1
@@ -9135,7 +9135,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: last active view"
-msgstr "上下文菜单：上一活动视图"
+msgstr "上下文菜单: 上一活动视图"
 
 #: elf:0x1fafd5
 #. refs=1
@@ -9699,7 +9699,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Image cache"
-msgstr ""
+msgstr "图片缓存"
 
 #: elf:0x1fcd09
 #. refs=1
@@ -9747,7 +9747,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Resume playback after app restart"
-msgstr "重启后继续播放"
+msgstr "应用重启后恢复播放"
 
 #: elf:0x1fce4d
 #. refs=2
@@ -11547,7 +11547,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Stereo Separation"
-msgstr ""
+msgstr "声道分离度"
 
 #: elf:0x202924
 #. refs=1
@@ -12567,7 +12567,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "License & Credits"
-msgstr "许可与致谢"
+msgstr "许可 & 参与人员"
 
 #: elf:0x2062fe
 #. refs=1
@@ -13269,7 +13269,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Interpolation"
-msgstr ""
+msgstr "插值"
 
 #: elf:0x2082d2
 #. refs=1
@@ -15891,7 +15891,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "FFmpeg version: "
-msgstr ""
+msgstr "FFmpeg 版本: "
 
 #: elf:0x211584
 #. refs=1
@@ -17565,7 +17565,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Hide"
-msgstr ""
+msgstr "隐藏"
 
 #: elf:0x216d04
 #. refs=1
@@ -18069,7 +18069,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Web Site"
-msgstr "网站"
+msgstr "官网"
 
 #: elf:0x218b7c
 #. refs=1
@@ -18093,7 +18093,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: now playing"
-msgstr "上下文菜单：正在播放"
+msgstr "上下文菜单: 正在播放"
 
 #: elf:0x218bdf
 #. refs=1
@@ -21022,7 +21022,7 @@ msgstr ""
 #: layout:about.xml
 msgctxt "layout"
 msgid "Version:"
-msgstr ""
+msgstr "版本:"
 
 #: layout:about.xml
 msgctxt "layout"
@@ -21232,17 +21232,17 @@ msgstr "这是怎么工作的？"
 #: layout:fragment_picktracks.xml
 msgctxt "layout"
 msgid "All"
-msgstr ""
+msgstr "全选"
 
 #: layout:fragment_picktracks.xml
 msgctxt "layout"
 msgid "None"
-msgstr "无"
+msgstr "全不选"
 
 #: layout:fragment_picktracks.xml
 msgctxt "layout"
 msgid "Proceed"
-msgstr ""
+msgstr "继续"
 
 #: layout:fragment_playback.xml
 msgctxt "layout"
@@ -21282,7 +21282,7 @@ msgstr "取消"
 #: layout:header_edit_end.xml
 msgctxt "layout"
 msgid "End editing"
-msgstr ""
+msgstr "结束编辑"
 
 #: layout:item_browse_grid_fallback.xml
 msgctxt "layout"
@@ -21377,7 +21377,7 @@ msgstr ""
 #: layout:rename_item_edit.xml
 msgctxt "layout"
 msgid "Editing item:"
-msgstr ""
+msgstr "正在编辑："
 
 #: layout:tunefusion.xml
 msgctxt "layout"
@@ -22032,7 +22032,7 @@ msgstr "选择"
 #: smali:PrefsAdvanced
 msgctxt "smali"
 msgid "(empty)"
-msgstr ""
+msgstr "（空）"
 
 #: smali:PrefsDSP
 msgctxt "smali"
@@ -22347,7 +22347,7 @@ msgstr "foobar2000 音乐文件夹"
 #. stale: not found in this build
 msgctxt "elf"
 msgid "Up"
-msgstr "上移"
+msgstr "增加"
 
 msgctxt "elf"
 msgid "Rename playlist"
@@ -22503,4 +22503,40 @@ msgstr "确定"
 
 msgctxt "smali"
 msgid "DSP : "
-msgstr "DSP："
+msgstr ""
+
+msgctxt "elf"
+msgid "<none>"
+msgstr "<无>"
+
+msgctxt "elf"
+msgid "Remote and local"
+msgstr "本地和远程"
+
+msgctxt "elf"
+msgid "Remote only"
+msgstr "仅远程"
+
+msgctxt "elf"
+msgid "Off"
+msgstr "关"
+
+msgctxt "elf"
+msgid "With titles"
+msgstr "含标题"
+
+msgctxt "elf"
+msgid "Covers only"
+msgstr "仅封面"
+
+msgctxt "elf"
+msgid "Status"
+msgstr "状态"
+
+msgctxt "elf"
+msgid "DSP : "
+msgstr ""
+
+msgctxt "elf"
+msgid "FFmpeg version:"
+msgstr "FFmpeg 版本:"
