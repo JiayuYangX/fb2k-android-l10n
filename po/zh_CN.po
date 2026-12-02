@@ -21497,17 +21497,17 @@ msgstr "FFmpeg 版本: "
 #: smali:AddURLDialog
 msgctxt "smali"
 msgid "Folder added."
-msgstr ""
+msgstr "文件夹已添加。"
 
 #: smali:AddURLDialog
 msgctxt "smali"
 msgid "Incorrect user name / password"
-msgstr ""
+msgstr "用户名或密码不正确"
 
 #: smali:AddURLDialog
 msgctxt "smali"
 msgid "Network share requires user name & password"
-msgstr ""
+msgstr "网络共享需要用户名和密码"
 
 #: smali:AddURLDialog smali:PrefsLibraryAdapter
 msgctxt "smali"
@@ -22608,3 +22608,7 @@ msgstr " 个文件、"
 msgctxt "elf"
 msgid " subfolder(s)"
 msgstr " 个子目录"
+
+msgctxt "smali"
+msgid "Adding folder:\n"
+msgstr "正在添加文件夹：\n"
