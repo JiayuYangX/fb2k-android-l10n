@@ -9681,7 +9681,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Create a new playlist"
-msgstr "创建新的播放列表"
+msgstr "创建新播放列表"
 
 #: elf:0x1fccb6
 #. refs=2
@@ -14199,7 +14199,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Enter new playlist name"
-msgstr "输入新的播放列表名称"
+msgstr "输入新播放列表名称"
 
 #: elf:0x20b839
 #. refs=2
