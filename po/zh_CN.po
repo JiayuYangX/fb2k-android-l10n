@@ -22752,3 +22752,7 @@ msgstr "白色"
 msgctxt "display"
 msgid "Black"
 msgstr "黑色"
+
+msgctxt "elf"
+msgid "volume"
+msgstr ""
