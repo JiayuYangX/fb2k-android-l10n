@@ -14817,7 +14817,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Folder inaccessible: "
-msgstr ""
+msgstr "无法访问: "
 
 #: elf:0x20d6f4
 #. refs=1
@@ -21552,7 +21552,7 @@ msgstr "采样格式"
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "Convert to integer format"
-msgstr ""
+msgstr "转换为整数格式"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
@@ -21582,7 +21582,7 @@ msgstr "删除"
 #: smali:BrowseNSI
 msgctxt "smali"
 msgid "Long-tap an item to begin dragging"
-msgstr ""
+msgstr "长按条目开始拖动"
 
 #: smali:BrowseNSI
 msgctxt "smali"
@@ -21612,7 +21612,7 @@ msgstr "下一首"
 #: smali:c
 msgctxt "smali"
 msgid "Unknown artist - ?"
-msgstr ""
+msgstr "未知艺术家 - ?"
 
 #: smali:c
 msgctxt "smali"
@@ -21677,17 +21677,17 @@ msgstr "选择下载目标"
 #: smali:DownloaderNSI
 msgctxt "smali"
 msgid "Download to: "
-msgstr ""
+msgstr "下载到: "
 
 #: smali:DSPEqualizerDialog
 msgctxt "smali"
 msgid "Not a foobar2000 equalizer preset file."
-msgstr ""
+msgstr "不是 foobar2000 均衡器预设文件。"
 
 #: smali:DSPEqualizerDialog smali:PrefsTextEdit
 msgctxt "smali"
 msgid "Could not open file"
-msgstr ""
+msgstr "无法打开文件"
 
 #: smali:DSPEqualizerDialog
 msgctxt "smali"
@@ -21702,7 +21702,7 @@ msgstr "导出均衡器预设"
 #: smali:DSPEqualizerDialog
 msgctxt "smali"
 msgid "Please save with .feq extension."
-msgstr ""
+msgstr "请使用 .feq 扩展名保存。"
 
 #: smali:DSPEqualizerDialog
 msgctxt "smali"
@@ -21727,7 +21727,7 @@ msgstr "重置"
 #: smali:f
 msgctxt "smali"
 msgid "Image size: "
-msgstr ""
+msgstr "图片尺寸: "
 
 #: smali:f
 msgctxt "smali"
@@ -21737,7 +21737,7 @@ msgstr ""
 #: smali:Fb2kMenuContext smali:foobar2000instance
 msgctxt "smali"
 msgid "Debug"
-msgstr ""
+msgstr "调试"
 
 #: smali:Fb2kMenuContext
 msgctxt "smali"
@@ -21757,12 +21757,12 @@ msgstr "显示播放控制"
 #: smali:FileSystem
 msgctxt "smali"
 msgid "Moving failed"
-msgstr ""
+msgstr "移动失败"
 
 #: smali:FileSystem
 msgctxt "smali"
 msgid "Renaming failed"
-msgstr ""
+msgstr "重命名失败"
 
 #: smali:foobar2000instance
 msgctxt "smali"
@@ -21827,7 +21827,7 @@ msgstr ""
 #: smali:FTPServerPage
 msgctxt "smali"
 msgid "FTP server has been shut down"
-msgstr ""
+msgstr "FTP 服务器已关闭"
 
 #: smali:FTPServerPage
 msgctxt "smali"
@@ -21837,12 +21837,12 @@ msgstr "共享文件夹"
 #: smali:FTPServerPage
 msgctxt "smali"
 msgid "Music library and foobar2000 data"
-msgstr ""
+msgstr "音乐库与 foobar2000 数据"
 
 #: smali:FTPServerPage
 msgctxt "smali"
 msgid "Specify other folder"
-msgstr ""
+msgstr "指定其他文件夹"
 
 #: smali:FTPServerPage
 msgctxt "smali"
@@ -21857,7 +21857,7 @@ msgstr "FTP 用户名"
 #: smali:FTPServerPage
 msgctxt "smali"
 msgid "You can access the FTP Server feature later through the Tools menu."
-msgstr ""
+msgstr "之后可通过工具菜单再次进入 FTP 服务器。"
 
 #: smali:FTPServerPage
 msgctxt "smali"
@@ -21877,7 +21877,7 @@ msgstr "FTP 服务器"
 #: smali:FTPServerPage
 msgctxt "smali"
 msgid "Click to edit"
-msgstr ""
+msgstr "点击编辑"
 
 #: smali:FTPServerPage
 msgctxt "smali"
@@ -22007,7 +22007,7 @@ msgstr "未知艺术家"
 #: smali:PlaybackMenu
 msgctxt "smali"
 msgid "Show "
-msgstr ""
+msgstr "显示 "
 
 #: smali:PlaybackViewSkinned
 msgctxt "smali"
@@ -22117,17 +22117,17 @@ msgstr "播放增益扫描器"
 #: smali:PrefsTextEdit
 msgctxt "smali"
 msgid "Import UPnP Settings"
-msgstr ""
+msgstr "导入 UPnP 设置"
 
 #: smali:PrefsTextEdit
 msgctxt "smali"
 msgid "Reset to default settings?"
-msgstr ""
+msgstr "恢复默认设置？"
 
 #: smali:PrefsTextEdit
 msgctxt "smali"
 msgid "Export UPnP Settings"
-msgstr ""
+msgstr "导出 UPnP 设置"
 
 #: smali:RadioBrowserDialog
 msgctxt "smali"
@@ -22142,12 +22142,12 @@ msgstr "书签"
 #: smali:RadioBrowserDialog
 msgctxt "smali"
 msgid "Station Details"
-msgstr ""
+msgstr "电台详情"
 
 #: smali:RadioBrowserDialog
 msgctxt "smali"
 msgid "Home Page"
-msgstr ""
+msgstr "主页"
 
 #: smali:RadioBrowserDialog
 msgctxt "smali"
@@ -22616,3 +22616,31 @@ msgstr "正在添加文件夹：\n"
 msgctxt "layout"
 msgid "Please open TuneFUSION application on your computer, add new sync and choose foobar2000 mobile."
 msgstr "请在电脑上打开 TuneFUSION，新建同步并选择 foobar2000 移动版。"
+
+msgctxt "smali"
+msgid " songs selected"
+msgstr " 首已选"
+
+msgctxt "smali"
+msgid "no conversion"
+msgstr "不转换"
+
+msgctxt "smali"
+msgid "not playing"
+msgstr "未播放"
+
+msgctxt "smali"
+msgid " in this location."
+msgstr " 在此位置。"
+
+msgctxt "smali"
+msgid " full-size"
+msgstr " 完整尺寸"
+
+msgctxt "smali"
+msgid "file already exists"
+msgstr "文件已存在"
+
+msgctxt "smali"
+msgid "file not found"
+msgstr "文件未找到"
