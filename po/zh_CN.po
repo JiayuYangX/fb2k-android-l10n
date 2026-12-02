@@ -45,7 +45,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Too many subfolders"
-msgstr ""
+msgstr "子文件夹过多"
 
 #: elf:0x1de019
 #. refs=1
@@ -8187,7 +8187,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: indexing..."
-msgstr "状态: 索引中"
+msgstr ""
 
 #: elf:0x1f7857
 #. refs=1
@@ -14211,7 +14211,7 @@ msgstr "添加到播放列表"
 #. refs=1
 msgctxt "elf"
 msgid "Scanning folder, please wait..."
-msgstr ""
+msgstr "正在扫描文件夹，请稍候…"
 
 #: elf:0x20b869
 #. refs=1
@@ -16965,13 +16965,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Saving console logs. Use FTP server to retrieve saved logs."
-msgstr ""
+msgstr "正在保存控制台日志，可用 FTP 服务器取回。"
 
 #: elf:0x214fb0
 #. refs=1
 msgctxt "elf"
 msgid "No longer saving console logs."
-msgstr ""
+msgstr "不再保存控制台日志。"
 
 #: elf:0x214fcf
 #. refs=1
@@ -21112,7 +21112,7 @@ msgstr ""
 #: layout:benchmark_line_footer.xml
 msgctxt "layout"
 msgid "START"
-msgstr ""
+msgstr "开始"
 
 #: layout:benchmark_line_plusminus.xml
 msgctxt "layout"
@@ -22548,3 +22548,7 @@ msgstr "重置"
 msgctxt "elf"
 msgid "Nowhere to search, library is empty.\nPlease add some music first."
 msgstr "没有可搜索的内容，媒体库为空。\n请先添加一些音乐。"
+
+msgctxt "elf"
+msgid "Scanning folder failed:\n"
+msgstr "扫描文件夹失败：\n"
