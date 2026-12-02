@@ -9681,7 +9681,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Create a new playlist"
-msgstr "新建播放列表"
+msgstr "创建新的播放列表"
 
 #: elf:0x1fccb6
 #. refs=2
@@ -18777,7 +18777,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "New Folder..."
-msgstr ""
+msgstr "新建文件夹…"
 
 #: elf:0x267617
 #. refs=1
@@ -21327,7 +21327,7 @@ msgstr "添加到播放列表"
 #: layout:play_location.xml
 msgctxt "layout"
 msgid "Create playlist"
-msgstr "新建播放列表"
+msgstr "创建播放列表"
 
 #: layout:preferences_replaygain_data.xml
 msgctxt "layout"
