@@ -98,3 +98,60 @@ def apply_display(tree, pairs):
         text += build_method(pairs)
         open(path, 'w', encoding='utf-8', newline='\n').write(text)
     return hooked
+
+
+REPLACE_HELPER = '''
+# ---- fb2kl10n substring replacement -----------------------------------
+.method public static l10nsub(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+    if-eqz p0, :out
+
+%s
+:out
+    return-object p0
+.end method
+'''
+
+
+def build_replace_method(pairs):
+    body = []
+    for src, dst in pairs:
+        body.append('    const-string v0, "%s"' % _escape(src))
+        body.append('    const-string v1, "%s"' % _escape(dst))
+        body.append('    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace('
+                    'Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;')
+        body.append('    move-result-object p0')
+    return REPLACE_HELPER % ('\n'.join(body))
+
+
+def apply_replace_hook(tree, pairs):
+    """Substring substitution for the media-library status text."""
+    if not pairs:
+        return 0
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, 'PrefsLibraryNSI.smali')
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    if 'fb2kl10n substring' in text:
+        return 0
+    m = re.search(r'(\.method private getStatusText\(\)Ljava/lang/String;\n(.*?)\n\.end\s*method)',
+                  text, re.S)
+    if not m:
+        return 0
+    body = m.group(2)
+    result = re.search(r'\n\s*move-result-object (p0|v0)', body)
+    if not result:
+        return 0
+    reg = result.group(1)
+    insert = (result.group(0) +
+              '\n\n    invoke-static {%s}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->'
+              'l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+              '    move-result-object %s' % (reg, reg))
+    new_body = body[:result.start()] + insert + body[result.end():]
+    text = text[:m.start(2)] + new_body + text[m.end(2):]
+    text += build_replace_method(pairs)
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1

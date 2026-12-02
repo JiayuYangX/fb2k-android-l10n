@@ -162,6 +162,9 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     n_disp = display.apply_display(
         tree, [(e.msgid, e.msgstr) for e in entries
                if e.ctxt == 'display' and e.msgstr])
+    n_sub = display.apply_replace_hook(
+        tree, [(e.msgid, e.msgstr) for e in entries
+               if e.ctxt == 'replace' and e.msgstr])
 
     unsigned = os.path.join(repo_root, 'build', 'rebuilt.apk')
     if os.path.exists(unsigned):
@@ -196,6 +199,8 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     print('smali:   %d const-string replaced in %d files' % (n_smali, n_smali_files))
     print('display: %d entries, %d getters hooked' % (
         len([e for e in entries if e.ctxt == 'display' and e.msgstr]), n_disp))
+    print('replace: %d substring rules, %d hooks' % (
+        len([e for e in entries if e.ctxt == 'replace' and e.msgstr]), n_sub))
     print('built', out)
     if not keep_tree:
         shutil.rmtree(tree, ignore_errors=True)

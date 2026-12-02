@@ -8193,7 +8193,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: "
-msgstr "状态: "
+msgstr ""
 
 #: elf:0x1f7860
 #. refs=1
@@ -14409,7 +14409,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: idle"
-msgstr "状态: "
+msgstr ""
 
 #: elf:0x20bdba
 #. refs=1
@@ -22756,3 +22756,47 @@ msgstr "黑色"
 msgctxt "elf"
 msgid "volume"
 msgstr ""
+
+msgctxt "display"
+msgid "Status: idle"
+msgstr "状态: 空闲"
+
+msgctxt "display"
+msgid "Status: idle; "
+msgstr "状态: 空闲; "
+
+msgctxt "display"
+msgid "Status: indexing..."
+msgstr "状态: 索引中…"
+
+msgctxt "display"
+msgid "Edit radio URL"
+msgstr "编辑电台地址"
+
+msgctxt "display"
+msgid "Edit Radio URL"
+msgstr "编辑电台地址"
+
+msgctxt "replace"
+msgid "Status: "
+msgstr "状态: "
+
+msgctxt "replace"
+msgid "idle"
+msgstr "空闲"
+
+msgctxt "replace"
+msgid "indexing"
+msgstr "索引中"
+
+msgctxt "replace"
+msgid " tracks"
+msgstr " 首曲目"
+
+msgctxt "replace"
+msgid " albums"
+msgstr " 张专辑"
+
+msgctxt "replace"
+msgid " tracks, "
+msgstr " 首曲目, "
