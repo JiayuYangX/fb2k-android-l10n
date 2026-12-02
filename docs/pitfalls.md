@@ -182,6 +182,59 @@ FB2K_EXCLUDE='Edit radio URL' -> 正常
 
 按要求改成英文括号 `(空)`。
 
+### 坑 13："`.so` 里没有" ≠ "不存在"（最重要的教训）
+
+一开始只在 `libfoobar2000.so` 里搜，搜不到就断言"是运行时拼的"。实际上这些串**在 Java 里**：
+
+```
+AddURLDialog.smali   "Adding folder:\n" / "Folder added." /
+                     "Incorrect user name / password" /
+                     "Network share requires user name & password"
+```
+
+而 TuneFUSION 那一批（`Searching for TuneFUSION sources`、`USE PASSCODE >>`、`PAIR`、
+`Enter TuneFUSION passcode:`）在**布局**里，而且是三个很容易漏掉的文件：
+
+```
+tunefusion_discovery.xml       Searching for TuneFUSION sources
+                               Use Passcode > >
+tunefusion_passcode.xml        Enter TuneFUSION passcode: / Pair
+tunefusion_pairing_status.xml  Pairing with / status
+```
+
+**正确的搜索顺序**（缺一不可）：
+
+```
+.so → 全部 smali（整个 app 包）→ 全部 res/layout*/*.xml → res/values*/ → .fbskin → 才叫不存在
+```
+
+另外：**布局文件数量比想象的多**。TuneFUSION 有 7 个布局文件，只 dump 4 个就漏了 3 个页面的文案。
+不要凭印象挑几个文件看，要遍历。
+
+### 坑 14：布局里的文本可能在运行时被覆盖
+
+`add_url_dialog.xml` 里按钮写的是 `android:text="Apply"`，但界面显示的是「添加」——
+因为 Java 在初始化时把按钮文字换成了自己的 `"Add"`（`const-string "Add"`）。
+
+判断方法：布局里找到候选后，再去 `.so`/`smali` 搜"同一位置的另一个字符串"，两者都在时
+**以运行时设置的为准**，布局里的那个翻了也看不到。
+
+### 坑 15：`textAllCaps` —— 源码是 title-case，界面是全大写
+
+这类按钮的**真实字面量是小写形态**，翻译要改小写那个：
+
+| 界面显示 | 源码里的字面量 |
+|---|---|
+| `START` | `Start`（`benchmark_line_footer.xml`） |
+| `USE PASSCODE >>` | `Use Passcode > >` |
+| `PAIR` | `Pair` |
+| `TEST` | `Test` |
+| `END EDITING` | `End editing` |
+| `OK` | `OK` / 布局 `OK`（两处都有） |
+| `ADD TO PLAYLIST` | `Add to playlist` |
+
+如果按全大写去搜，经常搜不到——这也是"找不到字面量"的常见原因。
+
 ---
 
 ## 三、四类"翻不了"的东西
@@ -267,27 +320,41 @@ D 类再细分三种成因：
 - 小写字段名（`album`/`artist`/`genre`/`style`/`bits`/`orchestra`…）都在，且被大量引用
   （查标签用），不能翻。
 
+**新线索（留给 Ghidra）**：`.so` 里有 C++ 类名 `browseTreeItem_folder`、`itemFolder`、
+`browseTreeItem_*`，以及一整套**图标名**：
+
+```
+Folder-Album  Folder-Albums  Folder-Artist  Folder-Bits  Folder-Chorus
+Folder-Compilation  Folder-Composer  Folder-Genre  Folder-Instrument
+Folder-Network  Folder-Orchestra  Folder-Period  Folder-Playlist
+Folder-Rating  Folder-Shuffle  Folder-Style  Folder-Title  Folder-Type
+Folder-UPnP  Folder-Year  Folder-All
+```
+
+说明树条目是「名字 + 图标名」成对定义的：图标名是字面量，**名字那半是运行时算出来的**。
+找到 `browseTreeItem_folder` 的构造/取名字函数，就能定位到生成逻辑。
+
 老版本（1.x 时代）的截图里 `随机播放所有曲目` 是中文的——说明**那个版本**里它是字面量，
 新版重构掉了。
 
 ### 4.5 完全找不到字面量
 
-| 界面 | 文本 | 查过的位置 |
-|---|---|---|
-| TuneFUSION 配对页 | `Searching for TuneFUSION sources` | `.so` / `dex` / `smali` / `layout` / `values` |
-| TuneFUSION 配对页 | `Enter TuneFUSION passcode:` | 同上 |
-| TuneFUSION 配对页 | `USE PASSCODE >>` / `PAIR` | 同上 |
-| DSP 页右上角 | `RESET` | `.so`（只有 `SMB2_STATUS_CONNECTION_RESET` 这种误报）/ `.data` / `.data.rel.ro` / `layout` / `values` |
+| 界面 | 文本 | 查过的位置 | 现状 |
+|---|---|---|---|
+| DSP 页右上角 | `RESET` | `.so`（只有 `SMB2_STATUS_CONNECTION_RESET` 这类误报）/ `.data` / `.data.rel.ro` / smali / 布局 / values / 皮肤布局 txt | ❌ 仍未定位 |
+| 添加网络位置 | `Unauthorized (401)` | `.so` | ❌ 服务器返回的 HTTP 状态文本，不是字面量 |
 
-TuneFUSION 页里能翻的（在 `PairingView.smali` 里）：
+**已经解决的**（记录一下当时的误判）：
 
-```
-Folder cleared, pairing... / Clearing folder... / Pairing... /
-Selected folder: / (tap to configure)
-```
+| 曾经以为"找不到" | 实际位置 |
+|---|---|
+| `Adding folder:\n` / `Folder added.` / `Incorrect user name / password` / `Network share requires user name & password` | `AddURLDialog.smali` |
+| `Searching for TuneFUSION sources` / `Use Passcode > >` | `tunefusion_discovery.xml` |
+| `Enter TuneFUSION passcode:` / `Pair` | `tunefusion_passcode.xml` |
+| `Pairing with` / `status` | `tunefusion_pairing_status.xml` |
 
-DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其他 DSP 页是原生的，
-按钮文字取不到。
+DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其他 DSP 页是原生的。
+小写 `reset` 在 `.so` 里存在（1 个引用）且已改成「重置」，但 DSP 页没变——说明不是它。
 
 ### 4.6 其它
 
@@ -302,15 +369,40 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
 ## 五、判断流程（遇到"这句没翻"时）
 
 ```
-1. 在 .so/.dex/布局里能搜到整条字面量吗？
+1. 在 .so 里能搜到整条字面量吗？
    ├─ 能 → 它进 PO 了吗？译文非空吗？
    │        ├─ 是 → 有引用吗？
    │        │        ├─ 有 → 应该已生效；检查长度立即数、是否被别处覆盖
    │        │        └─ 无 → 只能原地改：译文必须 ≤ 原文字节数
    │        └─ 否 → 补进 PO 再构建
-   └─ 不能 → 是不是字段名 / 标识符 / 拼接？（见第三节的 D 类）
-            └─ 是 → 基本无解，需要改代码（Ghidra）
+   └─ 不能 → 继续往下找，**不要就此下结论**：
+             smali（整个 app 包）→ 所有 res/layout*/*.xml → res/values*/
+             → .fbskin 里的 txt
+             ├─ 在布局里 → 注意 textAllCaps（搜 title-case 而不是全大写）、
+             │              注意运行时可能被 Java 覆盖（坑 14）
+             ├─ 在 smali 里 → 加 smali 条目即可（dex 不受长度限制）
+             └─ 都没有 → 字段名 / 标识符 / 拼接（见第三节 D 类），需要改代码
 ```
+
+### 覆盖率报告：一次列出所有"漏掉的界面文本"
+
+`work-l10n/missing_ui.py` 会把三层里"像界面文本、但 PO 里没有译文"的条目全列出来，
+这是发现"我自己没触发过的提示"最有效的手段：
+
+```bash
+py -3 missing_ui.py            # → .so 候选 / smali 候选 / 布局候选
+```
+
+已知的结构规律：
+
+| 类型 | 在哪 | 例子 |
+|---|---|---|
+| 点按钮弹出的提示、对话框标题 | **smali**（Java） | `Folder added.`、`Station Details` |
+| 页面上的固定文字、按钮 | **res/layout** | `USE PASSCODE >>`、`Enter TuneFUSION passcode:` |
+| 原生层提示 | `.so` | `Folder inaccessible: `、`Testing: ` |
+| 日志/调试（**可不翻**） | smali 的 `MainActivity`/`MainService`/`Utility` | `audio focus event: `、`Could not acquire wake lock` |
+
+`.so` 那部分的候选有 7000+ 条（大量是 SQL、编解码器、路径），噪声很大，主要看 smali 和布局两份。
 
 ### 调试开关
 
@@ -336,9 +428,14 @@ FB2K_EXCLUDE='那条字符串' python -m fb2kl10n build --apk x.apk
 ## 六、以后可以继续的方向
 
 1. **Ghidra 找浏览树构造函数**——一次可能解决 `Shuffle All Tracks` / `Shuffle All Albums` /
-   `Advanced Search` 三个；
-2. **Ghidra 找 DSP 页的 RESET 按钮**；
-3. **TuneFUSION 页**：字符串不在 Java 也不在 `.so`，可能是原生回调里拼的；
-4. **`%d album(s)` 复数模板**——这类模板通常有固定形态，值得批量找一遍；
-5. **`skin` 层**：`.fbskin` 里 `skindef.txt` 是 UTF-16，如果要支持改皮肤名，得在构建时
-   解包—改—重打包。
+   `Advanced Search` 三个。已知线索：`.so` 里有 `browseTreeItem_folder`、
+   `browseTreeItem_*` 这类 C++ 类名，以及 `Folder-Album`、`Folder-Artist`、`Folder-Shuffle`
+   这套**图标名**（说明树条目是"名字 + 图标名"成对定义的，名字那半是运行时算的）；
+2. **Ghidra 找 DSP 页的 RESET 按钮**——所有静态位置已排除（`.so` / `.data` / smali / 布局 /
+   values / 皮肤布局），只能从页面构造代码入手；
+3. **`%d album(s)` 复数模板**——回放增益扫描器顶部那两行统计还没定位；
+4. **`skin` 层**：`.fbskin` 里 `skindef.txt` 是 UTF-16，如果要支持改皮肤名，得在构建时
+   解包—改—重打包（注意：选择页显示的**不是** skindef 里的名字，是皮肤 id 大写化，
+   所以改了也没用，见 4.1）；
+5. **把 `missing_ui.py` 收进仓库**，做成 `python -m fb2kl10n report`，升级版本后先跑一遍
+   看新增了哪些未翻译的界面文本。
