@@ -22575,7 +22575,7 @@ msgstr "保存标签"
 
 msgctxt "elf"
 msgid "Show items that need scanning"
-msgstr "显示需扫描项"
+msgstr "显示需要扫描的项目"
 
 msgctxt "elf"
 msgid "Scans your music to fill missing ReplayGain information."
@@ -22591,12 +22591,12 @@ msgstr "请在电脑上打开 TuneFUSION，新建同步并选择 foobar2000 移�
 
 msgctxt "elf"
 msgid "Clears ReplayGain database."
-msgstr "清除播放增益数据库"
+msgstr "清除增益数据库。"
 
 msgctxt "elf"
 msgid "Reloads ReplayGain information from file tags."
-msgstr "从文件标签重载播放增益信息"
+msgstr "从文件标签重载播放增益信息。"
 
 msgctxt "elf"
 msgid "Saves ReplayGain information to file tags."
-msgstr "保存播放增益信息到文件标签"
+msgstr "保存播放增益信息到文件标签。"
