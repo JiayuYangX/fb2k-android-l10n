@@ -283,6 +283,10 @@ D 类再细分三种成因：
 | 工具 → 播放控制 | `Volume` | 播放控制类型名（`volume`） | 是 id，翻了对不上控件 |
 | 选择皮肤 | `White` / `Black` | 皮肤 id（`white`/`black`，见 `Utility.smali`） | 翻了破坏皮肤加载 |
 
+`Volume` 的排查范围（已全部排除）：`.so`（5 份副本，引用 + 原地覆盖都试过）、
+smali（不区分大小写搜 `volume`，只命中 androidx 的 `ParcelableVolumeInfo`）、
+`res/layout*/`、皮肤布局 txt（33 个控件节，没有 volume）、`config.sqlite`、`pm clear` 后重测。
+
 实测证据：
 
 - 工具页其他播放控制项（`Stop`/`Pause`/`Play`…）都能翻，只有 `Volume` 不行；
@@ -347,8 +351,24 @@ Folder-Rating  Folder-Shuffle  Folder-Style  Folder-Title  Folder-Type
 Folder-UPnP  Folder-Year  Folder-All
 ```
 
-说明树条目是「名字 + 图标名」成对定义的：图标名是字面量，**名字那半是运行时算出来的**。
-找到 `browseTreeItem_folder` 的构造/取名字函数，就能定位到生成逻辑。
+**已经定位到那段代码**（2.26.3，文件偏移 0x62da00–0x62df00 附近）：是一个**按索引分派的
+switch**，每个分支把该条目的图标名装进 `x1` 然后跳到公共块：
+
+```asm
+0x62de18  adrp x1, #0x1e4000
+0x62de1c  add  x1, x1, #0x33        ; "Folder-Shuffle"
+0x62de20  b    #0x62dd7c
+0x62de24  adrp x1, #0x1e1000
+0x62de28  add  x1, x1, #0xa9e       ; "Folder-All"
+0x62de2c  b    #0x62dd7c
+...
+0x62de30  mov  w10, #3
+0x62de34  b    #0x62da1c
+```
+
+也就是说：**浏览树是一个"索引 → 字段/图标"的枚举**，图标是字面量（`Folder-<Id>`），
+**显示名由同一个 id 算出来**（大写化或拼接）。找到那一处"取名字"的分支，就能确定
+`Shuffle All Tracks` 到底是拼出来的还是查表来的。
 
 老版本（1.x 时代）的截图里 `随机播放所有曲目` 是中文的——说明**那个版本**里它是字面量，
 新版重构掉了。
