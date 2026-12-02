@@ -22302,27 +22302,27 @@ msgstr ""
 #: smali:PairingView
 msgctxt "smali"
 msgid "Folder cleared, pairing..."
-msgstr ""
+msgstr "文件夹已清空，正在配对…"
 
 #: smali:PairingView
 msgctxt "smali"
 msgid "Clearing folder..."
-msgstr ""
+msgstr "正在清空文件夹…"
 
 #: smali:PairingView
 msgctxt "smali"
 msgid "Pairing..."
-msgstr ""
+msgstr "正在配对…"
 
 #: smali:PairingView
 msgctxt "smali"
 msgid "Selected folder: "
-msgstr ""
+msgstr "已选文件夹: "
 
 #: smali:PairingView
 msgctxt "smali"
 msgid "(tap to configure)"
-msgstr "（点击配置）"
+msgstr "(点击配置)"
 
 #: smali:UnpairView
 msgctxt "smali"
@@ -22571,11 +22571,11 @@ msgstr "从标签重载"
 
 msgctxt "elf"
 msgid "Save to tags"
-msgstr "保存到标签"
+msgstr "保存标签"
 
 msgctxt "elf"
 msgid "Show items that need scanning"
-msgstr "显示需要扫描的项目"
+msgstr "显示需扫描项"
 
 msgctxt "elf"
 msgid "Scans your music to fill missing ReplayGain information."
@@ -22588,3 +22588,15 @@ msgstr "显示缺少播放增益信息的曲目和专辑。"
 msgctxt "elf"
 msgid "Please open TuneFUSION application on your computer, add new sync and choose foobar2000 mobile."
 msgstr "请在电脑上打开 TuneFUSION，新建同步并选择 foobar2000 移动版。"
+
+msgctxt "elf"
+msgid "Clears ReplayGain database."
+msgstr "清除播放增益数据库"
+
+msgctxt "elf"
+msgid "Reloads ReplayGain information from file tags."
+msgstr "从文件标签重载播放增益信息"
+
+msgctxt "elf"
+msgid "Saves ReplayGain information to file tags."
+msgstr "保存播放增益信息到文件标签"
