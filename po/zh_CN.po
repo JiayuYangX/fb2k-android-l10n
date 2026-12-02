@@ -21312,7 +21312,7 @@ msgstr ""
 #: layout:play_location.xml
 msgctxt "layout"
 msgid "Please enter location:"
-msgstr ""
+msgstr "请输入位置:"
 
 #: layout:play_location.xml
 msgctxt "layout"
@@ -21322,12 +21322,12 @@ msgstr "播放"
 #: layout:play_location.xml
 msgctxt "layout"
 msgid "Add to playlist"
-msgstr ""
+msgstr "添加到播放列表"
 
 #: layout:play_location.xml
 msgctxt "layout"
 msgid "Create playlist"
-msgstr ""
+msgstr "新建播放列表"
 
 #: layout:preferences_replaygain_data.xml
 msgctxt "layout"
