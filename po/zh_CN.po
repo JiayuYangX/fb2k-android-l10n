@@ -14409,7 +14409,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: idle"
-msgstr ""
+msgstr "状态: "
 
 #: elf:0x20bdba
 #. refs=1
@@ -21292,7 +21292,7 @@ msgstr ""
 #: layout:item_picktracks.xml
 msgctxt "layout"
 msgid "Large Text"
-msgstr ""
+msgstr "大号文字"
 
 #: layout:pick_folder_private_or_other.xml
 msgctxt "layout"
@@ -21332,12 +21332,12 @@ msgstr ""
 #: layout:preferences_replaygain_data.xml
 msgctxt "layout"
 msgid "Available actions:"
-msgstr ""
+msgstr "可用操作:"
 
 #: layout:preferences_replaygain_data.xml
 msgctxt "layout"
 msgid "Progress text"
-msgstr ""
+msgstr "进度文本"
 
 #: layout:prefs_advanced_row_button.xml
 msgctxt "layout"
@@ -21382,22 +21382,22 @@ msgstr "编辑项目:"
 #: layout:tunefusion.xml
 msgctxt "layout"
 msgid "Paired with:"
-msgstr ""
+msgstr "已配对:"
 
 #: layout:tunefusion.xml
 msgctxt "layout"
 msgid "TuneFUSION on some computer"
-msgstr ""
+msgstr "TuneFUSION 设备"
 
 #: layout:tunefusion.xml
 msgctxt "layout"
 msgid "status"
-msgstr ""
+msgstr "状态"
 
 #: layout:tunefusion.xml
 msgctxt "layout"
 msgid "Remove pairing"
-msgstr ""
+msgstr "解除配对"
 
 #: layout:tunefusion_discovery.xml
 msgctxt "layout"
@@ -21412,7 +21412,7 @@ msgstr ""
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Pair with"
-msgstr ""
+msgstr "与设备配对"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
@@ -21422,22 +21422,22 @@ msgstr "是"
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Transfer music to:"
-msgstr ""
+msgstr "音乐传输到:"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Default folder"
-msgstr ""
+msgstr "默认文件夹"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Music will be stored in foobar2000 application data folder."
-msgstr ""
+msgstr "音乐将保存在 foobar2000 的应用数据文件夹中。"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Other folder"
-msgstr ""
+msgstr "其他文件夹"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
@@ -21447,7 +21447,7 @@ msgstr ""
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "Clear the folder before pairing"
-msgstr ""
+msgstr "配对前清空该文件夹"
 
 #: layout:tunefusion_pairing_status.xml
 msgctxt "layout"
@@ -21467,12 +21467,12 @@ msgstr ""
 #: layout:tunefusion_unpair.xml
 msgctxt "layout"
 msgid "Are you sure you want to remove this pairing?"
-msgstr ""
+msgstr "确定要解除此配对吗？"
 
 #: layout:tunefusion_unpair.xml
 msgctxt "layout"
 msgid "Clear TuneFUSION music folder on this device"
-msgstr ""
+msgstr "清除本机上的 TuneFUSION 音乐文件夹"
 
 #: layout:widget_miniplayer.xml
 msgctxt "layout"
@@ -22556,3 +22556,7 @@ msgstr "扫描文件夹失败：\n"
 msgctxt "elf"
 msgid "Created new playlist:\n"
 msgstr "已创建播放列表：\n"
+
+msgctxt "layout"
+msgid "No"
+msgstr "否"
