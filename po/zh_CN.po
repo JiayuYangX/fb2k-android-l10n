@@ -1353,7 +1353,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder accessible, found "
-msgstr ""
+msgstr "文件夹可访问，共 "
 
 #: elf:0x1e1c03
 #. refs=1
@@ -11469,7 +11469,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder accessible but empty"
-msgstr ""
+msgstr "文件夹可访问但是空的"
 
 #: elf:0x202697
 #. refs=1
@@ -12585,7 +12585,7 @@ msgstr "文件夹为空。"
 #. refs=1
 msgctxt "elf"
 msgid "User name and password required"
-msgstr ""
+msgstr "需要用户名和密码"
 
 #: elf:0x206340
 #. refs=2
@@ -18141,7 +18141,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Testing: "
-msgstr ""
+msgstr "测试: "
 
 #: elf:0x218cba
 #. refs=1
@@ -22600,3 +22600,11 @@ msgstr "从文件标签重载播放增益信息。"
 msgctxt "elf"
 msgid "Saves ReplayGain information to file tags."
 msgstr "保存播放增益信息到文件标签。"
+
+msgctxt "elf"
+msgid " file(s) and "
+msgstr " 个文件、"
+
+msgctxt "elf"
+msgid " subfolder(s)"
+msgstr " 个子目录"
