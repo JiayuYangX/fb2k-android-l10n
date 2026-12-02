@@ -657,7 +657,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder browsing: show album art"
-msgstr "文件夹浏览：显示专辑封面"
+msgstr "文件夹浏览: 显示专辑封面"
 
 #: elf:0x1dfe49
 #. refs=1
@@ -13197,7 +13197,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder browsing: show non-audio files"
-msgstr "文件夹浏览：显示非音频文件"
+msgstr "文件夹浏览: 显示非音频文件"
 
 #: elf:0x208040
 #. refs=1
@@ -15825,7 +15825,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Image cache: "
-msgstr "图片缓存: "
+msgstr "图片缓存："
 
 #: elf:0x21130d
 #. refs=1
@@ -21377,7 +21377,7 @@ msgstr ""
 #: layout:rename_item_edit.xml
 msgctxt "layout"
 msgid "Editing item:"
-msgstr "正在编辑："
+msgstr "编辑项目:"
 
 #: layout:tunefusion.xml
 msgctxt "layout"
