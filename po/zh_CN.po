@@ -11469,7 +11469,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Folder accessible but empty"
-msgstr "文件夹可访问但是空的"
+msgstr "文件夹可访问但为空"
 
 #: elf:0x202697
 #. refs=1
