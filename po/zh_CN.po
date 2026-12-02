@@ -8187,7 +8187,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: indexing..."
-msgstr "状态: 索引中…"
+msgstr "状态: 索引中"
 
 #: elf:0x1f7857
 #. refs=1
@@ -12765,7 +12765,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: idle; "
-msgstr "状态: 空闲; "
+msgstr ""
 
 #: elf:0x2068a4
 #. refs=1
@@ -14409,7 +14409,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Status: idle"
-msgstr "状态: 空闲"
+msgstr ""
 
 #: elf:0x20bdba
 #. refs=1
