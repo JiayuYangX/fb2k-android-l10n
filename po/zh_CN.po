@@ -14745,7 +14745,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Get TuneFUSION"
-msgstr ""
+msgstr "获取 TuneFUSION"
 
 #: elf:0x20d414
 #. refs=1
@@ -22560,3 +22560,31 @@ msgstr "已创建播放列表：\n"
 msgctxt "layout"
 msgid "No"
 msgstr "否"
+
+msgctxt "elf"
+msgid "Scan"
+msgstr "扫描"
+
+msgctxt "elf"
+msgid "Reload from tags"
+msgstr "从标签重载"
+
+msgctxt "elf"
+msgid "Save to tags"
+msgstr "保存到标签"
+
+msgctxt "elf"
+msgid "Show items that need scanning"
+msgstr "显示需要扫描的项目"
+
+msgctxt "elf"
+msgid "Scans your music to fill missing ReplayGain information."
+msgstr "扫描音乐库，补全缺失的播放增益信息。"
+
+msgctxt "elf"
+msgid "Shows which tracks and albums are missing ReplayGain info."
+msgstr "显示缺少播放增益信息的曲目和专辑。"
+
+msgctxt "elf"
+msgid "Please open TuneFUSION application on your computer, add new sync and choose foobar2000 mobile."
+msgstr "请在电脑上打开 TuneFUSION，新建同步并选择 foobar2000 移动版。"
