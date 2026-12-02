@@ -4,8 +4,8 @@ foobar2000 安卓版的汉化补丁与工具链。
 
 **仓库里不含原版 APK，也不含任何官方二进制。** 你自己提供 APK，本地构建出带翻译的包。
 
-当前进度：**简体中文，约 60 条已确认**（首次启动向导、工具页、设置页）。其余条目已扫描进
-`po/zh_CN.po`，等待翻译。
+当前进度：**简体中文，412 条已翻译**（向导、工具页、设置页、DSP、媒体库、回放增益扫描器、
+关于页、皮肤页等）。剩余的未解决项和原因见 [docs/pitfalls.md](docs/pitfalls.md)。
 
 ---
 
@@ -17,11 +17,12 @@ foobar2000 安卓版的界面文案**不在 `strings.xml` 里**，而是编译�
 |---|---|---|---|
 | `elf` | `lib/arm64-v8a/libfoobar2000.so` 的 `.rodata` 字面量 | ~3 400 条候选 | 注入新段 + 重定向 `adrp+add` / 重定位 |
 | `arsc` | `res/values/strings.xml` | 15 条 | 生成 `values-zh-rCN/` |
-| `layout` | `res/layout/*.xml` 里硬编码的 `android:text` | 数十条 | 直接改 XML |
-| `smali` | `classes.dex` 的字符串常量（页面标题、分组） | ~276 条 | **TODO** |
-| `skin` | `.fbskin` 皮肤里的字面量 | 2 条 | **TODO** |
+| `layout` | `res/layout/*.xml` 里的 `text`/`hint`/`title`/`summary` | 数十条 | 直接改 XML |
+| `smali` | `classes.dex` 的字符串常量（页面标题、分组、按钮） | ~276 条 | 改 `const-string` 再回编 |
+| `skin` | `.fbskin`（其实是 ZIP）里的字面量 | 少数 | **TODO** |
 
-细节见 [docs/how-it-works.md](docs/how-it-works.md)。
+细节见 [docs/how-it-works.md](docs/how-it-works.md)，坑和未解决项见
+[docs/pitfalls.md](docs/pitfalls.md)。
 
 ## 需要预先安装
 
@@ -80,6 +81,7 @@ po/
   README.md        想加别的语言？看这里
 docs/
   how-it-works.md  原理：为什么文案藏在五个地方
+  pitfalls.md      ★ 踩过的坑、四类翻不了的东西、未解决清单
   upgrade.md       ★ 新版本来了，接手的人怎么做
 ```
 
@@ -92,15 +94,20 @@ docs/
 
 ## 已知的坑
 
+完整列表见 [docs/pitfalls.md](docs/pitfalls.md)，这里只放最常撞到的几条：
+
 - **译文长度基本不用管**。早期版本里 `Console`→`控制台` 会显示成 `控制_`，原因是调用点把
   字符串**字节长度**当立即数一起传（`mov w2, #7`），不是控件宽度不够。现在 `build` 会自动
   改掉这个立即数，长译文也能完整显示。`verify` 里的宽度提示只是启发式，误报较多。
+- **有些字符串没有任何引用**（`Scan`、`Remote only`…），只能"原地覆盖"，
+  所以**译文必须 ≤ 原文字节数**；塞不下就只能保持英文。
+- **`Edit radio URL` 必须保持英文**：它同时是功能标识，翻了会让电台书签编辑页用错布局。
 - **必须卸载原版再装**。签名不同，`adb install -r` 会失败。数据（播放列表、设置）会丢，
   先自己备份 `/sdcard/Android/data/com.foobar2000.foobar2000/`。
 - **升级 APP 版本**时不要手改 PO，跑一遍 `scan` 让它自动对齐，见 [docs/upgrade.md](docs/upgrade.md)。
-- **浏览页的分类名改不了**（`Album` / `Title` / `Composer` / `Genre` / `Style`）。
-  这些不是字面量，是运行时由字段名生成的，`.so` 里只有小写 `album`、`title`，
-  没有一个可以直接替换的 "Album" 字符串。要解决得改生成函数，属于 M3 之后的事。
+- **浏览页的分类名改不了**（`Album` / `Title` / `Composer` / `Genre` / `Style` /
+  `Shuffle All Tracks` / `Advanced Search`）。它们是运行时由字段名或标识符生成的，
+  二进制里没有可直接替换的字面量。要解决得改生成函数。
 
 
 
