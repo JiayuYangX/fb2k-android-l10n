@@ -21402,12 +21402,12 @@ msgstr "解除配对"
 #: layout:tunefusion_discovery.xml
 msgctxt "layout"
 msgid "Searching for TuneFUSION sources"
-msgstr ""
+msgstr "正在搜索 TuneFUSION 来源"
 
 #: layout:tunefusion_discovery.xml
 msgctxt "layout"
 msgid "Use Passcode > >"
-msgstr ""
+msgstr "使用配对码 > >"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
@@ -21442,7 +21442,7 @@ msgstr "其他文件夹"
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
 msgid "current folder info"
-msgstr ""
+msgstr "当前文件夹信息"
 
 #: layout:tunefusion_pairing.xml
 msgctxt "layout"
@@ -21452,17 +21452,17 @@ msgstr "配对前清空该文件夹"
 #: layout:tunefusion_pairing_status.xml
 msgctxt "layout"
 msgid "Pairing with"
-msgstr ""
+msgstr "正在与设备配对"
 
 #: layout:tunefusion_passcode.xml
 msgctxt "layout"
 msgid "Enter TuneFUSION passcode:"
-msgstr ""
+msgstr "输入 TuneFUSION 配对码:"
 
 #: layout:tunefusion_passcode.xml
 msgctxt "layout"
 msgid "Pair"
-msgstr ""
+msgstr "配对"
 
 #: layout:tunefusion_unpair.xml
 msgctxt "layout"
@@ -22612,3 +22612,7 @@ msgstr " 个子目录"
 msgctxt "smali"
 msgid "Adding folder:\n"
 msgstr "正在添加文件夹：\n"
+
+msgctxt "layout"
+msgid "Please open TuneFUSION application on your computer, add new sync and choose foobar2000 mobile."
+msgstr "请在电脑上打开 TuneFUSION，新建同步并选择 foobar2000 移动版。"
