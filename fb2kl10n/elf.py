@@ -85,10 +85,16 @@ def rodata_strings(b, elf):
     d = b[ro['off']:ro['off'] + ro['size']]
     out = {}
     i, n = 0, len(d)
+
+    def printable(c):
+        # tab / newline appear inside multi-line UI strings
+        # ("Nowhere to search, library is empty.\nPlease add some music first.")
+        return 0x20 <= c < 0x7f or c in (0x09, 0x0a)
+
     while i < n:
-        if 0x20 <= d[i] < 0x7f:
+        if printable(d[i]):
             j = i
-            while j < n and 0x20 <= d[j] < 0x7f:
+            while j < n and printable(d[j]):
                 j += 1
             if j < n and d[j] == 0:
                 out[ro['addr'] + i] = d[i:j].decode('ascii')
