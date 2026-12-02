@@ -12603,7 +12603,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Enter Address Manually"
-msgstr ""
+msgstr "手动输入地址"
 
 #: elf:0x206399
 #. refs=1
@@ -21057,32 +21057,32 @@ msgstr ""
 #: layout:add_url_dialog.xml
 msgctxt "layout"
 msgid "Address:"
-msgstr ""
+msgstr "地址:"
 
 #: layout:add_url_dialog.xml
 msgctxt "layout"
 msgid "user:"
-msgstr ""
+msgstr "用户名:"
 
 #: layout:add_url_dialog.xml
 msgctxt "layout"
 msgid "password:"
-msgstr ""
+msgstr "密码:"
 
 #: layout:add_url_dialog.xml
 msgctxt "layout"
 msgid "Apply"
-msgstr ""
+msgstr "应用"
 
 #: layout:add_url_dialog.xml
 msgctxt "layout"
 msgid "Test"
-msgstr ""
+msgstr "测试"
 
 #: layout:add_url_dialog.xml
 msgctxt "layout"
 msgid "Allowed:\\nFTP, HTTP, WebDAV, SMB shares, local filesystem paths"
-msgstr ""
+msgstr "允许:\\nFTP、HTTP、WebDAV、SMB 共享、本地文件系统路径"
 
 #: layout:album_header.xml
 msgctxt "layout"
