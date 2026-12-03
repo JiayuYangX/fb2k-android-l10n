@@ -1,8 +1,8 @@
-# 原理：文案到底藏在哪里
+# 文本分布与处理原理
 
-这份文档写给接手的人。看完你就知道为什么不能像普通 APK 那样改 `strings.xml`。
+本项目适用的说明：界面文案不在 `strings.xml` 中，修改方式与常规 APK 不同。
 
-## 1. 五个存放位置
+## 1. 存放位置
 
 ```
 lib/arm64-v8a/libfoobar2000.so   ← 主界面 90% 的文案
@@ -17,7 +17,7 @@ DSP 页的按钮、长按菜单项…）。它们由原生代码在内存里拼�
 在**显示前**替换，做法见 [pitfalls.md](pitfalls.md) 的 1.6、
 定位方法见 [frida.md](frida.md)。
 
-## 2. `.so` 里的字面量怎么找、怎么改
+## 2. `.so` 字面量的定位与修改
 
 `.rodata` 里是以 NUL 结尾的 ASCII 字符串，但它们**没有索引表**，代码是这样取地址的：
 
@@ -37,7 +37,7 @@ add  x0, x0, #lo12     ; + 页内偏移 = 字符串地址
 
 这样就不受"译文不能比原文长"的限制——这是和网上旧教程最不一样的地方。
 
-### 程序头表：原地复用 PT_NOTE
+### 程序头表与 PT_NOTE 复用
 
 第一版把程序头表挪到文件末尾、改 `e_phoff`，在真机/模拟器上报过：
 
@@ -48,7 +48,7 @@ patch_houdini_phdr_fix: base+e_phoff invalid, use phdr at base+0x40
 有的加载器要求 `e_phoff` 落在已映射的镜像里。现在改成**原地把 `PT_NOTE` 那一项
 改写成新的 `PT_LOAD`**，`e_phoff` / `e_phnum` 都不动，布局完全标准。
 
-### 长度限制的真相：调用点写死了字节数
+### 长度限制：调用点内的字节数常量
 
 一开始以为是控件宽度不够。实测发现不是——把 `Choose Skin` 换成 8 个汉字、
 `Network Passwords` 换成 10 个汉字，都能完整显示。真正的原因在调用点：
@@ -117,7 +117,7 @@ apksigner verify   → 门禁
 `zipalign -P 16` 是必须的：`extractNativeLibs=false` 时系统直接 mmap APK 里的 `.so`，
 偏移必须按页对齐。16 KiB 对齐同时满足 4 KiB 页的老设备。
 
-## 7. 为什么不用 apktool 直接改 `.so`
+## 7. 不通过 apktool 修改 `.so` 的原因
 
 apktool 会把 `lib/` 原样复制进解码目录、回编时原样打回去——它不理解 `.so` 内部结构。
 所以我们先把原始 `.so` 从 APK 里抽出来打补丁，再放进解码目录让 apktool 打包。

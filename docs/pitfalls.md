@@ -1,9 +1,9 @@
-# 字符串从哪来、怎么翻、哪里翻不了
+# 文本来源、翻译方法与无法翻译的情形
 
 这份文档记录两件事：
 
 1. **提取与翻译的机制**——每条字符串是怎么被找到、被替换的；
-2. **踩过的坑和翻不了的东西**——以及为什么翻不了。
+2. **问题记录和翻不了的东西**——以及为什么翻不了。
 
 对着 2.26.3（versionCode 1185，arm64）实测写成。后来接手的人照着这份能少走弯路。
 
@@ -50,7 +50,7 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 
 现在覆盖 `text` / `hint` / `title` / `summary` / `contentDescription`。
 
-还有一个坑：**长度 < 3 的字符串被跳过**，导致 `android:text="OK"` 一直没进 PO。
+此外，长度小于 3 的字符串会被跳过，导致 `android:text="OK"` 一直没进 PO。
 现在阈值是 2。
 
 ### 1.4 `smali`：只动 app 自己的包
@@ -164,7 +164,7 @@ invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(...)
 - 字段名、皮肤 id、命令名、菜单 id 照常参与比较和查表；
 - 只有渲染出来的字符串变了。
 
-> **写 smali 的坑**：这版 apktool 只认 `.end method`（中间有空格），
+> smali 书写注意：这版 apktool 只识别 `.end method`（中间有空格），
 > 写成 `.endmethod` 会报 `Error for input '.endmethod': Invalid directive`，
 > 而且报错行号指向方法末尾，很容易误判成语法/标签/编码问题。
 
@@ -223,16 +223,16 @@ toggle key=leave-initial label="leave the initial silence period"
 
 ---
 
-## 二、踩过的坑（按发现顺序）
+## 二、问题记录（按发现顺序）
 
-### 坑 1：`apktool.bat` 失败了也返回 0
+### 问题 1：`apktool.bat` 失败了也返回 0
 
 `apktool b` 因 aapt2 报错退出时，`.bat` 末尾的 `pause` 让退出码变成 0。构建"成功"，
 但产物是**上一次的旧 APK**——于是出现"改了却没生效"的假象。
 
 **修法**：回编后强制检查输出文件是否存在，不存在就抛错。见 `build.py`。
 
-### 坑 2：aapt2 资源冲突
+### 问题 2：aapt2 资源冲突
 
 `write_values` 原来用"英文值反查资源名"，`Search` 撞上了库的
 `abc_searchview_description_search`，在 `values-zh-rCN` 里重复定义 → aapt2 直接失败。
@@ -240,7 +240,7 @@ toggle key=leave-initial label="leave the initial silence period"
 **修法**：优先用扫描时记录的 `arsc:<key>` 引用；缺失时才回退到文本反查；并且跳过
 `values-zh-rCN` 已定义的 key。
 
-### 坑 3：译文被截断成 `控制_`
+### 问题 3：译文被截断成 `控制_`
 
 不是控件宽度不够，是调用点把**字节长度**当立即数传：
 
@@ -251,7 +251,7 @@ adrp x1, page ; add x1, x1, #lo   ; mov w2, #7 ; br x3
 
 **修法**：改掉这个 `movz` 的立即数（`_fix_length_immediate`）。
 
-### 坑 4：长度立即数可能被编译器"提前"
+### 问题 4：长度立即数可能被编译器"提前"
 
 `Image cache: ` 的调用点里，`mov w2, #0xd` 出现在 `adrp` **之前**：
 
@@ -263,7 +263,7 @@ adrp x1, page ; add x1, x1, #lo   ; mov w2, #7 ; br x3
 
 只往后扫就永远找不到。**修法**：先往后扫 0x20 字节，找不到再往前扫 0x30 字节取最后一个匹配。
 
-### 坑 5：字符串被"内联展开"，指针替换无效
+### 问题 5：字符串被"内联展开"，指针替换无效
 
 `Status: indexing...` 不是"传指针"，而是被编译器展开成一串指令：
 
@@ -283,7 +283,7 @@ str  q0, [x8]             ; 写到偏移 0
   编译器为了一次写 4 字节把它重复进来了）；
 - 长度 19 也是写死的。
 
-### 坑 6：零引用字符串只能"原地覆盖"
+### 问题 6：零引用字符串只能"原地覆盖"
 
 有些串**没有任何 `adrp+add`、也没有重定位**（`Scan`、`Clear`、`Reload from tags`、
 `Remote and local` …）。它们是被表/枚举间接使用的。
@@ -293,7 +293,7 @@ str  q0, [x8]             ; 写到偏移 0
 
 这条限制很硬：`Scan`（4 字节）放不下 `扫描`（6 字节），所以它只能是英文。
 
-### 坑 7：`.rodata` 扫描把换行当不可打印
+### 问题 7：`.rodata` 扫描把换行当不可打印
 
 库空提示是一条带换行的整串：
 
@@ -306,17 +306,17 @@ str  q0, [x8]             ; 写到偏移 0
 
 **修法**：`rodata_strings` 允许 `\t` 和 `\n`。
 
-### 坑 8：同一个 msgid 出现多次
+### 问题 8：同一个 msgid 出现多次
 
 `Default` 在 `.rodata` 里有 3 个不同地址，scan 生成 3 条同 `msgid` 的条目，
 翻译只写进其中一条，另外两条覆盖回去。**修法**：`scan.dedupe()` 按 `(层, msgid)` 合并。
 
-### 坑 9：PO 读了两遍
+### 问题 9：PO 读了两遍
 
 批处理脚本里 `po.load()` 调了两次：改的是第一批对象，存的是第二批 → **104 条更新全丢**。
 （这类 bug 不会报错，只能靠对比译文数量发现。）
 
-### 坑 10：`Edit radio URL` 是"功能键"
+### 问题 10：`Edit radio URL` 是"功能键"
 
 把它翻成中文后，**电台书签的编辑页错用了重命名布局**（显示 `Rename:` / `To:` 而不是
 `Editing item:`）。二分定位：
@@ -333,15 +333,15 @@ FB2K_EXCLUDE='Edit radio URL' -> 正常
 
 **结论**：这条必须保持英文。
 
-### 坑 11：原地覆盖只改了第一份副本
+### 问题 11：原地覆盖只改了第一份副本
 
 兜底逻辑里对每个字符串 `break` 了，只改第一个地址。改成改**全部副本**。
 
-### 坑 12：`(empty)` → `（空）` 用了全角括号
+### 问题 12：`(empty)` → `（空）` 用了全角括号
 
 按要求改成英文括号 `(空)`。
 
-### 坑 13："`.so` 里没有" ≠ "不存在"（最重要的教训）
+### 问题 13："`.so` 里没有" ≠ "不存在"（最重要的教训）
 
 一开始只在 `libfoobar2000.so` 里搜，搜不到就断言"是运行时拼的"。实际上这些串**在 Java 里**：
 
@@ -370,7 +370,7 @@ tunefusion_pairing_status.xml  Pairing with / status
 另外：**布局文件数量比想象的多**。TuneFUSION 有 7 个布局文件，只 dump 4 个就漏了 3 个页面的文案。
 不要凭印象挑几个文件看，要遍历。
 
-### 坑 14：布局里的文本可能在运行时被覆盖
+### 问题 14：布局里的文本可能在运行时被覆盖
 
 `add_url_dialog.xml` 里按钮写的是 `android:text="Apply"`，但界面显示的是「添加」——
 因为 Java 在初始化时把按钮文字换成了自己的 `"Add"`（`const-string "Add"`）。
@@ -378,7 +378,7 @@ tunefusion_pairing_status.xml  Pairing with / status
 判断方法：布局里找到候选后，再去 `.so`/`smali` 搜"同一位置的另一个字符串"，两者都在时
 **以运行时设置的为准**，布局里的那个翻了也看不到。
 
-### 坑 15：`textAllCaps` —— 源码是 title-case，界面是全大写
+### 问题 15：`textAllCaps` —— 源码是 title-case，界面是全大写
 
 这类按钮的**真实字面量是小写形态**，翻译要改小写那个：
 
@@ -415,7 +415,7 @@ tunefusion_pairing_status.xml  Pairing with / status
 3. 全都没有 → 才是运行时（display）
 ```
 
-### 坑 16：给 native 方法改名 = 启动就崩
+### 问题 16：给 native 方法改名 = 启动就崩
 
 想 hook 一个 `native` 方法时，很自然会把原方法改名、再写个同名 Java 包装：
 
@@ -443,10 +443,10 @@ invoke-static {v0}, ...->l10narr(...)                            ← 插入
 move-result-object v0
 ```
 
-> 这条比坑 9（`.endmethod`）危险得多：那个是编译失败，这个是**运行时崩**，
+> 这条比问题 9（`.endmethod`）危险得多：那个是编译失败，这个是**运行时崩**，
 > 而且只有真机跑起来才暴露。
 
-### 坑 17：钩错 `move-result-object` 也会崩
+### 问题 17：钩错 `move-result-object` 也会崩
 
 给 getter 挂钩子时，如果用"找第一个 `move-result-object`"的正则，会踩这个：
 
@@ -473,7 +473,7 @@ m = [x for x in re.finditer(pat, body) if x.start() < ret.start()][-1]
 
 （实现见 `fb2kl10n/display.py` 的 `_return_value_match`。）
 
-### 坑 18：字面量前面可能粘着二进制垃圾
+### 问题 18：字面量前面可能粘着二进制垃圾
 
 有些 UI 文案在 `.rodata` 里**前面紧挨着非打印字节、没有 NUL 分界**：
 
@@ -509,7 +509,7 @@ if head and (head[-1].isalnum() or head[-1] in '_$/'):
 实测这一层只多命中 1 条真正需要的（删除播放列表对话框），却拦下 2 条会改坏
 `deviceIPAddress` / `refreshStatus` 的误命中。
 
-### 坑 19：多行文本是"一条长字面量"，不是几句短句
+### 问题 19：多行文本是"一条长字面量"，不是几句短句
 
 对话框正文常常是**一整条带 `\n` 的字面量**：
 
@@ -528,9 +528,9 @@ if head and (head[-1].isalnum() or head[-1] in '_$/'):
 **排查方法**：拿界面上最独特的一个短片段（`to:`、`Continue?`）去 `.so` 里搜，
 再往前/往后找到 NUL，就能拿到完整字面量，然后整条翻译。
 
-### 坑 20：同一句话有多个"变体"，只改一条会剩半句英文
+### 问题 20：同一句话有多个"变体"，只改一条会剩半句英文
 
-这是本项目最高频的坑，一共四种形态：
+这是出现频率最高的一类问题，共四种形态：
 
 | 变体类型 | 例子 | 处理 |
 |---|---|---|
@@ -567,7 +567,7 @@ python -m fb2kl10n scan --apk <APK> --like realtime
 同一个 `StringBuilder` 上半段有 `const-string v0, "music"`、下半段有
 `const-string v0, "playlists"`，两个都要翻，否则从播放列表文件夹进入时还是英文。
 
-### 坑 21：拼接文本的空格不能照搬英文
+### 问题 21：拼接文本的空格不能照搬英文
 
 中文词间不需要空格，英文明明需要：
 
@@ -585,11 +585,11 @@ python -m fb2kl10n scan --apk <APK> --like realtime
 | 英文 / 数字 / URL | ✓ 留一个（`下载: `、`来自: `） |
 
 smali 层和 skin 层都没有长度限制，所以拼接片段的空格可以随时调；只有 `elf` 层的
-槽位是硬的（见坑 3、坑 6）。
+槽位是硬的（见问题 3、问题 6）。
 
 ---
 
-## 三、四类"翻不了"的东西
+## 三、无法直接翻译的类别
 
 判断一个串能不能翻，本质上问一句：**它在二进制里是不是一个独立的、可替换的字面量？**
 
@@ -805,12 +805,12 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
 | 问题 | 现状 |
 |---|---|
 | 更多设置里各弹窗的单选框选项 + `OK` | `OK` 有三处来源：布局 `android:text="OK"`（已翻）、smali `const-string "OK"`（已翻）、`android.R.string.ok`（**系统字符串**，跟设备语言走，简中系统上本来就是「确定」）。单选项文字部分还没系统排查 |
-| `Edit radio URL` 标题 | 见坑 10，必须保持英文。注意有两个变体：菜单项 `Edit radio URL`（小写 r）和页面标题 `Edit Radio URL`（大写 R），后者是命令名渲染的 |
+| `Edit radio URL` 标题 | 见问题 10，必须保持英文。注意有两个变体：菜单项 `Edit radio URL`（小写 r）和页面标题 `Edit Radio URL`（大写 R），后者是命令名渲染的 |
 | 控制台日志 | `Monitoring: …`、`Media library: scan beginning` 等是日志格式串，属诊断信息，一般保留英文 |
 
 ---
 
-## 五、判断流程（遇到"这句没翻"时）
+## 五、判断流程
 
 ```
 1. 在 .so 里能搜到整条字面量吗？
@@ -823,7 +823,7 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
              smali（整个 app 包）→ 所有 res/layout*/*.xml → res/values*/
              → .fbskin 里的 txt
              ├─ 在布局里 → 注意 textAllCaps（搜 title-case 而不是全大写）、
-             │              注意运行时可能被 Java 覆盖（坑 14）
+             │              注意运行时可能被 Java 覆盖（问题 14）
              ├─ 在 smali 里 → 加 smali 条目即可（dex 不受长度限制）
              └─ 都没有 → 字段名 / 标识符 / 拼接（见第三节 D 类）
                         不过别急着写"无解"：如果它最终要经过某个 Java getter
@@ -833,11 +833,11 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
    ├─ 钩 TextView.setText，按关键词（"Reset" / " files"）过滤
    ├─ 拿到调用栈 → 第一层非 android.* 的帧就是设置文字的代码
    ├─ 整串 → l10ntr；带数字/半中半英 → l10nsub；数组 → l10narr
-   └─ 改**调用点**，永远不要给 native 方法改名（坑 16）
+   └─ 改**调用点**，永远不要给 native 方法改名（问题 16）
 ```
 
 > 三个高频误判，先自查：
-> 1. **大小写**：界面 `RESET`，源码是 `Reset`（`textAllCaps`，坑 15）；
+> 1. **大小写**：界面 `RESET`，源码是 `Reset`（`textAllCaps`，问题 15）；
 > 2. **半中半英**：说明是拼接串，整串查表永远匹配不到；
 > 3. **"翻译没生效" vs "规则没挂上"**：`replace` 规则加了但没挂载点，等于没加——
 >    每次加规则都要能说出它经由哪个钩子生效。
