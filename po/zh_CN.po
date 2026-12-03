@@ -23340,3 +23340,11 @@ msgstr "x 实时 @ "
 msgctxt "elf"
 msgid "foobar2000 will now close.\n\nStart it again to continue importing profile."
 msgstr "foobar2000 即将关闭。\n\n重新启动以继续导入配置。"
+
+msgctxt "elf"
+msgid "ReplayGain database will be cleared; scan results not saved to file tags will be lost. Are you sure?"
+msgstr "播放增益数据库将被清除；未保存到文件标签的扫描结果将丢失。确定吗？"
+
+msgctxt "elf"
+msgid "All ReplayGain information will be reloaded from file tags; scan results not saved to file tags will be lost. Are you sure?"
+msgstr "所有播放增益信息将从文件标签重新载入；未保存到文件标签的扫描结果将丢失。确定吗？"
