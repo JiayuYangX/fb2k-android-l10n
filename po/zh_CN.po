@@ -22350,28 +22350,12 @@ msgid "Up"
 msgstr "增加"
 
 msgctxt "elf"
-msgid "Rename playlist"
-msgstr "重命名播放列表"
-
-msgctxt "elf"
 msgid "to:"
 msgstr "改为:"
 
 msgctxt "elf"
-msgid "This playlist will be deleted"
-msgstr "此播放列表将被删除"
-
-msgctxt "elf"
-msgid "This removes only the playlist, not the songs present in the playlist."
-msgstr "只会移除播放列表，不会删除其中的歌曲。"
-
-msgctxt "elf"
 msgid "Continue?"
 msgstr "是否继续？"
-
-msgctxt "elf"
-msgid "Icon URL for:"
-msgstr "图标地址:"
 
 msgctxt "smali"
 msgid "BEGIN DOWNLOAD"
@@ -22380,10 +22364,6 @@ msgstr "开始下载"
 msgctxt "smali"
 msgid "foobar2000 music folder"
 msgstr "foobar2000 音乐文件夹"
-
-msgctxt "elf"
-msgid "Nowhere to search, library is empty"
-msgstr "没有可搜索的内容，媒体库为空"
 
 msgctxt "elf"
 msgid "Please add some music first."
@@ -22402,20 +22382,12 @@ msgid "PLAYLIST FOLDERS"
 msgstr "播放列表文件夹"
 
 msgctxt "elf"
-msgid "Address"
-msgstr "地址"
-
-msgctxt "elf"
 msgid "Allowed"
 msgstr "允许的协议"
 
 msgctxt "elf"
 msgid "tempo"
 msgstr "速度"
-
-msgctxt "elf"
-msgid "fade duration"
-msgstr "淡入淡出时长"
 
 msgctxt "elf"
 msgid "delay"
@@ -22428,18 +22400,6 @@ msgstr "反馈"
 msgctxt "elf"
 msgid "strength"
 msgstr "强度"
-
-msgctxt "elf"
-msgid "Playback rate"
-msgstr "播放速率"
-
-msgctxt "elf"
-msgid "minimum silence duration"
-msgstr "最短静音时长"
-
-msgctxt "elf"
-msgid "silence detection threshold"
-msgstr "静音检测阈值"
 
 msgctxt "elf"
 msgid "drytime"
@@ -22469,10 +22429,6 @@ msgctxt "smali"
 msgid "Volume"
 msgstr "音量"
 
-msgctxt "elf"
-msgid "REPLAYGAIN"
-msgstr "播放增益"
-
 msgctxt "smali"
 msgid "Default"
 msgstr "默认"
@@ -22488,10 +22444,6 @@ msgstr "搜索设置"
 msgctxt "layout"
 msgid "search for station, country, language"
 msgstr "搜索电台、国家、语言"
-
-msgctxt "elf"
-msgid "RESET"
-msgstr "重置"
 
 msgctxt "smali"
 msgid "OK"
@@ -22530,16 +22482,8 @@ msgid "Covers only"
 msgstr "仅封面"
 
 msgctxt "elf"
-msgid "Status"
-msgstr "状态"
-
-msgctxt "elf"
 msgid "DSP : "
 msgstr ""
-
-msgctxt "elf"
-msgid "FFmpeg version:"
-msgstr "FFmpeg 版本:"
 
 msgctxt "elf"
 msgid "reset"
@@ -22547,7 +22491,7 @@ msgstr "重置"
 
 msgctxt "elf"
 msgid "Nowhere to search, library is empty.\nPlease add some music first."
-msgstr "没有可搜索的内容，媒体库为空。\n请先添加一些音乐。"
+msgstr "媒体库为空，无法搜索。\n请先添加音乐。"
 
 msgctxt "elf"
 msgid "Scanning folder failed:\n"
@@ -23083,7 +23027,7 @@ msgstr "最佳音质, 129dB 信噪比, 97% 带宽"
 
 msgctxt "elf"
 msgid "This playlist will be deleted.\nThis removes only the playlist, not the songs present in the playlist.\n\nContinue?"
-msgstr "此播放列表将被删除。\n这只会移除播放列表，不会删除其中的歌曲。\n\n是否继续？"
+msgstr "此播放列表将被删除。\n只会移除播放列表，不会删除其中的歌曲。\n\n继续？"
 
 msgctxt "elf"
 msgid "Rename playlist:\n"
@@ -23368,3 +23312,7 @@ msgstr "这将用扫描到的播放增益信息更新媒体库中文件的标签
 msgctxt "smali"
 msgid "playlists"
 msgstr "播放列表"
+
+msgctxt "elf"
+msgid "Icon URL for:\n"
+msgstr "图标地址:\n"
