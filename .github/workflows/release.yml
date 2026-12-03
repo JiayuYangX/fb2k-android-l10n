@@ -1,0 +1,117 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '上游版本号，需与 fb2k.json 一致'
+        required: true
+        default: '2.26.3'
+      release:
+        description: '修订号 rN'
+        required: true
+        default: '1'
+      publish:
+        description: '创建草稿 Release（不勾选则只上传构建产物）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  APKTOOL_VERSION: '3.0.3'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: install apktool
+        run: |
+          curl -sSLo /usr/local/bin/apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          printf '#!/bin/sh\nexec java -jar /usr/local/bin/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
+          sudo chmod +x /usr/local/bin/apktool
+          apktool --version
+
+      - name: install zipalign and apksigner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zipalign apksigner
+          zipalign -h >/dev/null 2>&1 || true
+          apksigner version
+
+      - name: install python dependencies
+        run: pip install -r requirements.txt
+
+      - name: check version matches the manifest
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          cfg = json.load(open('fb2k.json', encoding='utf-8'))
+          want = os.environ['INPUT_VERSION']
+          if cfg['version'] != want:
+              sys.exit('fb2k.json 声明 %s，但输入为 %s' % (cfg['version'], want))
+          print('version ok:', want, 'abis:', cfg.get('abis'))
+          PY
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+
+      - name: restore keystore
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_P12_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_P12_BASE64 }}" | base64 -d > keystore.p12
+            echo "using the project keystore from secrets"
+          else
+            echo "::warning::KEYSTORE_P12_BASE64 未设置，使用临时密钥，产物不能用于覆盖安装已有版本"
+            python -m fb2kl10n key
+          fi
+
+      - name: cache official APK
+        uses: actions/cache@v4
+        with:
+          path: src
+          key: apk-${{ inputs.version }}-${{ hashFiles('fb2k.json') }}
+
+      - name: fetch official APK
+        run: python -m fb2kl10n fetch --version "${{ inputs.version }}"
+
+      - name: lint
+        run: python -m fb2kl10n lint
+
+      - name: build
+        run: python -m fb2kl10n build --all --release "${{ inputs.release }}"
+
+      - name: checksums
+        run: |
+          cd build && sha256sum *.apk | tee ../checksums.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ inputs.version }}-r${{ inputs.release }}
+          path: build/*.apk
+
+      - name: create draft release
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.version }}-r${{ inputs.release }}
+        run: |
+          {
+            echo "基于官方 foobar2000 mobile ${{ inputs.version }}。"
+            echo
+            echo '```'
+            cat checksums.txt
+            echo '```'
+            echo
+            echo "安装前需卸载官方版本（签名不同）；卸载前先在官方版本中导出配置。"
+          } > notes.md
+          gh release create "$TAG" build/*.apk --draft \
+            --title "${{ inputs.version }}-r${{ inputs.release }}" \
+            --notes-file notes.md
