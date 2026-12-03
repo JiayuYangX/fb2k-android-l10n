@@ -40,13 +40,13 @@ foobar2000 安卓版（Android / mobile）的简体中文汉化：译文数据�
 |---|---|
 | ![浏览](docs/screenshots/browse.png) | ![工具](docs/screenshots/tools.png) |
 
-## 配套皮肤
+## 皮肤推荐
 
 [Eclipse](https://github.com/JiayuYangX/fb2km-skin.Eclipse) 是为 foobar2000 mobile 制作的
 皮肤，提供明暗两套配色，并附带中文界面版本（文件名带 `-zh`）。
 
-配合本项目时建议选 `-zh` 版本：皮肤的布局文本（`下一首:`、`未播放` 等）已经中文化，与本
-汉化包的界面文字一致；用非 `-zh` 版本时，播放页这几行仍是英文。
+如果需要界面文字与本汉化包一致，选 `-zh` 版本：皮肤的布局文本（`下一首:`、`未播放` 等）
+已经中文化；非 `-zh` 版本这几行仍是英文。
 
 安装：
 
