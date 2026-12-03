@@ -437,6 +437,61 @@ m = [x for x in re.finditer(pat, body) if x.start() < ret.start()][-1]
 
 （实现见 `fb2kl10n/display.py` 的 `_return_value_match`。）
 
+### 坑 18：字面量前面可能粘着二进制垃圾
+
+有些 UI 文案在 `.rodata` 里**前面紧挨着非打印字节、没有 NUL 分界**：
+
+```
+No êñ \t þ ... g Â > Ñ D ^ This playlist will be deleted.\nThis removes only...
+                     └─┬─┘ └──────────── 真正的文本 ────────────┘
+                      垃圾（非打印字节）
+```
+
+扫描器只认"从 NUL 开始、到 NUL 结束"的串，于是它看到的是
+`'D^This playlist will be deleted...'`，字典里写的是干净版本，**永远对不上**，
+工具报 `not found` 就静默跳过了。
+
+这也是"PO 里有译文但界面没变"最常见的原因——不是没翻译，是**没匹配上**。
+
+**解法：后缀匹配兜底**
+
+```python
+# 精确匹配失败 → 找"以该文本结尾"的字面量 → 只覆盖它的尾部
+for s, vas in by_text.items():
+    if len(s) > len(en) and s.endswith(en):
+        ...
+```
+
+**必须带守卫**，否则会把标识符改坏：
+
+```python
+head = s[:len(s) - len(en)]
+if head and (head[-1].isalnum() or head[-1] in '_$/'):
+    continue          # 'Address' in 'deviceIPAddress' → 拒绝
+```
+
+实测这一层只多命中 1 条真正需要的（删除播放列表对话框），却拦下 2 条会改坏
+`deviceIPAddress` / `refreshStatus` 的误命中。
+
+### 坑 19：多行文本是"一条长字面量"，不是几句短句
+
+对话框正文常常是**一整条带 `\n` 的字面量**：
+
+```
+'This playlist will be deleted.\nThis removes only the playlist, not the songs
+ present in the playlist.\n\nContinue?'
+```
+
+所以按单句去搜（`'Continue?'`、`'This playlist will be deleted.'`）永远搜不到。
+同理，页面的拼接文案也是分开的几条：
+
+```
+'Rename playlist:\n'  +  <名字>  +  '\nto:'
+```
+
+**排查方法**：拿界面上最独特的一个短片段（`to:`、`Continue?`）去 `.so` 里搜，
+再往前/往后找到 NUL，就能拿到完整字面量，然后整条翻译。
+
 ---
 
 ## 三、四类"翻不了"的东西
