@@ -23348,3 +23348,7 @@ msgstr "播放增益数据库将被清除；未保存到文件标签的扫描结
 msgctxt "elf"
 msgid "All ReplayGain information will be reloaded from file tags; scan results not saved to file tags will be lost. Are you sure?"
 msgstr "所有播放增益信息将从文件标签重新载入；未保存到文件标签的扫描结果将丢失。确定吗？"
+
+msgctxt "elf"
+msgid "Your ReplayGain database is empty; any ReplayGain info will be removed from your file tags."
+msgstr "播放增益数据库为空；所有播放增益信息将从文件标签中移除。"
