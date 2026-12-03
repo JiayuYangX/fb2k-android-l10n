@@ -180,7 +180,10 @@ def apply_button_hook(tree):
                       '\n\n    # fb2kl10n button\n'
                       '    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
                       'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
-                      '    move-result-object %s' % (reg, reg))
+                      '    move-result-object %s\n\n'
+                      '    invoke-static {%s}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->'
+                      'l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                      '    move-result-object %s' % (reg, reg, reg, reg))
             text = text[:m.start()] + insert + text[m.end():]
             open(path, 'w', encoding='utf-8', newline='\n').write(text)
             hits += 1

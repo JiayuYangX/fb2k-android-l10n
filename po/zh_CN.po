@@ -23292,3 +23292,27 @@ msgstr "下一首: "
 msgctxt "skin"
 msgid "Not Playing"
 msgstr "未播放"
+
+msgctxt "replace"
+msgid "Artist: "
+msgstr "艺术家: "
+
+msgctxt "replace"
+msgid "Genre: "
+msgstr "流派: "
+
+msgctxt "replace"
+msgid "Style: "
+msgstr "风格: "
+
+msgctxt "replace"
+msgid "Composer: "
+msgstr "作曲: "
+
+msgctxt "replace"
+msgid "Album: "
+msgstr "专辑: "
+
+msgctxt "replace"
+msgid "Year: "
+msgstr "年份: "
