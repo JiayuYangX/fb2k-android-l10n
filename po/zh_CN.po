@@ -23364,3 +23364,7 @@ msgstr "音乐"
 msgctxt "elf"
 msgid "This will update tags of files in your Media Library with scanned ReplayGain information; files that already have ReplayGain information in their tags will not be altered."
 msgstr "这将用扫描到的播放增益信息更新媒体库中文件的标签；标签中已有播放增益信息的文件不会被改动。"
+
+msgctxt "smali"
+msgid "playlists"
+msgstr "播放列表"
