@@ -173,6 +173,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
                                        'makeButtonRow') if n_disp else 0
     n_bench = display.apply_settext_hook(tree, 'BenchmarkNSI.smali',
                                          'setRowText') if n_disp else 0
+    n_dlg = display.apply_dialog_hook(tree) if n_disp else 0
     n_rg = display.apply_rg_hook(
         tree, [e for e in entries if e.ctxt == 'replace' and e.msgstr]) if n_disp else 0
 
@@ -218,6 +219,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     print('subtitle:%d hook' % n_sub2)
     print('adv:     %d hook' % n_adv)
     print('bench:   %d hook' % n_bench)
+    print('dialog:  %d hook' % n_dlg)
     print('built', out)
     if not keep_tree:
         shutil.rmtree(tree, ignore_errors=True)

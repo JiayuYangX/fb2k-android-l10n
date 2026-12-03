@@ -106,6 +106,7 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 | 7 | `Fb2kViewPager.onCreateContextMenu()` | 整串 | 长按快捷菜单 |
 | 8 | `PrefsReplayGainData.getRowTitle/getRowSubTitle()` | 整串 + 拼接 | 回放增益扫描器（`扫描`/`清除`） |
 | 9 | `PrefsAdvanced.makeButtonRow()` 的 `setText` 参数 | 拼接 | `图片缓存: 336 files` |
+| 10 | `Ldg;->a()` 里的 `setSingleChoiceItems` 数组 | 整串 | 单选对话框选项（Speex 音质、重采样质量…） |
 
 #### 插入方式（三种）
 

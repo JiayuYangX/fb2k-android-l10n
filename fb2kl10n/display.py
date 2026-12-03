@@ -375,6 +375,63 @@ def apply_subtitle_hook(tree):
     return 1
 
 
+DIALOG_HELPER = '''
+# ---- fb2kl10n dialog item labels ---------------------------------------
+.method public static l10narrcs([Ljava/lang/CharSequence;)[Ljava/lang/CharSequence;
+    .locals 3
+    if-eqz p0, :out
+    const/4 v0, 0x0
+:loop
+    array-length v1, p0
+    if-ge v0, v1, :out
+    aget-object v1, p0, v0
+    if-eqz v1, :next
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object v1
+    invoke-static {v1}, Lcom/foobar2000/foobar2000/BrowseItem;->l10ntr(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    aput-object v1, p0, v0
+:next
+    add-int/lit8 v0, v0, 0x1
+    goto :loop
+:out
+    return-object p0
+.end method
+'''
+
+
+def apply_dialog_hook(tree):
+    """Translate the items of the native-driven choice dialog (`Ldg;`).
+
+    The DSP option lists (Speex quality, ...) are handed to
+    `AlertDialog.Builder.setSingleChoiceItems`, built inside `dg.a` from an
+    ArrayList; the strings themselves have no reachable reference in the binary,
+    so the only place to translate them is here.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
+    path = os.path.join(smali_root, 'dg.smali')
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    if 'fb2kl10n dialog' in text:
+        return 0
+    needle = 'check-cast p1, [Ljava/lang/CharSequence;'
+    if needle not in text:
+        return 0
+    insert = (needle +
+              '\n\n    # fb2kl10n dialog\n'
+              '    invoke-static {p1}, Ldg;->l10narrcs([Ljava/lang/CharSequence;)'
+              '[Ljava/lang/CharSequence;\n\n'
+              '    move-result-object p1')
+    text = text.replace(needle, insert, 1)
+    text += DIALOG_HELPER
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
+
+
 def apply_replace_hook(tree, pairs):
     if not pairs:
         return 0
