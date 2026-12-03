@@ -127,6 +127,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v${VERSION}-r${RELEASE}"
+          # 发布草稿会创建 tag，从而再触发一次 push；同名 Release 已存在时直接跳过，
+          # 避免出现第二个草稿
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG 已存在，跳过创建"
+            exit 0
+          fi
           {
             echo "基于官方 foobar2000 mobile ${VERSION}。"
             echo
