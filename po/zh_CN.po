@@ -23351,20 +23351,28 @@ msgstr "图标"
 
 msgctxt "display"
 msgid "Show front cover full-size"
-msgstr "显示封面（完整尺寸）"
+msgstr "显示封面 (完整尺寸)"
 
 msgctxt "display"
 msgid "Show back cover full-size"
-msgstr "显示封底（完整尺寸）"
+msgstr "显示封底 (完整尺寸)"
 
 msgctxt "display"
 msgid "Show artist full-size"
-msgstr "显示艺术家（完整尺寸）"
+msgstr "显示艺术家 (完整尺寸)"
 
 msgctxt "display"
 msgid "Show disc full-size"
-msgstr "显示碟片（完整尺寸）"
+msgstr "显示碟片 (完整尺寸)"
 
 msgctxt "display"
 msgid "Show icon full-size"
-msgstr "显示图标（完整尺寸）"
+msgstr "显示图标 (完整尺寸)"
+
+msgctxt "display"
+msgid "[Album]"
+msgstr "[专辑]"
+
+msgctxt "display"
+msgid " [Album]"
+msgstr " [专辑]"

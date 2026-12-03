@@ -194,7 +194,7 @@ def apply_button_hook(tree):
 MENU_HELPER = '''
 # ---- fb2kl10n context menu titles --------------------------------------
 .method public static l10nmenu(Landroid/view/Menu;)V
-    .locals 4
+    .locals 5
     if-eqz p0, :out
     invoke-interface {p0}, Landroid/view/Menu;->size()I
     move-result v0
@@ -212,6 +212,15 @@ MENU_HELPER = '''
     move-result-object v3
     invoke-interface {v2, v3}, Landroid/view/MenuItem;->setTitle(Ljava/lang/CharSequence;)Landroid/view/MenuItem;
 :next
+    # 子菜单（例如封面的单选列表）不在这层的 size() 里，递归处理
+    invoke-interface {v2}, Landroid/view/MenuItem;->hasSubMenu()Z
+    move-result v3
+    if-eqz v3, :cont
+    invoke-interface {v2}, Landroid/view/MenuItem;->getSubMenu()Landroid/view/SubMenu;
+    move-result-object v4
+    if-eqz v4, :cont
+    invoke-static {v4}, Lcom/foobar2000/foobar2000/BrowseItem;->l10nmenu(Landroid/view/Menu;)V
+:cont
     add-int/lit8 v1, v1, 0x1
     goto :loop
 :out
@@ -704,6 +713,17 @@ def apply_cover_label_hook(tree):
         'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
         '    move-result-object %s' % (reg, reg))
     body_text = body_text[:target.start()] + insert + body_text[target.end():]
+
+    # setupAA 还会把封面类型的单选列表加进同一个菜单；这些项在
+    # Fb2kViewPager.onCreateContextMenu 的钩子执行时并不走那条分支，
+    # 所以在方法返回前就地翻译整张菜单。
+    tail = body_text.rfind('return-void')
+    if tail > 0:
+        body_text = (body_text[:tail] +
+                     'invoke-static {p0}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+                     'l10nmenu(Landroid/view/Menu;)V\n\n    ' +
+                     body_text[tail:])
+
     text = text[:m.start(1)] + body_text + text[m.end(1):]
     open(path, 'w', encoding='utf-8', newline='\n').write(text)
     return 1
