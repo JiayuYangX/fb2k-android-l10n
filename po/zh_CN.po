@@ -7563,7 +7563,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "ReplayGain: items to rescan"
-msgstr "播放增益: 重扫列表"
+msgstr "播放增益: 待扫条目"
 
 #: elf:0x1f5730
 #. refs=1
