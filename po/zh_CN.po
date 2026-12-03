@@ -2631,13 +2631,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Front Cover"
-msgstr ""
+msgstr "封面"
 
 #: elf:0x1e6437
 #. refs=1
 msgctxt "elf"
 msgid "Back Cover"
-msgstr ""
+msgstr "封底"
 
 #: elf:0x1e6442
 #. refs=1
@@ -4365,7 +4365,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show cover"
-msgstr ""
+msgstr "显示封面"
 
 #: elf:0x1eb956
 #. refs=1
@@ -5193,7 +5193,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Icon"
-msgstr ""
+msgstr "图标"
 
 #: elf:0x1edf5f
 #. refs=1
@@ -8163,7 +8163,7 @@ msgstr ""
 #. refs=5
 msgctxt "elf"
 msgid "Disc"
-msgstr ""
+msgstr "碟片"
 
 #: elf:0x1f7786
 #. refs=1
@@ -10275,7 +10275,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Audio files"
-msgstr ""
+msgstr "音频文件"
 
 #: elf:0x1fe97f
 #. refs=1
@@ -12717,7 +12717,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Artist"
-msgstr ""
+msgstr "艺术家"
 
 #: elf:0x206789
 #. refs=1
@@ -22007,7 +22007,7 @@ msgstr "未知艺术家"
 #: smali:PlaybackMenu
 msgctxt "smali"
 msgid "Show "
-msgstr "显示 "
+msgstr "显示"
 
 #: smali:PlaybackViewSkinned
 msgctxt "smali"
@@ -22579,7 +22579,7 @@ msgstr "。"
 
 msgctxt "smali"
 msgid " full-size"
-msgstr " 完整尺寸"
+msgstr "（完整尺寸）"
 
 msgctxt "smali"
 msgid "file already exists"
