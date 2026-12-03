@@ -2691,7 +2691,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Decoding Speed Test Progress"
-msgstr ""
+msgstr "解码速度测试进度"
 
 #: elf:0x1e663f
 #. refs=1
@@ -3945,7 +3945,7 @@ msgstr "上次扫描: "
 #. refs=1
 msgctxt "elf"
 msgid "Opening time: "
-msgstr ""
+msgstr "打开耗时: "
 
 #: elf:0x1ea156
 #. refs=1
@@ -9345,7 +9345,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Decoding time: "
-msgstr ""
+msgstr "解码耗时: "
 
 #: elf:0x1fb62d
 #. refs=1
@@ -15483,7 +15483,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Total length: "
-msgstr ""
+msgstr "总长度: "
 
 #: elf:0x20fa57
 #. refs=1
@@ -23320,3 +23320,11 @@ msgstr "年份: "
 msgctxt "elf"
 msgid " total :: "
 msgstr " 合计: "
+
+msgctxt "elf"
+msgid "x realtime"
+msgstr "x 实时"
+
+msgctxt "elf"
+msgid "Stats by codec:\n"
+msgstr "格式统计:\n"
