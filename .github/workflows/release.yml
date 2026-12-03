@@ -1,6 +1,8 @@
 name: release
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
@@ -32,6 +34,26 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: resolve version and revision
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "VERSION=${{ inputs.version }}" >> "$GITHUB_ENV"
+            echo "RELEASE=${{ inputs.release }}" >> "$GITHUB_ENV"
+            echo "PUBLISH=${{ inputs.publish }}" >> "$GITHUB_ENV"
+          else
+            tag="${GITHUB_REF#refs/tags/}"
+            stripped="${tag#v}"
+            version="${stripped%-r*}"
+            release="${stripped##*-r}"
+            if [ "$version" = "$stripped" ] || ! echo "$release" | grep -qE '^[0-9]+$'; then
+              echo "tag 必须是 v<version>-r<N> 形式，收到: $tag"; exit 1
+            fi
+            echo "VERSION=$version" >> "$GITHUB_ENV"
+            echo "RELEASE=$release" >> "$GITHUB_ENV"
+            echo "PUBLISH=true" >> "$GITHUB_ENV"
+          fi
+          cat "$GITHUB_ENV"
+
       - name: install apktool
         run: |
           curl -sSLo /usr/local/bin/apktool.jar \
@@ -59,13 +81,11 @@ jobs:
           python - <<'PY'
           import json, os, sys
           cfg = json.load(open('fb2k.json', encoding='utf-8'))
-          want = os.environ['INPUT_VERSION']
+          want = os.environ['VERSION']
           if cfg['version'] != want:
-              sys.exit('fb2k.json 声明 %s，但输入为 %s' % (cfg['version'], want))
+              sys.exit('fb2k.json 声明 %s，但本次目标是 %s' % (cfg['version'], want))
           print('version ok:', want, 'abis:', cfg.get('abis'))
           PY
-        env:
-          INPUT_VERSION: ${{ inputs.version }}
 
       - name: restore keystore
         run: |
@@ -81,16 +101,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: src
-          key: apk-${{ inputs.version }}-${{ hashFiles('fb2k.json') }}
+          key: apk-${{ env.VERSION }}-${{ hashFiles('fb2k.json') }}
 
       - name: fetch official APK
-        run: python -m fb2kl10n fetch --version "${{ inputs.version }}"
+        run: python -m fb2kl10n fetch --version "$VERSION"
 
       - name: lint
         run: python -m fb2kl10n lint
 
       - name: build
-        run: python -m fb2kl10n build --all --release "${{ inputs.release }}"
+        run: python -m fb2kl10n build --all --release "$RELEASE"
 
       - name: checksums
         run: |
@@ -98,24 +118,24 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: apk-${{ inputs.version }}-r${{ inputs.release }}
+          name: apk-${{ env.VERSION }}-r${{ env.RELEASE }}
           path: build/*-zh_CN-r*.apk
 
       - name: create draft release
-        if: inputs.publish
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v${{ inputs.version }}-r${{ inputs.release }}
         run: |
+          TAG="v${VERSION}-r${RELEASE}"
           {
-            echo "基于官方 foobar2000 mobile ${{ inputs.version }}。"
+            echo "基于官方 foobar2000 mobile ${VERSION}。"
             echo
             echo '```'
             cat checksums.txt
             echo '```'
             echo
-            echo "安装前需卸载官方版本（签名不同）；卸载前先在官方版本中导出配置。"
+            echo "安装前需卸载官方版本（签名不同）；卸载前先在官方版本中执行\`工具 → 导出配置\`，"
+            echo "安装后执行\`工具 → 导入配置\`恢复播放列表与设置。"
           } > notes.md
           gh release create "$TAG" build/*-zh_CN-r*.apk --draft \
-            --title "${{ inputs.version }}-r${{ inputs.release }}" \
-            --notes-file notes.md
+            --title "${VERSION}-r${RELEASE}" --notes-file notes.md
