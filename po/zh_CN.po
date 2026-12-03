@@ -69,7 +69,7 @@ msgstr "导出配置"
 #. refs=3
 msgctxt "elf"
 msgid "Import Profile"
-msgstr ""
+msgstr "导入配置"
 
 #: elf:0x1de090
 #. refs=1
@@ -14229,7 +14229,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Exporting profile..."
-msgstr ""
+msgstr "导出配置中…"
 
 #: elf:0x20b90a
 #. refs=1
@@ -23336,3 +23336,7 @@ msgstr "x 实时\n"
 msgctxt "elf"
 msgid "x realtime @ "
 msgstr "x 实时 @ "
+
+msgctxt "elf"
+msgid "foobar2000 will now close.\n\nStart it again to continue importing profile."
+msgstr "foobar2000 即将关闭。\n\n重新启动以继续导入配置。"
