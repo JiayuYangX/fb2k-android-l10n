@@ -3807,7 +3807,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Menu group not found"
-msgstr ""
+msgstr "未找到菜单组"
 
 #: elf:0x1e9bf8
 #. refs=1
@@ -5091,7 +5091,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Output module not found"
-msgstr ""
+msgstr "未找到输出模块"
 
 #: elf:0x1edb83
 #. refs=2
@@ -6225,7 +6225,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Object not found"
-msgstr ""
+msgstr "未找到对象"
 
 #: elf:0x1f17ea
 #. refs=1
