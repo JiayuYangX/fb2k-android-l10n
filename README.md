@@ -4,9 +4,12 @@ foobar2000 安卓版的汉化补丁与工具链。
 
 **仓库里不含原版 APK，也不含任何官方二进制。** 你自己提供 APK，本地构建出带翻译的包。
 
-当前进度：**简体中文，660 条已翻译**（向导、工具页、设置页、DSP、媒体库、
+当前进度：**简体中文，656 条已翻译**（向导、工具页、设置页、DSP、媒体库、
 回放增益扫描器及其全部确认框、解码速度测试、下载页、配置导入导出、皮肤文字等）。
 剩余的未解决项和原因见 [docs/pitfalls.md](docs/pitfalls.md)。
+
+> 适用于 **foobar2000 mobile 2.26.3 arm64**。别的版本需要重新 `scan`，
+> 流程见 [docs/upgrade.md](docs/upgrade.md)。
 
 ---
 
@@ -43,6 +46,15 @@ foobar2000 安卓版的界面文案**不在 `strings.xml` 里**，而是编译�
 pip install -r requirements.txt
 ```
 
+## 从哪拿原版 APK
+
+只支持 **arm64** 变体（`foobar2000-mobile-vX.Y.Z-arm64.apk`），因为补丁直接改
+`lib/arm64-v8a/libfoobar2000.so`，别的架构字符串布局不同。
+
+- 官网 <https://www.foobar2000.org/android> —— 最省事，各架构直链
+- Google Play —— 需要自己从已安装的应用里提取
+- 第三方镜像 —— 留个心眼，装之前核对签名
+
 ## 三步上手
 
 ```bash
@@ -67,6 +79,18 @@ fb2k key
 fb2k scan --apk foobar2000-mobile-v2.26.3-arm64.apk
 fb2k build --apk foobar2000-mobile-v2.26.3-arm64.apk
 ```
+
+## 装到手机上
+
+构建出的包用的是**你自己的密钥**，和官方签名不同，所以覆盖安装会失败
+（`INSTALL_FAILED_UPDATE_INCOMPATIBLE` / 安装失败 -7）。必须：
+
+1. 打开官方版，`工具 → 导出配置`，存一个 zip 到手机里（**先备份**）
+2. 卸载官方版
+3. 装构建出的包
+4. `工具 → 导入配置`，选刚才那个 zip
+
+不备份的话，播放列表、设置、媒体库配置都会丢。
 
 ## 验证
 
@@ -106,7 +130,7 @@ po/
   glossary.tsv     术语表，CI 用它检查一致性
   README.md        想加别的语言？看这里
 docs/
-  how-it-works.md  原理：为什么文案藏在五个地方
+  how-it-works.md  原理：为什么文案藏在六个地方
   pitfalls.md      ★ 踩过的坑、四类翻不了的东西、未解决清单
   frida.md         ★ 静态分析查不到"这句从哪来"时，怎么用 Frida 定位
   upgrade.md       ★ 新版本来了，接手的人怎么做
@@ -132,16 +156,21 @@ docs/
   界面上要显示中文，就走 `display` 层在 `setText` 之前替换（原生比较时看到的仍是英文）。
 - **给 `native` 方法改名 = 启动即崩**：JNI 按方法名绑定，改了就 `UnsatisfiedLinkError`。
   要 hook 原生方法只能改**调用点**，见 [docs/pitfalls.md](docs/pitfalls.md) 坑 16。
-- **必须卸载原版再装**。签名不同，`adb install -r` 会失败。数据（播放列表、设置）会丢，
-  先自己备份 `/sdcard/Android/data/com.foobar2000.foobar2000/`。
+- **必须卸载原版再装**（签名不同），先按上面「装到手机上」导出一份配置。
 - **升级 APP 版本**时不要手改 PO，跑一遍 `scan` 让它自动对齐，见 [docs/upgrade.md](docs/upgrade.md)。
 - **浏览页的分类名**（`Album` / `Title` / `Composer` / `Shuffle All Tracks` /
   `Advanced Search` …）是运行时生成的，二进制里没有可直接替换的字面量。
   现在由 `display` 层在**显示前**替换，见 [docs/pitfalls.md](docs/pitfalls.md) 的 1.6。
 - **"半中半英"说明是拼接串**：一行里已经有中文、剩下英文没翻，那它一定是运行时拼的，
   整串查表没用，得用子串替换（`l10nsub`）。
-
-
+- **界面全大写 ≠ 源码全大写**。`BOOKMARKS` / `RESET` / `DON'T REMOVE` 在二进制里是
+  title case（`Bookmarks` / `Reset` / `Don't remove`），控件用 `textAllCaps` 显示。
+  按大写去搜必然搜不到，见坑 15。
+- **同一个英文串可能有多份拷贝，服务不同界面**。比如 `FFmpeg version: ` 一份在
+  `.so`（控制台用）、一份在 `dex`（关于页用）。改了没反应，多半是改错了那份；
+  控制台这类诊断输出保持英文更合适。
+- **`replace` 规则只对经过 Java 出口的文本有效**。原生绘制的列表行、播放页、
+  控制台一概无效，这时要下沉到 `elf` 层（坑 6 的原地覆盖）。
 
 ## 许可与声明
 
