@@ -13,8 +13,8 @@ on:
         description: '修订号 rN'
         required: true
         default: '1'
-      publish:
-        description: '创建草稿 Release（不勾选则只上传构建产物）'
+      draft_release:
+        description: '构建完成后创建草稿 Release（不会自动公开）'
         type: boolean
         default: false
 
@@ -39,7 +39,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "VERSION=${{ inputs.version }}" >> "$GITHUB_ENV"
             echo "RELEASE=${{ inputs.release }}" >> "$GITHUB_ENV"
-            echo "PUBLISH=${{ inputs.publish }}" >> "$GITHUB_ENV"
+            echo "DRAFT_RELEASE=${{ inputs.draft_release }}" >> "$GITHUB_ENV"
           else
             tag="${GITHUB_REF#refs/tags/}"
             stripped="${tag#v}"
@@ -50,7 +50,7 @@ jobs:
             fi
             echo "VERSION=$version" >> "$GITHUB_ENV"
             echo "RELEASE=$release" >> "$GITHUB_ENV"
-            echo "PUBLISH=true" >> "$GITHUB_ENV"
+            echo "DRAFT_RELEASE=true" >> "$GITHUB_ENV"
           fi
           cat "$GITHUB_ENV"
 
@@ -122,7 +122,7 @@ jobs:
           path: build/*-zh_CN-r*.apk
 
       - name: create draft release
-        if: env.PUBLISH == 'true'
+        if: env.DRAFT_RELEASE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
