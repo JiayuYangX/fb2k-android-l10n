@@ -587,6 +587,52 @@ python -m fb2kl10n scan --apk <APK> --like realtime
 smali 层和 skin 层都没有长度限制，所以拼接片段的空格可以随时调；只有 `elf` 层的
 槽位是硬的（见问题 3、问题 6）。
 
+### 问题 22：字符串同时是数据又是键
+
+有些串既用于显示，又被当作查表键传给别的代码。翻了之后显示正常，但查表失败，
+表现为**某个功能项凭空消失**，没有任何报错。
+
+实例：播放页长按封面菜单的第一项「显示 xx 完整尺寸」，由
+`PlaybackMenu.setupAA` 拼出：
+
+```java
+if (Utility.canShowCurrentCover(typeName))        // native，用英文名查自己的表
+    menu.add("Show " + typeName.toLowerCase() + " full-size");
+```
+
+`Front Cover` / `Back Cover` / `Artist` / `Disc` / `Icon` 这五个名字翻成中文后，
+`canShowCurrentCover` 查不到，返回 false，那一项就不再添加。
+
+处理方式：**名字保持英文，改在拼好之后翻译整句**，用运行时字典（`display`）覆盖
+`Show front cover full-size` 等五条。
+
+判定方法：某个菜单项 / 选项突然消失，且它对应的文字刚被翻译过，就怀疑这条。
+
+### 问题 23：菜单项在同一个方法里分批填充，钩子可能漏
+
+封面菜单的所有项都在 `PlaybackMenu.setupAA` 里加（先加「显示…」，再循环加类型单选），
+但 `l10nmenu` 原本挂在 `Fb2kViewPager.onCreateContextMenu` 的 `return-void` 前——
+那个方法有多个分支，封面菜单并不经过挂了钩子的那条，于是整张菜单没人处理。
+
+处理方式：把 `l10nmenu` 也插到 `setupAA` 自己的 `return-void` 前，让「谁构建谁负责翻译」。
+
+教训：钩子挂在"外层回调"上时，要确认目标菜单确实走那条分支；否则挂到**构建菜单的那个方法**里更保险。
+
+### 问题 24：给方法插指令时，`move-result-object` 必须紧跟调用
+
+往 smali 里插 `invoke-static` 时，如果插在 `toString()` 与 `move-result-object` 之间：
+
+```smali
+invoke-virtual {v0}, StringBuilder->toString()
+invoke-static {v0}, BrowseItem->l10ntr(...)   ← 插在这里
+move-result-object v0                          ← 拿不到结果
+```
+
+校验器会拒绝，表现为**一打开那个菜单就闪退**（`屡次停止运行`）。正确顺序是
+`invoke → move-result-object → 自己的调用 → move-result-object`。
+
+---
+
 ---
 
 ## 三、无法直接翻译的类别
