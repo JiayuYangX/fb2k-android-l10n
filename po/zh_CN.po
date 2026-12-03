@@ -23275,7 +23275,7 @@ msgstr "(未知乐团)"
 
 msgctxt "display"
 msgid "(Unknown Soloists)"
-msgstr "(未知独奏)"
+msgstr "(未知独奏者)"
 
 msgctxt "display"
 msgid "(Unknown Instrument)"
