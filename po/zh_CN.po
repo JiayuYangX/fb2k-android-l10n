@@ -21302,12 +21302,12 @@ msgstr "选择"
 #: layout:pick_folder_private_or_other.xml
 msgctxt "layout"
 msgid "foobar2000's private music folder"
-msgstr ""
+msgstr "foobar2000 的私有音乐文件夹"
 
 #: layout:pick_folder_private_or_other.xml
 msgctxt "layout"
 msgid "Pick other folder"
-msgstr ""
+msgstr "选择其他文件夹"
 
 #: layout:play_location.xml
 msgctxt "layout"
