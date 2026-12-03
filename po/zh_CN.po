@@ -23328,3 +23328,11 @@ msgstr "x 实时"
 msgctxt "elf"
 msgid "Stats by codec:\n"
 msgstr "格式统计:\n"
+
+msgctxt "elf"
+msgid "x realtime\n"
+msgstr "x 实时\n"
+
+msgctxt "elf"
+msgid "x realtime @ "
+msgstr "x 实时 @ "
