@@ -429,3 +429,35 @@ def apply(b, elf, translations, verbose=True):
                   phdr=phdr_mode,
                   missing=missing, bad=bad, new_va=new_va)
     return bytes(out), report
+
+
+def apply_bytes(b, translations):
+    """按字节原地覆盖，完全不碰指令。
+
+    用于非 AArch64 的库（arm32 是 ELF32、x86_64 是另一套寻址），这类库无法复用
+    `apply()` 里的 adrp+add 重定向。约束与原地覆盖一致：译文（含结尾 NUL）
+    不得超过原文字节数，超出的一律跳过。
+
+    返回 (patched, report)。
+    """
+    out = bytearray(b)
+    applied = skipped = 0
+    for en, zh in translations.items():
+        if not zh:
+            continue
+        src = en.encode() + b'\x00'
+        dst = zh.encode() + b'\x00'
+        if len(dst) > len(src):
+            skipped += 1
+            continue
+        dst = dst + b'\x00' * (len(src) - len(dst))   # 余下补 NUL
+        idx = out.find(src)
+        if idx < 0:
+            skipped += 1
+            continue
+        while idx >= 0:
+            out[idx:idx + len(src)] = dst
+            idx = out.find(src, idx + len(src))
+        applied += 1
+    return bytes(out), {'applied': applied, 'adds': 0, 'relocs': 0,
+                        'phdr': 'byte patch', 'skipped': skipped}
