@@ -21527,22 +21527,22 @@ msgstr "添加"
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "24-bit"
-msgstr ""
+msgstr "24 位"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "32-bit"
-msgstr ""
+msgstr "32 位"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "16-bit"
-msgstr ""
+msgstr "16 位"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "16-bit dithered"
-msgstr ""
+msgstr "16 位抖动"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
@@ -22876,3 +22876,7 @@ msgstr " 目录"
 msgctxt "replace"
 msgid " folders"
 msgstr " 文件夹"
+
+msgctxt "smali"
+msgid "-bit"
+msgstr " 位"
