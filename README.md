@@ -80,6 +80,25 @@ fb2k build --apk foobar2000-mobile-v2.26.3-arm64.apk
 
 构建产物与中间文件位于 `build/`，已在 `.gitignore` 中排除。
 
+## 版本号与发布
+
+同一上游版本可能发布多次修订，构建时用 `--release` 指定修订号：
+
+```bash
+python -m fb2kl10n build --apk foobar2000-mobile-v2.26.3-arm64.apk --release 1
+```
+
+该参数同时改写两个字段，并调整产物文件名：
+
+| 项 | 值 |
+|---|---|
+| `versionName` | `2.26.3-r1` |
+| `versionCode` | `118501`（上游 1185 × 100 + 1） |
+| 产物 | `foobar2000-mobile-v2.26.3-arm64-zh_CN-r1.apk` |
+
+`versionCode` 逐次递增，保证从 r1 覆盖安装 r2 时不被系统拒绝。
+Git 标签与 Release 标题采用相同格式：`v2.26.3-r1`。
+
 ## 安装
 
 构建产物使用项目自身的密钥签名，与官方版本不一致，无法覆盖安装，会返回

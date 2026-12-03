@@ -146,7 +146,33 @@ def apply_smali(tree, translations):
     return files, hits
 
 
-def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
+
+def stamp_version(tree, release):
+    """把 versionName 写成 `<上游>-rN`，versionCode 写成 `<上游>*100+N`。
+
+    同一个上游版本可以发布多次修订，versionCode 必须逐次递增，
+    否则设备上从 r1 覆盖安装 r2 时可能被拒绝。
+    """
+    path = os.path.join(tree, 'apktool.yml')
+    if not os.path.exists(path):
+        print('!! apktool.yml not found, version left unchanged')
+        return
+    text = open(path, encoding='utf-8').read()
+    name = re.search(r'versionName:\s*(\S+)', text)
+    code = re.search(r'versionCode:\s*(\d+)', text)
+    if not (name and code):
+        print('!! version fields missing, version left unchanged')
+        return
+    new_name = '%s-r%s' % (name.group(1), release)
+    new_code = int(code.group(1)) * 100 + int(release)
+    text = text.replace(name.group(0), 'versionName: %s' % new_name)
+    text = text.replace(code.group(0), 'versionCode: %d' % new_code)
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    print('version: %s (%d)' % (new_name, new_code))
+
+
+def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
+          release=None):
     po_path = os.path.join(repo_root, 'po', '%s.po' % lang)
     entries = po.load(po_path)
     if not entries:
@@ -154,6 +180,8 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     tr = po.as_map(entries)
 
     tree = scan.decode(apk, os.path.join(repo_root, 'build', 'apktool'))
+    if release:
+        stamp_version(tree, release)
     report = repack_elf(apk, tree, tr.get('elf', {}))
     n_vals = write_values(tree, lang, [e for e in entries
                                        if e.ctxt == 'arsc' and e.msgstr])
@@ -200,7 +228,9 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
         raise RuntimeError('keystore.p12 missing - run `make key` once')
     if out is None:
         base = os.path.basename(apk).replace('.apk', '')
-        out = os.path.join(repo_root, 'build', '%s-%s.apk' % (base, lang))
+        suffix = '-r%s' % release if release else ''
+        out = os.path.join(repo_root, 'build', '%s-%s%s.apk'
+                              % (base, lang, suffix))
     run([apksigner, 'sign', '--ks', ks, '--ks-type', 'PKCS12',
          '--ks-pass', 'pass:android', '--ks-key-alias', 'fb2k',
          '--v1-signing-enabled', 'false', '--v2-signing-enabled', 'true',

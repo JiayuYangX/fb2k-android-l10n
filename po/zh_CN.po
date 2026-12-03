@@ -1983,7 +1983,7 @@ msgstr "主界面"
 #. refs=1
 msgctxt "elf"
 msgid "Preamp without ReplayGain"
-msgstr "无回放增益时的前置放大"
+msgstr "无播放增益时的前置放大"
 
 #: elf:0x1e4156
 #. refs=1
@@ -12153,7 +12153,7 @@ msgstr "启用 UPnP 远程控制"
 #. refs=1
 msgctxt "elf"
 msgid "Preamp with ReplayGain"
-msgstr "有回放增益时的前置放大"
+msgstr "有播放增益时的前置放大"
 
 #: elf:0x204649
 #. refs=1

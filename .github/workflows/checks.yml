@@ -1,0 +1,25 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: install dependencies
+        run: pip install -r requirements.txt
+
+      - name: check po, glossary and doc links
+        run: python -m fb2kl10n lint
+
+      - name: byte-compile
+        run: python -m compileall -q fb2kl10n

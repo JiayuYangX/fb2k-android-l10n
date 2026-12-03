@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 
-from . import audit, build as build_mod
+from . import audit, build as build_mod, lint
 from . import device, po, scan, width
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +18,12 @@ def cmd_scan(a):
 
 
 def cmd_build(a):
-    build_mod.build(a.apk, a.lang, ROOT, out=a.out, keep_tree=a.keep_tree)
+    build_mod.build(a.apk, a.lang, ROOT, out=a.out, keep_tree=a.keep_tree,
+                        release=a.release)
+
+
+def cmd_lint(a):
+    return lint.run(ROOT, a.lang)
 
 
 def cmd_verify(a):
@@ -131,10 +136,16 @@ def main(argv=None):
 
     b = sub.add_parser('build', help='produce a localized APK')
     b.add_argument('--apk', required=True)
+    b.add_argument('--release', metavar='N',
+                   help='版本后缀，写入 versionName 为 -rN，versionCode 乘 100 后加 N')
     b.add_argument('--lang', default='zh_CN')
     b.add_argument('-o', '--out')
     b.add_argument('--keep-tree', action='store_true')
     b.set_defaults(func=cmd_build)
+
+    l = sub.add_parser('lint', help='check the PO, glossary and doc links')
+    l.add_argument('--lang', default='zh_CN')
+    l.set_defaults(func=cmd_lint)
 
     v = sub.add_parser('verify', help='check the signature and translation widths')
     v.add_argument('apk')
