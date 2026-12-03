@@ -20001,7 +20001,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "(Unknown Album)"
-msgstr "（未知专辑）"
+msgstr "(未知专辑)"
 
 #: elf:0x2c33d6
 #. refs=1
@@ -21557,7 +21557,7 @@ msgstr "转换为整数格式"
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "Additional decoding (DTS etc)"
-msgstr "附加解码（DTS 等）"
+msgstr "使用解码后期处理 (DTS 等)"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
@@ -22880,3 +22880,23 @@ msgstr " 文件夹"
 msgctxt "smali"
 msgid "-bit"
 msgstr ""
+
+msgctxt "replace"
+msgid " threads"
+msgstr " 线程"
+
+msgctxt "replace"
+msgid " thread"
+msgstr " 线程"
+
+msgctxt "replace"
+msgid " passes"
+msgstr " 次"
+
+msgctxt "replace"
+msgid " pass"
+msgstr " 次"
+
+msgctxt "replace"
+msgid " CPU cores detected"
+msgstr " CPU 核心"
