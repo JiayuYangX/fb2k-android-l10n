@@ -10353,7 +10353,7 @@ msgstr "音轨/专辑"
 #. refs=1
 msgctxt "elf"
 msgid "Scanning ReplayGain information"
-msgstr ""
+msgstr "扫描播放增益信息中"
 
 #: elf:0x1feb3b
 #. refs=1
@@ -22583,7 +22583,7 @@ msgstr "扫描音乐库，补全缺失的播放增益信息。"
 
 msgctxt "elf"
 msgid "Shows which tracks and albums are missing ReplayGain info."
-msgstr "显示缺少播放增益信息的曲目和专辑。"
+msgstr "显示缺少播放增益信息的音轨和专辑。"
 
 msgctxt "elf"
 msgid "Please open TuneFUSION application on your computer, add new sync and choose foobar2000 mobile."
