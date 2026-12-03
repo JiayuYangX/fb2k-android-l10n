@@ -21047,12 +21047,12 @@ msgstr ""
 #: layout:activity_widget_button_configure.xml
 msgctxt "layout"
 msgid "Tap to choose a foobar2000 button"
-msgstr ""
+msgstr "点击选择 foobar2000 按钮"
 
 #: layout:activity_widget_configure.xml
 msgctxt "layout"
 msgid "Tap to choose a foobar2000 widget"
-msgstr ""
+msgstr "点击选择 foobar2000 组件"
 
 #: layout:add_url_dialog.xml
 msgctxt "layout"

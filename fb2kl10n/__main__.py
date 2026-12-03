@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 
-from . import build as build_mod
+from . import audit, build as build_mod
 from . import device, po, scan, width
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +33,16 @@ def cmd_verify(a):
               '(may be clipped):' % len(bad))
         for e, b, act in bad[:20]:
             print('  %-40r %s -> %s  (%d > %d)' % (e.msgid, e.msgstr, e.ctxt, act, b))
+
+    # 有条目、译文为空、但界面资源里确实出现的（漏翻）
+    unsigned = os.path.join(ROOT, 'build', 'apktool')
+    if os.path.isdir(unsigned):
+        gaps = audit.untranslated_in_resources(unsigned, entries)
+        if gaps:
+            print('\n%d entries exist in the resources but have no translation:'
+                  % len(gaps))
+            for ctxt, msgid in gaps[:30]:
+                print('  %-8s %r' % (ctxt, msgid))
     return 0
 
 
