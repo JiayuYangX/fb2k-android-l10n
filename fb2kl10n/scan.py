@@ -103,17 +103,24 @@ def smali_escape(s):
              .replace('\n', '\\n').replace('\t', '\\t').replace('\r', '\\r'))
 
 
-def smali_files(tree):
+def smali_files(tree, include_default_package=False):
     for name in sorted(os.listdir(tree)):
         if not name.startswith('smali'):
             continue
-        root = os.path.join(tree, name, APP_SMALI)
-        if not os.path.isdir(root):
-            continue
-        for dirpath, _dirs, files in os.walk(root):
-            for f in files:
-                if f.endswith('.smali'):
-                    yield os.path.join(dirpath, f)
+        base = os.path.join(tree, name)
+        root = os.path.join(base, APP_SMALI)
+        if os.path.isdir(root):
+            for dirpath, _dirs, files in os.walk(root):
+                for f in files:
+                    if f.endswith('.smali'):
+                        yield os.path.join(dirpath, f)
+        if include_default_package:
+            # Obfuscated helpers live in the default package (dg.smali, ga.smali,
+            # ha.smali ...), outside APP_SMALI - they hold real UI strings too.
+            for f in sorted(os.listdir(base)):
+                path = os.path.join(base, f)
+                if f.endswith('.smali') and os.path.isfile(path):
+                    yield path
 
 
 def is_smali_ui(s):

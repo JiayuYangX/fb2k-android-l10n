@@ -128,7 +128,7 @@ def apply_smali(tree, translations):
     if not translations:
         return 0, 0
     files = hits = 0
-    for path in scan.smali_files(tree):
+    for path in scan.smali_files(tree, include_default_package=True):
         text = open(path, encoding='utf-8').read()
 
         def repl(m):
