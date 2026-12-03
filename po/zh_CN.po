@@ -22631,11 +22631,11 @@ msgstr "艺术家 / 专辑"
 
 msgctxt "display"
 msgid "Album by Release"
-msgstr "按发行时间排序的专辑"
+msgstr "专辑按发行时间排序"
 
 msgctxt "display"
 msgid "Album by Artist"
-msgstr "按艺术家排序的专辑"
+msgstr "专辑按艺术家排序"
 
 msgctxt "display"
 msgid "Compilation"
