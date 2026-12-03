@@ -28,11 +28,16 @@ def run(cmd, what):
 
 def repack_elf(apk, tree, translations):
     """Patch a *pristine* copy of libfoobar2000.so and drop it into the tree."""
+    name = scan.so_name(apk)
+    abi = scan.so_abi(name)
+    if abi != scan.SUPPORTED_ABI:
+        # 补丁按 AArch64 编码实现；其他架构保留原库，只应用其余四层
+        return {'applied': 0, 'adds': 0, 'relocs': 0, 'phdr': 'skipped (%s)' % abi}
     with zipfile.ZipFile(apk) as z:
-        orig = z.read(SO_NAME)
+        orig = z.read(name)
     e = elf.Elf(orig)
     patched, report = elf.apply(orig, e, translations)
-    dest = os.path.join(tree, *SO_NAME.split('/'))
+    dest = os.path.join(tree, *name.split('/'))
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'wb').write(patched)
     return report

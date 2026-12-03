@@ -30,6 +30,15 @@ foobar2000 安卓版的简体中文汉化工具链。
 
 实现细节见 [docs/how-it-works.md](docs/how-it-works.md)。
 
+## 架构
+
+官方三个构建（arm64、arm32、x86_64）除 `lib/<abi>/libfoobar2000.so` 外内容完全一致，
+618 个条目中 617 个哈希相同。因此 `arsc`、`layout`、`smali`、`skin`、`display` 五层对三种
+架构通用。
+
+`elf` 层的补丁按 AArch64 指令编码实现，仅支持 arm64。arm32 与 x86_64 构建时该层跳过，
+其余四层照常应用，译文覆盖约一半（656 条中有 323 条位于 `.so`）。
+
 ## 依赖
 
 | 工具 | 用途 |

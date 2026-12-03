@@ -11,7 +11,24 @@ import zipfile
 
 from . import elf, po
 
-SO_NAME = 'lib/arm64-v8a/libfoobar2000.so'
+SO_NAME = 'lib/arm64-v8a/libfoobar2000.so'   # 默认值，实际按 APK 内的目录判断
+SO_SUFFIX = '/libfoobar2000.so'
+
+# elf 层的补丁按 AArch64 指令编码实现，其他架构只做静态之外的四层
+SUPPORTED_ABI = 'arm64-v8a'
+
+
+def so_name(apk):
+    """返回 APK 内 lib/*/libfoobar2000.so 的实际条目名。"""
+    with zipfile.ZipFile(apk) as z:
+        for name in z.namelist():
+            if name.startswith('lib/') and name.endswith(SO_SUFFIX):
+                return name
+    raise RuntimeError('libfoobar2000.so not found in %s' % apk)
+
+
+def so_abi(name):
+    return name.split('/')[1]
 
 SKIP_ARSC = ('abc_', 'androidx_', 'action_bar', 'status_bar')
 # things that are certainly not user-visible text: format strings, paths,
@@ -83,8 +100,8 @@ def like(apk, needle, lang, root):
 
     from . import po as po_mod
 
-    path = 'lib/arm64-v8a/libfoobar2000.so'
     try:
+        path = so_name(apk)
         data = zipfile.ZipFile(apk).read(path)
     except KeyError:
         print('no %s in the APK' % path)
