@@ -23355,7 +23355,7 @@ msgstr "播放增益数据库为空；所有播放增益信息将从文件标签
 
 msgctxt "smali"
 msgid "\" from foobar2000 library?\n\nfoobar2000 will no longer look for "
-msgstr "\" 吗？\n\nfoobar2000 将不再在此位置查找 "
+msgstr "\" 吗？\n\nfoobar2000 将不再在此位置查找"
 
 msgctxt "smali"
 msgid "music"
