@@ -22860,3 +22860,19 @@ msgstr " 专辑需要扫描"
 msgctxt "replace"
 msgid " albums need scanning"
 msgstr " 专辑需要扫描"
+
+msgctxt "replace"
+msgid " files"
+msgstr " 文件"
+
+msgctxt "replace"
+msgid " file"
+msgstr " 文件"
+
+msgctxt "replace"
+msgid " directories"
+msgstr " 目录"
+
+msgctxt "replace"
+msgid " folders"
+msgstr " 文件夹"

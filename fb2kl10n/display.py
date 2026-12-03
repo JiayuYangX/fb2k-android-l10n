@@ -303,6 +303,41 @@ def apply_rg_hook(tree, replace_pairs):
     return n
 
 
+def apply_subtitle_hook(tree):
+    """Route BrowseItem.getSubTitle() through the substring rules.
+
+    Subtitles look like "0 tracks, 0:00" - exact matching is useless there, so
+    they go through the same `replace` rules the media-library status uses.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, 'BrowseItem.smali')
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    if 'fb2kl10n subtitle' in text:
+        return 0
+    m = re.search(r'\.method private getSubTitle\(\)Ljava/lang/String;\n(.*?)\n\.end\s*method',
+                  text, re.S)
+    if not m:
+        return 0
+    body = m.group(1)
+    result = _return_value_match(body)
+    if not result:
+        return 0
+    reg = result.group(1)
+    insert = (result.group(0) +
+              '\n\n    # fb2kl10n subtitle\n'
+              '    invoke-static {%s}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->'
+              'l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+              '    move-result-object %s' % (reg, reg))
+    new_body = body[:result.start()] + insert + body[result.end():]
+    text = text[:m.start(1)] + new_body + text[m.end(1):]
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
+
+
 def apply_replace_hook(tree, pairs):
     if not pairs:
         return 0

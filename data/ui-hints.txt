@@ -29,10 +29,10 @@ Media Servers                   >
 
 点进去特殊条目有：
 (No Album Artist)
-(Unkown Album)
-(Unkown Composer)
-(Unkown Genre)
-(Unkonw Style)
+(Unknown Album)
+(Unknown Composer)
+(Unknown Genre)
+(Unknown Style)
 这里的()不表图标
 
 
@@ -55,18 +55,18 @@ Type                            >
 Year                            >
 
 下一级就是显示对应条目，特殊条目有：
-(Unkown Artist)
+(Unknown Artist)
 [All Tracks]
 [Shuffle Albums]
-(Unkown Album)
+(Unknown Album)
 Yes
 (Bit Depth Not Set)
-(Unkown Constructor)
-(Unkown Chorus)
-(Unkown Orchestra)
-(Unkown Soloists)
-(Unkown Instrument)
-(Unkown Period)
+(Unknown Constructor)
+(Unknown Chorus)
+(Unknown Orchestra)
+(Unknown Soloists)
+(Unknown Instrument)
+(Unknown Period)
 这里的()不表图标，[]不表按钮
 
 
@@ -171,7 +171,7 @@ Create a new playlist           >
 点击后进入加入/创建的播放列表
 
 
-3. > Decoting speed test
+3. > Decoding speed test
 
 # (<) Decoding Speed Test
 
@@ -236,7 +236,7 @@ More Settings                   >
 ## UTILITIES
 ReplayGain Scanner              >
 Console                         >
-Sync with TrueFUSION            >
+Sync with TuneFUSION            >
 FTP Server                      >
 Export profile                  >
 Import profile                  >
@@ -804,19 +804,30 @@ Saving console logs. Use FTP server to retrieve saved logs.
 不过这些提示看起来都记入 Logs 里，包括之前无媒体库搜索时弹的。可能不需要翻译
 
 
-6.8 > Tools > Sync with TrueFUSION
+6.8 > Tools > Sync with TuneFUSION
 
-# (<) TrueFUSION
+# (<) TuneFUSION
 
-### Searching for TrueFUSION sources
+### Searching for TuneFUSION sources
 
 ### Please open TuneFUSION application on your computer,
 add new sync and choose foobar2000 mobile.
 
 [Get TuneFUSION]
 
-[USE PASSCODE > >]
+[USE PASSCODE > >] >
 
+6.8.1 [USE PASSCODE > >] >
+# (<) TuneFUSION
+### Enter TuneFUSION passcode:
+[]
+### Transfer music to:
+Default folder
+### Music will be stored in foobar2000 application data folder.
+Other folder
+(tap to configure)
+Clear the folder before pairing
+[PAIR]
 
 6.9 > Tools > FTP Server
 
