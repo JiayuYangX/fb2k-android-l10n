@@ -72,6 +72,41 @@ def scan_elf(so_path):
     return out
 
 
+def like(apk, needle, lang, root):
+    """列出 .so 的 rodata 里「包含 needle」的全部字面量。
+
+    同一个英文串往往在二进制里有多份拷贝，只差结尾几个字符
+    （`x realtime` / `x realtime\\n` / `x realtime @ `）。改一条之前先用这个
+    把它们全列出来，免得改完发现界面上还剩一半。
+    """
+    import zipfile
+
+    from . import po as po_mod
+
+    path = 'lib/arm64-v8a/libfoobar2000.so'
+    try:
+        data = zipfile.ZipFile(apk).read(path)
+    except KeyError:
+        print('no %s in the APK' % path)
+        return
+    e = elf.Elf(data)
+    strs = elf.rodata_strings(data, e)
+
+    known = {}
+    po_path = os.path.join(root, 'po', '%s.po' % lang)
+    if os.path.exists(po_path):
+        for x in po_mod.load(po_path):
+            if x.ctxt == 'elf':
+                known[x.msgid] = x.msgstr
+
+    hits = sorted((s, va) for va, s in strs.items() if needle in s)
+    print('%d literals contain %r' % (len(hits), needle))
+    for s, va in hits:
+        done = known.get(s)
+        mark = done if done else ('—' if s not in known else '')
+        print('  %#010x %2d  %-44r %s' % (va, len(s.encode()), s, mark))
+
+
 CONST_RE = re.compile(r'const-string(?:/jumbo)?\s+[vp]\d+\s*,\s*"((?:[^"\\]|\\.)*)"')
 APP_SMALI = os.path.join('com', 'foobar2000', 'foobar2000')
 # all-caps group titles (PLAYBACK, UTILITIES, ...), 3..18 chars, no punctuation

@@ -11,6 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def cmd_scan(a):
+    if a.like:
+        scan.like(a.apk, a.like, a.lang, ROOT)
+        return
     scan.scan(a.apk, a.lang, ROOT)
 
 
@@ -122,6 +125,8 @@ def main(argv=None):
     s = sub.add_parser('scan', help='scan an APK and refresh po/<lang>.po')
     s.add_argument('--apk', required=True)
     s.add_argument('--lang', default='zh_CN')
+    s.add_argument('--like', metavar='TEXT',
+                   help='只列出包含该片段的字面量（含末尾换行等变体）')
     s.set_defaults(func=cmd_scan)
 
     b = sub.add_parser('build', help='produce a localized APK')

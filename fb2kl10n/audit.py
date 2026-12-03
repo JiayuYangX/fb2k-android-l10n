@@ -93,7 +93,20 @@ def _looks_like_placeholder(s):
     return False
 
 
-def untranslated_in_resources(tree, entries):
+def so_strings(apk_path, name='lib/arm64-v8a/libfoobar2000.so'):
+    """从 APK 里读 .so 的 rodata 字符串集合（用于 elf 层体检）。"""
+    import zipfile
+
+    from . import elf
+    try:
+        data = zipfile.ZipFile(apk_path).read(name)
+    except KeyError:
+        return set()
+    e = elf.Elf(data)
+    return set(elf.rodata_strings(data, e).values())
+
+
+def untranslated_in_resources(tree, entries, elf_corpus=None):
     """返回 [(ctxt, msgid)]：有条目、译文为空、且资源里确实出现。"""
     # 只查「纯界面资源」：布局属性值和皮肤文本。
     # smali 里混着大量日志/配置键（'Loading foobar2000 native code'、
@@ -102,6 +115,8 @@ def untranslated_in_resources(tree, entries):
         'layout': _layout_texts(tree),
         'skin': _skin_strings(tree),
     }
+    if elf_corpus:
+        corpora['elf'] = elf_corpus
     found = []
     for e in entries:
         if e.msgstr or e.ctxt not in corpora:
