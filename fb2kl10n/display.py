@@ -303,6 +303,43 @@ def apply_rg_hook(tree, replace_pairs):
     return n
 
 
+def apply_settext_hook(tree, class_file, method_name):
+    """Map the argument of `TextView.setText(...)` inside one method.
+
+    PrefsAdvanced.makeButtonRow renders rows like
+    "图片缓存: 336 files, 82.5 MB" - the prefix is already translated, the counts
+    are not.  Wrapping the setText argument in l10nsub covers them.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, class_file)
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    marker = 'fb2kl10n settext %s' % method_name
+    if marker in text:
+        return 0
+    m = re.search(r'\.method [^\n]* %s\([^\n]*\)L?[^\n]*\n(.*?)\n\.end\s*method'
+                  % re.escape(method_name), text, re.S)
+    if not m:
+        return 0
+    body = m.group(1)
+    call = re.search(
+        r'invoke-virtual \{(v\d+|p\d+), (v\d+|p\d+)\}, '
+        r'Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)V', body)
+    if not call:
+        return 0
+    view, arg = call.group(1), call.group(2)
+    insert = ('invoke-static {%s}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->'
+              'l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+              '    move-result-object %s\n\n    ' % (arg, arg))
+    body = body[:call.start()] + '# %s\n    %s' % (marker, insert) + body[call.start():]
+    text = text[:m.start(1)] + body + text[m.end(1):]
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
+
+
 def apply_subtitle_hook(tree):
     """Route BrowseItem.getSubTitle() through the substring rules.
 
