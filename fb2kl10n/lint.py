@@ -92,8 +92,8 @@ def run(root, lang='zh_CN'):
         text = open(path, encoding='utf-8', errors='replace').read()
         for target in LINK.findall(text):
             target = target.split('#')[0].strip()
-            if not target:
-                continue
+            if not target or target.startswith('/'):
+                continue      # 站内绝对路径由 GitHub 解析，不检查文件系统
             if not os.path.exists(os.path.join(base, target)):
                 errors.append('broken link in %s: %s'
                               % (os.path.relpath(path, root), target))
