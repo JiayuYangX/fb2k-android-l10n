@@ -5637,7 +5637,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Examining content, please wait..."
-msgstr ""
+msgstr "正在检查内容，请稍候…"
 
 #: elf:0x1efb90
 #. refs=2
@@ -8097,7 +8097,7 @@ msgstr "含 CUE 表的文件夹中排除其他媒体"
 #. refs=1
 msgctxt "elf"
 msgid "Media Servers: discover SMB"
-msgstr "媒体服务器：发现 SMB"
+msgstr "媒体服务器: 发现 SMB"
 
 #: elf:0x1f7556
 #. refs=1
@@ -10251,7 +10251,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Download: "
-msgstr ""
+msgstr "下载: "
 
 #: elf:0x1fe8ef
 #. refs=1
@@ -11475,7 +11475,7 @@ msgstr "文件夹可访问但为空"
 #. refs=1
 msgctxt "elf"
 msgid "Search: asymmetric matching"
-msgstr "搜索：非对称匹配"
+msgstr "搜索: 非对称匹配"
 
 #: elf:0x2026b3
 #. refs=3
@@ -13173,7 +13173,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Choose download format:"
-msgstr "选择下载格式："
+msgstr "选择下载格式:"
 
 #: elf:0x207fb0
 #. refs=2
@@ -13221,7 +13221,7 @@ msgstr "网络电台"
 #. refs=1
 msgctxt "elf"
 msgid "Media Servers: discover FTP"
-msgstr "媒体服务器：发现 FTP"
+msgstr "媒体服务器: 发现 FTP"
 
 #: elf:0x2080dc
 #. refs=1
@@ -22371,7 +22371,7 @@ msgstr "是否继续？"
 
 msgctxt "elf"
 msgid "Icon URL for:"
-msgstr "图标地址："
+msgstr "图标地址:"
 
 msgctxt "smali"
 msgid "BEGIN DOWNLOAD"
@@ -22551,11 +22551,11 @@ msgstr "没有可搜索的内容，媒体库为空。\n请先添加一些音乐�
 
 msgctxt "elf"
 msgid "Scanning folder failed:\n"
-msgstr "扫描文件夹失败：\n"
+msgstr "扫描文件夹失败:\n"
 
 msgctxt "elf"
 msgid "Created new playlist:\n"
-msgstr "已创建播放列表：\n"
+msgstr "已创建播放列表:\n"
 
 msgctxt "layout"
 msgid "No"
@@ -22611,7 +22611,7 @@ msgstr " 子文件夹"
 
 msgctxt "smali"
 msgid "Adding folder:\n"
-msgstr "正在添加文件夹：\n"
+msgstr "正在添加文件夹:\n"
 
 msgctxt "layout"
 msgid "Please open TuneFUSION application on your computer, add new sync and choose foobar2000 mobile."
@@ -23316,3 +23316,7 @@ msgstr "专辑: "
 msgctxt "replace"
 msgid "Year: "
 msgstr "年份: "
+
+msgctxt "elf"
+msgid " total :: "
+msgstr " 合计: "
