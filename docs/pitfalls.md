@@ -58,21 +58,36 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 `const-string` 遍布整个 dex，但只处理 `smali*/com/foobar2000/foobar2000/**`，
 避免动到 androidx 的文案。替换要处理转义（`\"` `\n` `\uXXXX`）。
 
-### 1.5 `skin`：还没做`.fbskin` 是改了后缀的 ZIP，里面是 `skindef.txt`（**UTF-16**）+ 各分辨率的布局 `.txt`
-（**也是 UTF-16**）+ PNG。目前没做替换（见"未解决"里的皮肤名）。
+### 1.5 `skin`：`.fbskin` 是改了后缀的 ZIP
+
+里面是 `skindef.txt`（总描述）+ 各分辨率的布局 `.txt`（**都是 UTF-16**）+ PNG。
 
 因为都是 UTF-16，用 grep 搜 ASCII 是搜不到的，必须先解码——这一点在排查"找不到字面量"时
 很容易被忽略。
 
-皮肤布局里长这样（节选）：
+APK 里位置是 `res/raw/black.fbskin` 和 `res/raw/white.fbskin`（**在 `res/raw/` 下，
+不在 `res/` 根目录**，第一次做这层时搜错目录，构建报 `skin: 0 files`）。
+
+改法（`fb2kl10n/skin.py`）：
 
 ```
-[rectangle] background
-[albumart] ...
-[label] [font-info]Not Playing      ← 皮肤里也有硬编码文本
-[position] / [currentposition] / [length]
-[button] ...
+遍历 res/**/*.fbskin
+  → 读 ZIP，每个 .txt 按 UTF-16LE/BE 解码（保留 BOM 形态）
+  → 按 PO 的 skin 条目做子串替换
+  → 重新打包（ZIP_STORED，官方文档建议 store 模式）
 ```
+
+布局里的文本是这样（`Next: ` 是硬编码）：
+
+```
+[label]
+300,3400,2150,100
+left
+Next: [font-artist][nextartist] - [font-album][nextalbum]
+```
+
+皮肤层没有长度限制——它是纯文本文件，改多长都行。所以 `Next: ` → `下一首: `、
+`Not Playing` → `未播放` 都是直接替换。
 
 `res/vO.fbskin` 里还带着一整套浏览树图标：`Folder-Album.png`、`Folder-Artist.png`、
 `Folder-All.png`…（见 4.4）。
@@ -492,6 +507,65 @@ if head and (head[-1].isalnum() or head[-1] in '_$/'):
 **排查方法**：拿界面上最独特的一个短片段（`to:`、`Continue?`）去 `.so` 里搜，
 再往前/往后找到 NUL，就能拿到完整字面量，然后整条翻译。
 
+### 坑 20：同一句话有多个"变体"，只改一条会剩半句英文
+
+这是本项目最高频的坑，一共四种形态：
+
+| 变体类型 | 例子 | 处理 |
+|---|---|---|
+| 尾部字符不同 | `x realtime` / `x realtime\n` / `x realtime @ ` | 逐条翻 |
+| 标点不同 | `Download complete` / `Download complete.` | 逐条翻 |
+| 大小写不同 | `Import profile`（菜单）/ `Import Profile`（对话框标题） | 逐条翻 |
+| **分支常量不同** | `music` / `playlists`（同一个方法的两条分支） | 一起翻 |
+
+典型现场：
+
+```
+回放增益结果框：
+  149.006x 实时            ← 用了 'x realtime'
+  FLAC: 149.006x realtime  ← 用了 'x realtime\n'，没翻
+```
+
+**排查方法**：改一条之前，先用片段枚举把所有变体列出来。
+
+```bash
+python -m fb2kl10n scan --apk <APK> --like realtime
+```
+
+输出带地址、字节数、原文和当前译文，一眼能看出哪条还没翻：
+
+```
+4 literals contain 'realtime'
+  0x00212057 19  'start_time_realtime'   —
+  0x001e037f 10  'x realtime'            x 实时
+  0x001fb5f8 11  'x realtime\n'          x 实时
+  0x00209cae 13  'x realtime @ '         x 实时 @
+```
+
+**分支常量**要另外看一眼源码：`PrefsLibraryAdapter` 里拼"从音乐库移除"那条消息时，
+同一个 `StringBuilder` 上半段有 `const-string v0, "music"`、下半段有
+`const-string v0, "playlists"`，两个都要翻，否则从播放列表文件夹进入时还是英文。
+
+### 坑 21：拼接文本的空格不能照搬英文
+
+中文词间不需要空格，英文明明需要：
+
+```
+英文： look for music in this location.
+拼接： '…将不再在此位置查找 '  +  '音乐'  +  '。'
+                            ↑ 这里的空格是多余的
+```
+
+判断规则：
+
+| 片段后面接什么 | 留空格？ |
+|---|---|
+| 中文字 / 中文标点 | ✗ 不留 |
+| 英文 / 数字 / URL | ✓ 留一个（`下载: `、`来自: `） |
+
+smali 层和 skin 层都没有长度限制，所以拼接片段的空格可以随时调；只有 `elf` 层的
+槽位是硬的（见坑 3、坑 6）。
+
 ---
 
 ## 三、四类"翻不了"的东西
@@ -749,12 +823,27 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
 
 ### 覆盖率报告：一次列出所有"漏掉的界面文本"
 
-`work-l10n/missing_ui.py` 会把三层里"像界面文本、但 PO 里没有译文"的条目全列出来，
-这是发现"我自己没触发过的提示"最有效的手段：
-
 ```bash
-py -3 missing_ui.py            # → .so 候选 / smali 候选 / 布局候选
+python -m fb2kl10n verify build/xxx.apk
 ```
+
+除了签名和译文宽度，它现在还会列出**「PO 里有条目、译文为空、但资源里确实会出现」**
+的字符串——这正是"界面明明是英文，PO 里却有条目"的那一类：
+
+```
+13 entries exist in the resources but have no translation:
+  layout   'Tap to choose a foobar2000 button'
+  layout   'Tap to choose a foobar2000 widget'
+```
+
+只查 `layout` 和 `skin` 两层，并自动滤掉设计期占位文本（`Label`、`Item`、
+`00:00`、`<Old name>`、`N tracks, XX:XX`）。
+
+> `elf` 和 `smali` 故意不查：`.so` 里 3400 条候选绝大多数是 ffmpeg 内部、SQL、
+> C++ 符号名，smali 里混着日志和配置键，一列就是几千条噪声。这两层用
+> `scan` 收进 PO 时人工过一遍更有效。
+
+`work-l10n/missing_ui.py`（旧脚本）也能做类似的事，但已经被 `verify` 取代。
 
 已知的结构规律：
 

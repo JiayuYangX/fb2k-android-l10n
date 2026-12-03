@@ -4,14 +4,15 @@ foobar2000 安卓版的汉化补丁与工具链。
 
 **仓库里不含原版 APK，也不含任何官方二进制。** 你自己提供 APK，本地构建出带翻译的包。
 
-当前进度：**简体中文，628 条已翻译**（向导、工具页、设置页、DSP、媒体库、回放增益扫描器、
-关于页、皮肤页等）。剩余的未解决项和原因见 [docs/pitfalls.md](docs/pitfalls.md)。
+当前进度：**简体中文，660 条已翻译**（向导、工具页、设置页、DSP、媒体库、
+回放增益扫描器及其全部确认框、解码速度测试、下载页、配置导入导出、皮肤文字等）。
+剩余的未解决项和原因见 [docs/pitfalls.md](docs/pitfalls.md)。
 
 ---
 
 ## 为什么需要专门的工具
 
-foobar2000 安卓版的界面文案**不在 `strings.xml` 里**，而是编译进了 native 库。散落在五个地方：
+foobar2000 安卓版的界面文案**不在 `strings.xml` 里**，而是编译进了 native 库。散落在六个地方：
 
 | 层 | 位置 | 数量级 | 改法 |
 |---|---|---|---|
@@ -19,8 +20,11 @@ foobar2000 安卓版的界面文案**不在 `strings.xml` 里**，而是编译�
 | `arsc` | `res/values/strings.xml` | 15 条 | 生成 `values-zh-rCN/` |
 | `layout` | `res/layout/*.xml` 里的 `text`/`hint`/`title`/`summary` | 数十条 | 直接改 XML |
 | `smali` | `classes.dex` 的字符串常量（页面标题、分组、按钮） | ~276 条 | 改 `const-string` 再回编 |
+| `skin` | `res/raw/*.fbskin`（ZIP）里的 UTF-16 布局文本 | 2 条 | 解包改文本再打包（store 模式） |
 | `display` | 运行时生成的界面文本（浏览树条目名、页面标题、按钮、菜单…） | 87 条 | 十五处 Java 挂载点，整串查表 + 子串替换 |
-| `skin` | `.fbskin`（ZIP）里的 UTF-16 布局文本 | 2 条 | 解包改文本再打包（store 模式） |
+
+前五层是**静态**的（改数据，不跑代码）；`display` 是**运行时**的（在 Java 出口替换），
+两者互补：静态改不了的（标识符大写化、拼接串）交给运行时。
 
 细节见 [docs/how-it-works.md](docs/how-it-works.md)，坑和未解决项见
 [docs/pitfalls.md](docs/pitfalls.md)。
@@ -67,10 +71,31 @@ fb2k build --apk foobar2000-mobile-v2.26.3-arm64.apk
 ## 验证
 
 ```bash
-python -m fb2kl10n verify build/xxx.apk   # apksigner + 译文宽度检查
+python -m fb2kl10n verify build/xxx.apk   # 签名 + 译文宽度 + 「有条目没译文」体检
 adb connect 127.0.0.1:16384               # 模拟器；真机插 USB 即可
 python -m fb2kl10n test build/xxx.apk     # 安装 + 启动 + 截图 + 查崩溃
 ```
+
+## 改一条字符串之前
+
+同一个英文串在二进制里常有多份拷贝，只差结尾几个字节（`x realtime` /
+`x realtime\n` / `x realtime @ `），或者同一个方法里有两条分支常量
+（`music` / `playlists`）。先枚举变体再动手：
+
+```bash
+python -m fb2kl10n scan --apk xxx.apk --like realtime
+```
+
+```
+4 literals contain 'realtime'
+  0x00212057 19  'start_time_realtime'   —
+  0x001e037f 10  'x realtime'            x 实时
+  0x001fb5f8 11  'x realtime\n'          x 实时
+  0x00209cae 13  'x realtime @ '         x 实时 @
+```
+
+带地址、字节数、原文和当前译文；`—` 表示还没翻。详见
+[docs/pitfalls.md](docs/pitfalls.md) 的坑 20。
 
 ## 目录
 

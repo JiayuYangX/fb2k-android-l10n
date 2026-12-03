@@ -8,11 +8,13 @@ Media Library	媒体库	不要用「音乐库」
 DSP	DSP	保留英文
 ReplayGain	播放增益	与 Windows 版汉化一致
 Repeat	重复	与 PC 汉化版统一（口语上「循环」更顺，但以统一为先）
+Track	音轨	统一用这一个词：计数（237 音轨）、列表、模式（音轨/专辑）都用它
+Item	条目	列表元素、对话框对象；不要译成「项目」
+Song	歌曲	和 track 区分开，仅用于明确说 song 的地方（如「1 首歌曲已选」）
 Album	专辑	
 Artist	艺术家	
 Album Artist	专辑艺术家	
 Title	标题	
-Track	单曲	用在「单曲/专辑」里
 Genre	流派	
 Composer	作曲	待复核：桌面版也有译作「作曲家」
 Bit depth	位深	

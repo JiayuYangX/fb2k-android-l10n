@@ -10,7 +10,7 @@ import re
 
 TEXT_ATTRS = ('text', 'hint', 'title', 'summary', 'contentDescription')
 XML_TEXT = re.compile(r'android:(?:%s)="([^"]+)"' % '|'.join(TEXT_ATTRS))
-SMALI_CONST = re.compile(r'const-string [pv]\d+, "((?:[^"\\]|\\.)*)"')
+
 
 
 def _walk(root, suffixes):
@@ -31,18 +31,6 @@ def _layout_texts(tree):
         except UnicodeDecodeError:
             continue
         out.update(XML_TEXT.findall(data))
-    return out
-
-
-def _smali_strings(tree):
-    out = set()
-    for path in _walk(tree, ('.smali',)):
-        try:
-            data = open(path, encoding='utf-8').read()
-        except UnicodeDecodeError:
-            continue
-        for raw in SMALI_CONST.findall(data):
-            out.add(raw.replace('\\"', '"').replace('\\n', '\n'))
     return out
 
 
@@ -93,30 +81,16 @@ def _looks_like_placeholder(s):
     return False
 
 
-def so_strings(apk_path, name='lib/arm64-v8a/libfoobar2000.so'):
-    """从 APK 里读 .so 的 rodata 字符串集合（用于 elf 层体检）。"""
-    import zipfile
-
-    from . import elf
-    try:
-        data = zipfile.ZipFile(apk_path).read(name)
-    except KeyError:
-        return set()
-    e = elf.Elf(data)
-    return set(elf.rodata_strings(data, e).values())
-
-
-def untranslated_in_resources(tree, entries, elf_corpus=None):
+def untranslated_in_resources(tree, entries):
     """返回 [(ctxt, msgid)]：有条目、译文为空、且资源里确实出现。"""
     # 只查「纯界面资源」：布局属性值和皮肤文本。
     # smali 里混着大量日志/配置键（'Loading foobar2000 native code'、
-    # 'Default:White'、'UI.skinPath'…），误报太多，留给 scan 人工看。
+    # 'Default:White'、'UI.skinPath'…），elf 里 3400 条候选绝大多数是
+    # ffmpeg 内部和 SQL，误报都太多。这两层交给 scan 人工看。
     corpora = {
         'layout': _layout_texts(tree),
         'skin': _skin_strings(tree),
     }
-    if elf_corpus:
-        corpora['elf'] = elf_corpus
     found = []
     for e in entries:
         if e.msgstr or e.ctxt not in corpora:
