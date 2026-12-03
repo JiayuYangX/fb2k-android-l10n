@@ -22904,3 +22904,39 @@ msgstr " 线程"
 msgctxt "replace"
 msgid " pass"
 msgstr " 次"
+
+msgctxt "elf"
+msgid "slider key=strength unit=\" / 10\" lo=1 hi=10 label-lo=less label-hi=more"
+msgstr "slider key=strength unit=\" / 10\" lo=1 hi=10 label-lo=少 label-hi=多 label=\"强度\""
+
+msgctxt "elf"
+msgid "slider key=fade label=\"fade duration\" unit=\" ms\" lo=200 hi=20000 increment=100 label-lo=short label-hi=long"
+msgstr "slider key=fade label=\"渐变时长\" unit=\" ms\" lo=200 hi=20000 increment=100 label-lo=短 label-hi=长"
+
+msgctxt "elf"
+msgid "slider key=length label=\"minimum silence duration\" unit=\" ms\" lo=200 hi=20000 increment=100 label-lo=short label-hi=long\ntoggle key=leave-initial label=\"leave the initial silence period\"\nslider key=threshold label=\"silence detection threshold\" unit=\" dB\" lo=-100 hi=-20 label-lo=quiet label-hi=loud\n"
+msgstr "slider key=length label=\"最短静音时长\" unit=\" ms\" lo=200 hi=20000 increment=100 label-lo=短 label-hi=长\ntoggle key=leave-initial label=\"保留开头静音段\"\nslider key=threshold label=\"静音检测阈值\" unit=\" dB\" lo=-100 hi=-20 label-lo=安静 label-hi=响亮\n"
+
+msgctxt "elf"
+msgid "slider key=ratio label=\"tempo\" key-display=ratio-display lo=0 hi=100"
+msgstr "slider key=ratio label=\"速度\" key-display=ratio-display lo=0 hi=100"
+
+msgctxt "elf"
+msgid "slider-percent key=drytime label=\"dry time\"\nslider-percent key=wettime label=\"wet time\"\nslider-percent key=dampness\nslider-percent key=roomwidth label=\"room width\"\nslider-percent key=roomsize label=\"room size\"\n"
+msgstr "slider-percent key=drytime label=\"干声时长\"\nslider-percent key=wettime label=\"湿声时长\"\nslider-percent key=dampness label=\"阻尼\"\nslider-percent key=roomwidth label=\"房间宽度\"\nslider-percent key=roomsize label=\"房间大小\"\n"
+
+msgctxt "elf"
+msgid "slider key=delay unit=\" ms\" lo=10 hi=5000  label-lo=short label-hi=long\nslider-percent key=feedback% label=feedback  label-lo=less label-hi=more\nslider-percent key=volume% label=volume label-lo=quiet label-hi=loud\n"
+msgstr "slider key=delay unit=\" ms\" lo=10 hi=5000 label-lo=短 label-hi=长 label=\"延迟\"\nslider-percent key=feedback% label=\"反馈\"  label-lo=少 label-hi=多\nslider-percent key=volume% label=\"音量\" label-lo=安静 label-hi=响亮\n"
+
+msgctxt "elf"
+msgid "slider key=amount key-display=amount_d label=\"Tempo\" lo=-95 hi=100"
+msgstr "slider key=amount key-display=amount_d label=\"速度\" lo=-95 hi=100"
+
+msgctxt "elf"
+msgid "slider key=amount label=\"Pitch\" lo=-120 hi=120 key-display=amount_d"
+msgstr "slider key=amount label=\"音高\" lo=-120 hi=120 key-display=amount_d"
+
+msgctxt "elf"
+msgid "slider key=amount key-display=amount_d label=\"Playback rate\" lo=-95 hi=100"
+msgstr "slider key=amount key-display=amount_d label=\"播放速率\" lo=-95 hi=100"

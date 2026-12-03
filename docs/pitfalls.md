@@ -150,6 +150,56 @@ invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(...)
 > **定位方法**：静态分析查不到"文本从哪来"时，用 Frida 钩 `TextView.setText`
 > 打印调用栈，一次就能看到确切的类和方法。见 [`frida.md`](frida.md)。
 
+### 1.7 DSP 配置页：界面上没有字面量，字面量在"描述串"里
+
+每个 DSP 的配置页（滑块、开关、两端标签）不是用布局画的，而是由一条**描述 DSL**
+在运行时生成。`.so` 里是这样一串东西：
+
+```
+slider key=strength unit=" / 10" lo=1 hi=10 label-lo=less label-hi=more
+slider key=fade label="fade duration" unit=" ms" lo=200 hi=20000 increment=100 label-lo=short label-hi=long
+slider-percent key=volume% label=volume label-lo=quiet label-hi=loud
+toggle key=leave-initial label="leave the initial silence period"
+```
+
+**为什么之前在 `.so` 里搜 `strength` / `less` / `more` 找到了却没用**：
+搜到的 `strength` 是独立的旧字面量（别处用的），页面显示的是 DSL 里的 **`key`**——
+因为这条 DSL **没有 `label=`**，解析器就退回显示键名。
+
+#### 翻译规则（重要：`key` 绝对不能动）
+
+| 属性 | 是否可改 | 说明 |
+|---|---|---|
+| `key=xxx` | ❌ **绝对不能** | 是配置存储的键名，改了设置存不进去 |
+| `key-display=xxx` | ❌ 不能 | 指向另一个显示键 |
+| `label="..."` | ✅ | 控件标签 |
+| `label=xxx`（不带引号） | ✅ | 同上，注意原格式 |
+| `label-lo=` / `label-hi=` | ✅ | 滑块两端文字 |
+| `unit=" ms"` | ✅ | 数值后缀（`ms`/`dB` 这类保留英文亦可） |
+
+**没有 `label=` 的，自己补一个**：
+
+```
+原：  slider key=strength unit=" / 10" lo=1 hi=10 label-lo=less label-hi=more
+改：  slider key=strength unit=" / 10" lo=1 hi=10 label-lo=少 label-hi=多 label="强度"
+```
+
+`key` 原样保留，只是告诉解析器"别用键名，用这个标签"。
+
+#### 目前覆盖的全部 DSP 描述串（9 条）
+
+| DSP 页 | 关键词 |
+|---|---|
+| 交叉渐变器 | `fade`、`short`/`long` |
+| Meier 交叉反馈 | `strength`、`less`/`more` |
+| 静音裁剪 | `minimum silence duration`、`leave the initial silence period`、`silence detection threshold` |
+| 播放速率调整 | `tempo` |
+| 混响 | `dry time`、`wet time`、`dampness`、`room width`、`room size` |
+| 回声 | `delay`、`feedback`、`volume`、`quiet`/`loud` |
+| 变调 / 变速 | `Pitch`、`Tempo`、`Playback rate` |
+
+全部走 `elf` 层（描述串比原文长，用重定向，不受长度限制）。
+
 ---
 
 ## 二、踩过的坑（按发现顺序）
