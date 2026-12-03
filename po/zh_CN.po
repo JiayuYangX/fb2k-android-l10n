@@ -9135,7 +9135,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: last active view"
-msgstr "上下文菜单: 上一活动视图"
+msgstr "快捷菜单: 上一活动视图"
 
 #: elf:0x1fafd5
 #. refs=1
@@ -12573,7 +12573,7 @@ msgstr "许可 & 参与人员"
 #. refs=1
 msgctxt "elf"
 msgid "Context menu"
-msgstr "上下文菜单"
+msgstr "快捷菜单"
 
 #: elf:0x20630b
 #. refs=1
@@ -18093,7 +18093,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Context menu: now playing"
-msgstr "上下文菜单: 正在播放"
+msgstr "快捷菜单: 正在播放"
 
 #: elf:0x218bdf
 #. refs=1
