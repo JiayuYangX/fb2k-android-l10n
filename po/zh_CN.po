@@ -13683,7 +13683,7 @@ msgstr "列表: "
 #. refs=1
 msgctxt "elf"
 msgid "Add new"
-msgstr "添加新的"
+msgstr "添加"
 
 #: elf:0x209cbc
 #. refs=1
@@ -15825,7 +15825,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Image cache: "
-msgstr "图片缓存: "
+msgstr ""
 
 #: elf:0x21130d
 #. refs=1
@@ -15891,7 +15891,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "FFmpeg version: "
-msgstr "FFmpeg 版本: "
+msgstr ""
 
 #: elf:0x211584
 #. refs=1
@@ -23316,3 +23316,7 @@ msgstr "播放列表"
 msgctxt "elf"
 msgid "Icon URL for:\n"
 msgstr "图标地址:\n"
+
+msgctxt "elf"
+msgid " dithered"
+msgstr " 抖动"
