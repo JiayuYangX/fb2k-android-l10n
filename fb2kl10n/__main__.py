@@ -4,7 +4,8 @@ import os
 import subprocess
 import sys
 
-from . import audit, build as build_mod, lint
+from . import audit, build as build_mod, config
+from . import fetch as fetch_mod, lint
 from . import device, po, scan, width
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,9 +18,35 @@ def cmd_scan(a):
     scan.scan(a.apk, a.lang, ROOT)
 
 
+def cmd_fetch(a):
+    fetch_mod.fetch(ROOT, a.abi, a.version, a.force)
+    return 0
+
+
 def cmd_build(a):
-    build_mod.build(a.apk, a.lang, ROOT, out=a.out, keep_tree=a.keep_tree,
+    cfg = config.load(ROOT)
+    jobs = []
+    if a.apk:
+        jobs.append(a.apk)
+    else:
+        abis = cfg.get('abis') or ['arm64']
+        if a.all:
+            wanted = abis
+        elif a.abi:
+            wanted = a.abi
+        else:
+            wanted = abis[:1]
+        for abi in wanted:
+            path = config.local_path(ROOT, cfg['version'], abi)
+            if not os.path.exists(path):
+                raise SystemExit('缺少 %s，先执行 scan/fetch' % path)
+            jobs.append(path)
+
+    for i, apk in enumerate(jobs):
+        out = a.out if len(jobs) == 1 else None
+        build_mod.build(apk, a.lang, ROOT, out=out, keep_tree=a.keep_tree,
                         release=a.release)
+    return 0
 
 
 def cmd_lint(a):
@@ -134,8 +161,19 @@ def main(argv=None):
                    help='只列出包含该片段的字面量（含末尾换行等变体）')
     s.set_defaults(func=cmd_scan)
 
+    f = sub.add_parser('fetch', help='download the official APKs into src/')
+    f.add_argument('--abi', action='append', choices=sorted(config.ABI_DIR),
+                   help='只取指定架构，可重复；默认取 fb2k.json 里的 abis')
+    f.add_argument('--version', help='覆盖 fb2k.json 里的版本号')
+    f.add_argument('--force', action='store_true', help='已存在也重新下载')
+    f.set_defaults(func=cmd_fetch)
+
     b = sub.add_parser('build', help='produce a localized APK')
-    b.add_argument('--apk', required=True)
+    b.add_argument('--apk', help='显式指定原版 APK；省略时按 fb2k.json 从 src/ 取')
+    b.add_argument('--abi', action='append', choices=sorted(config.ABI_DIR),
+                   help='按 fb2k.json 的版本取指定架构，可重复')
+    b.add_argument('--all', action='store_true',
+                   help='构建 fb2k.json 里列出的全部架构')
     b.add_argument('--release', metavar='N',
                    help='版本后缀，写入 versionName 为 -rN，versionCode 乘 100 后加 N')
     b.add_argument('--lang', default='zh_CN')

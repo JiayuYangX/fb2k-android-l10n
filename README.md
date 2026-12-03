@@ -55,12 +55,33 @@ pip install -r requirements.txt
 
 ## 获取原版 APK
 
-需要 arm64 变体（`foobar2000-mobile-vX.Y.Z-arm64.apk`）。补丁修改的是
-`lib/arm64-v8a/libfoobar2000.so`，其他架构的字符串布局不同，不能通用。
+版本号写在仓库根目录的 `fb2k.json`：
+
+```json
+{
+  "version": "2.26.3",
+  "abis": ["arm64"]
+}
+```
+
+`fetch` 按此把官方 APK 下载到 `src/`（已 gitignore）。已存在的文件不会重复下载：
+
+```bash
+python -m fb2kl10n fetch                 # 按 fb2k.json 的 abis
+python -m fb2kl10n fetch --abi x86_64    # 临时取其他架构
+python -m fb2kl10n fetch --force         # 强制重新下载
+```
+
+地址格式为
+`https://www.foobar2000.org/downloads/foobar2000-mobile-v{version}-{abi}.apk`，
+可用 `--version` 覆盖配置里的版本号。也可以把已下载的 APK 直接放进 `src/`，
+文件名与上述格式一致即可。
+
+来源说明：
 
 - 官网：<https://www.foobar2000.org/android>
 - Google Play：需从已安装应用中提取
-- 第三方镜像：安装前核对签名
+- 第三方镜像：放入 `src/` 前先核对签名
 
 ## 构建
 
@@ -68,33 +89,40 @@ pip install -r requirements.txt
 # 1. 生成本项目使用的签名密钥（只需一次，务必备份）
 python -m fb2kl10n key
 
-# 2. 扫描原版 APK，更新 po/zh_CN.po
-python -m fb2kl10n scan --apk foobar2000-mobile-v2.26.3-arm64.apk
+# 2. 下载原版 APK 到 src/（按 fb2k.json 的版本与架构）
+python -m fb2kl10n fetch
 
-# 3. 翻译：用 Poedit 打开 po/zh_CN.po，或生成网页对照表
+# 3. 扫描，更新 po/zh_CN.po
+python -m fb2kl10n scan --apk src/foobar2000-mobile-v2.26.3-arm64.apk
+
+# 4. 翻译：用 Poedit 打开 po/zh_CN.po，或生成网页对照表
 python -m fb2kl10n preview      # 输出 build/preview.html
 
-# 4. 生成安装包
-python -m fb2kl10n build --apk foobar2000-mobile-v2.26.3-arm64.apk
-# 输出 build/foobar2000-mobile-v2.26.3-arm64-zh_CN.apk
+# 5. 生成安装包（省略 --apk 时按 fb2k.json 从 src/ 取）
+python -m fb2kl10n build --release 1
+# 输出 build/foobar2000-mobile-v2.26.3-arm64-zh_CN-r1.apk
 ```
+
+`build` 不带 `--apk` 时，默认只构建 `fb2k.json` 中 `abis` 的第一项；`--abi` 可指定
+单个架构，`--all` 构建全部列出的架构。
 
 Windows 下无法使用 `make`，等价命令由 `fb2k.cmd` 提供：
 
 ```bat
 fb2k key
-fb2k scan --apk foobar2000-mobile-v2.26.3-arm64.apk
-fb2k build --apk foobar2000-mobile-v2.26.3-arm64.apk
+fb2k fetch
+fb2k scan --apk src\foobar2000-mobile-v2.26.3-arm64.apk
+fb2k build --release 1
 ```
 
-构建产物与中间文件位于 `build/`，已在 `.gitignore` 中排除。
+构建产物与中间文件位于 `build/`，官方 APK 位于 `src/`，两者均已在 `.gitignore` 中排除。
 
 ## 版本号与发布
 
 同一上游版本可能发布多次修订，构建时用 `--release` 指定修订号：
 
 ```bash
-python -m fb2kl10n build --apk foobar2000-mobile-v2.26.3-arm64.apk --release 1
+python -m fb2kl10n build --release 1
 ```
 
 该参数同时改写两个字段，并调整产物文件名：

@@ -13,3 +13,6 @@ __pycache__/
 # jetbrains / vscode
 .idea/
 .vscode/
+
+# 官方 APK 下载目录
+src/
