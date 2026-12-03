@@ -22940,3 +22940,99 @@ msgstr "slider key=amount label=\"音高\" lo=-120 hi=120 key-display=amount_d"
 msgctxt "elf"
 msgid "slider key=amount key-display=amount_d label=\"Playback rate\" lo=-95 hi=100"
 msgstr "slider key=amount key-display=amount_d label=\"播放速率\" lo=-95 hi=100"
+
+msgctxt "elf"
+msgid " semitones"
+msgstr " 半音"
+
+msgctxt "elf"
+msgid "0 semitones"
+msgstr "0 半音"
+
+msgctxt "elf"
+msgid "+1 semitone"
+msgstr "+1 半音"
+
+msgctxt "elf"
+msgid "-1 semitone"
+msgstr "-1 半音"
+
+msgctxt "elf"
+msgid "Exclude rates\nE.g. 44100,48000"
+msgstr "排除采样率\n例如 44100,48000"
+
+msgctxt "elf"
+msgid "Poor quality (15dB SNR), very fast, 76% BW."
+msgstr "低音质 (15dB 信噪比), 极快, 76% 带宽"
+
+msgctxt "elf"
+msgid "Very fast, 58dB SNR, 82% BW."
+msgstr "极快, 58dB 信噪比, 82% 带宽"
+
+msgctxt "elf"
+msgid "Fast, 65dB SNR, 88% BW."
+msgstr "快, 65dB 信噪比, 88% 带宽"
+
+msgctxt "elf"
+msgid "Decent quality, 94dB SNR, 89% BW."
+msgstr "较好音质, 94dB 信噪比, 89% 带宽"
+
+msgctxt "elf"
+msgid "89dB SNR, 92% BW."
+msgstr "89dB 信噪比, 92% 带宽"
+
+msgctxt "elf"
+msgid "101dB SNR, 92% BW."
+msgstr "101dB 信噪比, 92% 带宽"
+
+msgctxt "elf"
+msgid "101dB SNR, 93% BW."
+msgstr "101dB 信噪比, 93% 带宽"
+
+msgctxt "elf"
+msgid "101dB SNR, 94% BW."
+msgstr "101dB 信噪比, 94% 带宽"
+
+msgctxt "elf"
+msgid "108dB SNR, 95% BW."
+msgstr "108dB 信噪比, 95% 带宽"
+
+msgctxt "elf"
+msgid "128dB SNR, 96% BW."
+msgstr "128dB 信噪比, 96% 带宽"
+
+msgctxt "elf"
+msgid "Best quality, 129dB SNR, 97% BW."
+msgstr "最佳音质, 129dB 信噪比, 97% 带宽"
+
+msgctxt "elf"
+msgid "fast"
+msgstr "快"
+
+msgctxt "elf"
+msgid "standard"
+msgstr "标准"
+
+msgctxt "elf"
+msgid "default"
+msgstr "默认"
+
+msgctxt "elf"
+msgid "high"
+msgstr "高"
+
+msgctxt "elf"
+msgid "insane"
+msgstr "极致"
+
+msgctxt "elf"
+msgid "max bandwidth"
+msgstr "最大带宽"
+
+msgctxt "elf"
+msgid "min phase"
+msgstr "最小相位"
+
+msgctxt "elf"
+msgid "max bandwidth, min phase"
+msgstr "最大带宽, 最小相位"
