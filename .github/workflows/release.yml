@@ -40,12 +40,16 @@ jobs:
           sudo chmod +x /usr/local/bin/apktool
           apktool --version
 
-      - name: install zipalign and apksigner
+      - name: install Android build-tools
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq zipalign apksigner
-          zipalign -h >/dev/null 2>&1 || true
-          apksigner version
+          curl -sSLo /tmp/build-tools.zip \
+            https://dl.google.com/android/repository/build-tools_r34-linux.zip
+          sudo mkdir -p /opt/android
+          sudo unzip -q /tmp/build-tools.zip -d /opt/android
+          BT=$(find /opt/android -maxdepth 2 -name zipalign -printf '%h\n' | head -1)
+          echo "$BT" >> "$GITHUB_PATH"
+          echo "build-tools: $BT"
+          "$BT/zipalign" -h 2>&1 | head -3
 
       - name: install python dependencies
         run: pip install -r requirements.txt

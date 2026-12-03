@@ -227,7 +227,14 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
 
     zipalign, apksigner = find_tools()
     aligned = os.path.join(repo_root, 'build', 'aligned.apk')
-    run([zipalign, '-P', '16', '-f', '4', unsigned, aligned], 'zipalign')
+    try:
+        run([zipalign, '-P', '16', '-f', '4', unsigned, aligned], 'zipalign')
+    except RuntimeError as exc:
+        # 旧版 build-tools 没有 -P（16 KiB 页对齐），退回 -p（4 KiB）
+        if 'unknown flag' not in str(exc):
+            raise
+        print('zipalign: -P 不受支持，退回 -p')
+        run([zipalign, '-p', '-f', '4', unsigned, aligned], 'zipalign')
 
     ks = os.path.join(repo_root, 'keystore.p12')
     if not os.path.exists(ks):
