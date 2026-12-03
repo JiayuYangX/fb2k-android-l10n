@@ -15441,7 +15441,7 @@ msgstr "专辑"
 #. refs=1
 msgctxt "elf"
 msgid "(not set)"
-msgstr ""
+msgstr "(未设置)"
 
 #: elf:0x20f8f1
 #. refs=1
