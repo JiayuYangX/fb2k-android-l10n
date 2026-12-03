@@ -13677,7 +13677,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Playlist: "
-msgstr "播放列表: "
+msgstr "列表: "
 
 #: elf:0x209c66
 #. refs=1
@@ -23087,7 +23087,7 @@ msgstr "此播放列表将被删除。\n只会移除播放列表，不会删除�
 
 msgctxt "elf"
 msgid "Rename playlist:\n"
-msgstr "重命名播放列表:\n"
+msgstr "重命名列表:\n"
 
 msgctxt "elf"
 msgid "\nto:"
