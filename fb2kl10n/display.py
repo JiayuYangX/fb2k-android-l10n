@@ -212,8 +212,9 @@ HEADER_WRAPPER = '''
 def apply_header_hook(tree):
     """Translate page header button labels (`BrowseNSI.headerButtonNames`).
 
-    The method is native, so rename it and add a Java wrapper that runs every
-    label through the same dictionary used for browse titles.
+    The method is `native`, and JNI binds by name - renaming it breaks the app,
+    so instead every *call site* inside the class gets the result mapped:
+    `move-result-object` -> `l10narr(...)`.
     """
     package = _app_package(tree)
     if package is None:
@@ -224,14 +225,25 @@ def apply_header_hook(tree):
     text = open(path, encoding='utf-8').read()
     if 'fb2kl10n array' in text:
         return 0
-    if 'headerButtonNames()[Ljava/lang/String;' not in text:
+
+    pattern = re.compile(
+        r'invoke-direct \{p0\}, Lcom/foobar2000/foobar2000/BrowseNSI;->'
+        r'headerButtonNames\(\)\[Ljava/lang/String;\s*'
+        r'(?:\.line \d+\s*)*'
+        r'move-result-object (p\d+|v\d+)', re.S)
+    hits = [0]
+
+    def repl(m):
+        hits[0] += 1
+        reg = m.group(1)
+        return (m.group(0) +
+                '\n\n    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseNSI;->'
+                'l10narr([Ljava/lang/String;)[Ljava/lang/String;\n\n'
+                '    move-result-object %s' % (reg, reg))
+
+    text = pattern.sub(repl, text)
+    if not hits[0]:
         return 0
-    text = text.replace(
-        '.method private native headerButtonNames()[Ljava/lang/String;',
-        '.method private native headerButtonNamesN()[Ljava/lang/String;')
-    text = text.replace(
-        'headerButtonNames()[Ljava/lang/String;',
-        'headerButtonNamesN()[Ljava/lang/String;')
-    text += HEADER_WRAPPER + ARRAY_HELPER
+    text += ARRAY_HELPER
     open(path, 'w', encoding='utf-8', newline='\n').write(text)
-    return 1
+    return hits[0]
