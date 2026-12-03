@@ -22603,11 +22603,11 @@ msgstr "保存播放增益信息到文件标签。"
 
 msgctxt "elf"
 msgid " file(s) and "
-msgstr " 个文件、"
+msgstr " 文件和 "
 
 msgctxt "elf"
 msgid " subfolder(s)"
-msgstr " 个子目录"
+msgstr " 子文件夹"
 
 msgctxt "smali"
 msgid "Adding folder:\n"
@@ -22791,12 +22791,8 @@ msgstr "索引中"
 
 msgctxt "replace"
 msgid " tracks"
-msgstr " 首曲目"
+msgstr " 音轨"
 
 msgctxt "replace"
 msgid " albums"
-msgstr " 张专辑"
-
-msgctxt "replace"
-msgid " tracks, "
-msgstr " 首曲目, "
+msgstr " 专辑"

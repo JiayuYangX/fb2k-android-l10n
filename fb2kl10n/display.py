@@ -60,6 +60,26 @@ def _app_package(tree):
     return None
 
 
+def _return_value_match(body):
+    """Find the move-result-object that feeds the method's `return-object`.
+
+    A getter can contain several move-result-object instructions (getStatusText()
+    first receives String[] from getStatusLines()), and `.line` directives sit
+    between instructions - so look for the return statement first, then walk back
+    to the nearest move-result-object writing the same register.
+    """
+    returns = list(re.finditer(r'return-object (p\d+|v\d+)', body))
+    if not returns:
+        return None
+    for ret in reversed(returns):
+        reg = ret.group(1)
+        pat = r'\n\s*move-result-object (%s)\b' % reg
+        for m in reversed(list(re.finditer(pat, body))):
+            if m.start() < ret.start():
+                return m
+    return None
+
+
 def apply_display(tree, pairs):
     """Append l10ntr() to BrowseItem and route its text getters through it."""
     if not pairs:
@@ -82,7 +102,7 @@ def apply_display(tree, pairs):
         if not m:
             continue
         body = m.group(2)
-        result = re.search(r'\n\s*move-result-object (p0|v0)', body)
+        result = _return_value_match(body)
         if not result:
             continue
         reg = result.group(1)
@@ -125,7 +145,6 @@ def build_replace_method(pairs):
 
 
 def apply_replace_hook(tree, pairs):
-    """Substring substitution for the media-library status text."""
     if not pairs:
         return 0
     package = _app_package(tree)
@@ -142,7 +161,7 @@ def apply_replace_hook(tree, pairs):
     if not m:
         return 0
     body = m.group(2)
-    result = re.search(r'\n\s*move-result-object (p0|v0)', body)
+    result = _return_value_match(body)
     if not result:
         return 0
     reg = result.group(1)
@@ -153,5 +172,66 @@ def apply_replace_hook(tree, pairs):
     new_body = body[:result.start()] + insert + body[result.end():]
     text = text[:m.start(2)] + new_body + text[m.end(2):]
     text += build_replace_method(pairs)
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
+
+
+ARRAY_HELPER = '''
+# ---- fb2kl10n array substitution --------------------------------------
+.method public static l10narr([Ljava/lang/String;)[Ljava/lang/String;
+    .locals 3
+    if-eqz p0, :out
+    const/4 v0, 0x0
+:loop
+    array-length v1, p0
+    if-ge v0, v1, :out
+    aget-object v1, p0, v0
+    invoke-static {v1}, Lcom/foobar2000/foobar2000/BrowseItem;->l10ntr(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    aput-object v1, p0, v0
+    add-int/lit8 v0, v0, 0x1
+    goto :loop
+:out
+    return-object p0
+.end method
+'''
+
+HEADER_WRAPPER = '''
+# ---- fb2kl10n header button labels ------------------------------------
+.method private headerButtonNames()[Ljava/lang/String;
+    .locals 1
+    invoke-direct {p0}, Lcom/foobar2000/foobar2000/BrowseNSI;->headerButtonNamesN()[Ljava/lang/String;
+    move-result-object v0
+    invoke-static {v0}, Lcom/foobar2000/foobar2000/BrowseNSI;->l10narr([Ljava/lang/String;)[Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+'''
+
+
+def apply_header_hook(tree):
+    """Translate page header button labels (`BrowseNSI.headerButtonNames`).
+
+    The method is native, so rename it and add a Java wrapper that runs every
+    label through the same dictionary used for browse titles.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, 'BrowseNSI.smali')
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    if 'fb2kl10n array' in text:
+        return 0
+    if 'headerButtonNames()[Ljava/lang/String;' not in text:
+        return 0
+    text = text.replace(
+        '.method private native headerButtonNames()[Ljava/lang/String;',
+        '.method private native headerButtonNamesN()[Ljava/lang/String;')
+    text = text.replace(
+        'headerButtonNames()[Ljava/lang/String;',
+        'headerButtonNamesN()[Ljava/lang/String;')
+    text += HEADER_WRAPPER + ARRAY_HELPER
     open(path, 'w', encoding='utf-8', newline='\n').write(text)
     return 1
