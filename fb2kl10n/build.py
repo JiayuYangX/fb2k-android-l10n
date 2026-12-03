@@ -176,6 +176,9 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     n_dlg = display.apply_dialog_hook(tree) if n_disp else 0
     n_val = display.apply_arg_hook(tree, 'PrefsAdvanced.smali', 'setTextVal',
                                    'p2') if n_disp else 0
+    n_slider = display.apply_method_text_hook(tree, 'PrefsAdvanced.smali',
+                                              'editItemSlider') if n_disp else 0
+    n_slider2 = display.apply_argdict_hook(tree, 'ag.smali') if n_disp else 0
     n_rg = display.apply_rg_hook(
         tree, [e for e in entries if e.ctxt == 'replace' and e.msgstr]) if n_disp else 0
 
@@ -223,6 +226,8 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     print('bench:   %d hook' % n_bench)
     print('dialog:  %d hook' % n_dlg)
     print('rowval:  %d hook' % n_val)
+    print('slider:  %d hook' % n_slider)
+    print('slider2: %d hook' % n_slider2)
     print('built', out)
     if not keep_tree:
         shutil.rmtree(tree, ignore_errors=True)

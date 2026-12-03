@@ -604,9 +604,18 @@ indexing → 索引中
 
 还差的：
 
-- `78 albums need scanning.`（回放增益页顶部的汇总句）
-  规则已加（` albums need scanning.` → ` 专辑需要扫描。`），但还没找到它走哪个方法；
-  用 Frida 钩 `setText` 匹配 `need scanning` 即可定位。
+- ~~`78 albums need scanning.`~~ **已解决**（静态）。它是「数字 + 片段」拼的，片段本身是字面量：
+
+  ```
+  ' albums need scanning.\n'                              23 字节
+  ' single tracks need scanning.\n'                       30 字节
+  '1 album already has ReplayGain information.\n'         44 字节
+  '1 single track already has ReplayGain information.\n'   51 字节
+  ```
+
+  译文只要 ≤ 原长度（`' 专辑需要扫描。\n'` 正好 23），静态原地覆盖即可。
+  之前用运行时 replace 规则没生效，是因为**那条路径不经过任何 Java 钩子**——
+  页面文本由原生直接绘制；而片段本身是字面量，静态反而更直接。
 
 ### 4.4 运行时拼接（D-3）——已用 `display` 层解决
 

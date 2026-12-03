@@ -385,6 +385,52 @@ def apply_argdict_hook(tree, class_file):
     return hits[0]
 
 
+def apply_method_text_hook(tree, class_file, method_name):
+    """Wrap the `TextView.setText` arguments inside one method with both
+    dictionaries (exact entries first, then the substring rules)."""
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, class_file)
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    marker = 'fb2kl10n mtext %s' % method_name
+    if marker in text:
+        return 0
+    m = re.search(r'(\.method [^\n]* %s\([^\n]*\n.*?)\n\.end\s*method'
+                  % re.escape(method_name), text, re.S)
+    if not m:
+        return 0
+    body = m.group(1)
+    pattern = re.compile(
+        r'invoke-virtual \{(p\d+|v\d+), (p\d+|v\d+)\}, '
+        r'Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)')
+    hits = [0]
+
+    def repl(mm):
+        hits[0] += 1
+        view, arg = mm.group(1), mm.group(2)
+        return ('invoke-virtual {%s}, Ljava/lang/Object;->toString()Ljava/lang/String;\n\n'
+                '    move-result-object %s\n\n'
+                '    # %s\n'
+                '    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+                'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                '    move-result-object %s\n\n'
+                '    invoke-static {%s}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->'
+                'l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                '    move-result-object %s\n\n'
+                '    %s'
+                % (arg, arg, marker, arg, arg, arg, arg, mm.group(0)))
+
+    body = pattern.sub(repl, body)
+    if not hits[0]:
+        return 0
+    text = text[:m.start(1)] + body + text[m.end(1):]
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return hits[0]
+
+
 def apply_subtitle_hook(tree):
     """Route BrowseItem.getSubTitle() through the substring rules.
 

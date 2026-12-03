@@ -23144,3 +23144,19 @@ msgstr "无限"
 msgctxt "replace"
 msgid " times"
 msgstr " 次"
+
+msgctxt "elf"
+msgid " albums need scanning.\n"
+msgstr " 专辑需要扫描。\n"
+
+msgctxt "elf"
+msgid " single tracks need scanning.\n"
+msgstr " 音轨需要扫描。\n"
+
+msgctxt "elf"
+msgid "1 album already has ReplayGain information.\n"
+msgstr "1 专辑已有播放增益信息。\n"
+
+msgctxt "elf"
+msgid "1 single track already has ReplayGain information.\n"
+msgstr "1 音轨已有播放增益信息。\n"
