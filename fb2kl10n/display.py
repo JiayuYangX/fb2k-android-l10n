@@ -187,6 +187,75 @@ def apply_button_hook(tree):
     return hits
 
 
+MENU_HELPER = '''
+# ---- fb2kl10n context menu titles --------------------------------------
+.method public static l10nmenu(Landroid/view/Menu;)V
+    .locals 4
+    if-eqz p0, :out
+    invoke-interface {p0}, Landroid/view/Menu;->size()I
+    move-result v0
+    const/4 v1, 0x0
+:loop
+    if-ge v1, v0, :out
+    invoke-interface {p0, v1}, Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;
+    move-result-object v2
+    invoke-interface {v2}, Landroid/view/MenuItem;->getTitle()Ljava/lang/CharSequence;
+    move-result-object v3
+    if-eqz v3, :next
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object v3
+    invoke-static {v3}, Lcom/foobar2000/foobar2000/BrowseItem;->l10ntr(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    invoke-interface {v2, v3}, Landroid/view/MenuItem;->setTitle(Ljava/lang/CharSequence;)Landroid/view/MenuItem;
+:next
+    add-int/lit8 v1, v1, 0x1
+    goto :loop
+:out
+    return-void
+.end method
+'''
+
+
+def apply_menu_hook(tree):
+    """Translate context-menu (long-press) item titles.
+
+    frida showed the popup is a plain Android ContextMenu filled by the native
+    side (ListMenuItemView.setTitle <- MenuAdapter.getView).  Post-process the
+    menu right before the app hands it over.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, 'Fb2kViewPager.smali')
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    if 'fb2kl10n context menu' in text:
+        return 0
+    m = re.search(r'\.method public final onCreateContextMenu\(Landroid/view/ContextMenu;\)V\n'
+                  r'(.*?)\n\.end method', text, re.S)
+    if not m:
+        return 0
+    body = m.group(1)
+    pos = body.rfind('return-void')
+    if pos < 0:
+        return 0
+    body = (body[:pos] +
+            '\n\n    # fb2kl10n context menu\n'
+            '    invoke-static {p1}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+            'l10nmenu(Landroid/view/Menu;)V\n\n    ' +
+            body[pos:])
+    text = text[:m.start(1)] + body + text[m.end(1):]
+    # helper goes next to l10ntr (BrowseItem)
+    helper_path = os.path.join(package, 'BrowseItem.smali')
+    helper = open(helper_path, encoding='utf-8').read()
+    if 'l10nmenu' not in helper:
+        helper += MENU_HELPER
+        open(helper_path, 'w', encoding='utf-8', newline='\n').write(helper)
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
+
+
 def apply_replace_hook(tree, pairs):
     if not pairs:
         return 0
