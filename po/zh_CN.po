@@ -22052,17 +22052,17 @@ msgstr "忘记"
 #: smali:PrefsLibraryAdapter
 msgctxt "smali"
 msgid "Remove \""
-msgstr ""
+msgstr "从音乐库移除 \""
 
 #: smali:PrefsLibraryAdapter
 msgctxt "smali"
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: smali:PrefsLibraryAdapter
 msgctxt "smali"
 msgid "Don't remove"
-msgstr ""
+msgstr "不移除"
 
 #: smali:PrefsLibraryAdapter
 msgctxt "smali"
@@ -22631,7 +22631,7 @@ msgstr "未播放"
 
 msgctxt "smali"
 msgid " in this location."
-msgstr " 在此位置。"
+msgstr "。"
 
 msgctxt "smali"
 msgid " full-size"
@@ -23352,3 +23352,15 @@ msgstr "所有播放增益信息将从文件标签重新载入；未保存到文
 msgctxt "elf"
 msgid "Your ReplayGain database is empty; any ReplayGain info will be removed from your file tags."
 msgstr "播放增益数据库为空；所有播放增益信息将从文件标签中移除。"
+
+msgctxt "smali"
+msgid "\" from foobar2000 library?\n\nfoobar2000 will no longer look for "
+msgstr "\" 吗？\n\nfoobar2000 将不再在此位置查找 "
+
+msgctxt "smali"
+msgid "music"
+msgstr "音乐"
+
+msgctxt "elf"
+msgid "This will update tags of files in your Media Library with scanned ReplayGain information; files that already have ReplayGain information in their tags will not be altered."
+msgstr "这将用扫描到的播放增益信息更新媒体库中文件的标签；标签中已有播放增益信息的文件不会被改动。"
