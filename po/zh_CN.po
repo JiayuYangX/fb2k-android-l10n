@@ -3183,7 +3183,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Download cancelled"
-msgstr ""
+msgstr "下载已取消"
 
 #: elf:0x1e7e1b
 #. refs=2
@@ -13179,7 +13179,7 @@ msgstr "选择下载格式:"
 #. refs=2
 msgctxt "elf"
 msgid "Download complete."
-msgstr ""
+msgstr "下载完成。"
 
 #: elf:0x207fc3
 #. refs=1
@@ -13695,7 +13695,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Download complete"
-msgstr ""
+msgstr "下载完成"
 
 #: elf:0x209ce1
 #. refs=1
