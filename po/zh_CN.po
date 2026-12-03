@@ -13677,7 +13677,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Playlist: "
-msgstr ""
+msgstr "播放列表: "
 
 #: elf:0x209c66
 #. refs=1
@@ -15765,7 +15765,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "This item will be irreversibly deleted. Continue?"
-msgstr ""
+msgstr "此项目将被永久删除。继续？"
 
 #: elf:0x2111ec
 #. refs=1
@@ -22355,7 +22355,7 @@ msgstr "重命名播放列表"
 
 msgctxt "elf"
 msgid "to:"
-msgstr "改为："
+msgstr "改为:"
 
 msgctxt "elf"
 msgid "This playlist will be deleted"
@@ -23080,3 +23080,15 @@ msgstr "128dB 信噪比, 96% 带宽"
 msgctxt "display"
 msgid "Best quality, 129dB SNR, 97% BW."
 msgstr "最佳音质, 129dB 信噪比, 97% 带宽"
+
+msgctxt "elf"
+msgid "This playlist will be deleted.\nThis removes only the playlist, not the songs present in the playlist.\n\nContinue?"
+msgstr "此播放列表将被删除。\n只会移除播放列表，不会删除其中的歌曲。\n\n继续？"
+
+msgctxt "elf"
+msgid "Rename playlist:\n"
+msgstr "重命名播放列表:\n"
+
+msgctxt "elf"
+msgid "\nto:"
+msgstr "\n改为:"
