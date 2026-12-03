@@ -14865,7 +14865,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Sample rate"
-msgstr ""
+msgstr "采样率"
 
 #: elf:0x20d8f3
 #. refs=3
@@ -22881,26 +22881,26 @@ msgctxt "smali"
 msgid "-bit"
 msgstr ""
 
-msgctxt "replace"
+msgctxt "elf"
+msgid " CPU cores detected"
+msgstr " CPU 核心"
+
+msgctxt "elf"
+msgid " tracks, "
+msgstr " 音轨, "
+
+msgctxt "elf"
 msgid " threads"
 msgstr " 线程"
+
+msgctxt "elf"
+msgid " passes"
+msgstr " 次"
 
 msgctxt "replace"
 msgid " thread"
 msgstr " 线程"
 
 msgctxt "replace"
-msgid " passes"
-msgstr " 次"
-
-msgctxt "replace"
 msgid " pass"
 msgstr " 次"
-
-msgctxt "replace"
-msgid " CPU cores detected"
-msgstr " CPU 核心"
-
-msgctxt "elf"
-msgid " CPU cores detected"
-msgstr " CPU 核心"
