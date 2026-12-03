@@ -11667,7 +11667,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "1 CPU core detected"
-msgstr ""
+msgstr "检测到 1 个 CPU 核心"
 
 #: elf:0x202cb3
 #. refs=5
@@ -21567,7 +21567,7 @@ msgstr "预载文件到内存"
 #: smali:BenchmarkNSI
 msgctxt "smali"
 msgid "1 song selected"
-msgstr ""
+msgstr "1 首歌曲已选"
 
 #: smali:BenchmarkNSI
 msgctxt "smali"
@@ -22619,7 +22619,7 @@ msgstr "请在电脑上打开 TuneFUSION，新建同步并选择 foobar2000 移�
 
 msgctxt "smali"
 msgid " songs selected"
-msgstr " 首已选"
+msgstr " 首歌曲已选"
 
 msgctxt "smali"
 msgid "no conversion"
