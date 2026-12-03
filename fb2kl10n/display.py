@@ -256,6 +256,53 @@ def apply_menu_hook(tree):
     return 1
 
 
+def _hook_getter(tree, class_file, method_sig, helper_class, helper):
+    """Insert `<helper>(result)` after every call to a native String getter."""
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, class_file)
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    marker = 'fb2kl10n getter %s' % helper
+    if marker in text:
+        return 0
+    cls = 'Lcom/foobar2000/foobar2000/%s;' % class_file[:-6]
+    pattern = re.compile(
+        r'invoke-direct \{p0[^}]*\}, %s->%s\s*'
+        r'(?:\.line \d+\s*)*'
+        r'move-result-object (p\d+|v\d+)' % (re.escape(cls), re.escape(method_sig)), re.S)
+    hits = [0]
+
+    def repl(m):
+        hits[0] += 1
+        reg = m.group(1)
+        return (m.group(0) +
+                '\n\n    # %s\n'
+                '    invoke-static {%s}, %s->%s(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                '    move-result-object %s' %
+                (marker, reg, helper_class, helper, reg))
+
+    text = pattern.sub(repl, text)
+    if not hits[0]:
+        return 0
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return hits[0]
+
+
+def apply_rg_hook(tree, replace_pairs):
+    """ReplayGain scanner: row titles (Scan/Clear/...) and their descriptions."""
+    n = _hook_getter(tree, 'PrefsReplayGainData.smali',
+                     'getRowTitle(I)Ljava/lang/String;',
+                     'Lcom/foobar2000/foobar2000/BrowseItem;', 'l10ntr')
+    if replace_pairs:
+        n += _hook_getter(tree, 'PrefsReplayGainData.smali',
+                          'getRowSubTitle(I)Ljava/lang/String;',
+                          'Lcom/foobar2000/foobar2000/PrefsLibraryNSI;', 'l10nsub')
+    return n
+
+
 def apply_replace_hook(tree, pairs):
     if not pairs:
         return 0

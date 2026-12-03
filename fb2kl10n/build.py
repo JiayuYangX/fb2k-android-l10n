@@ -168,6 +168,8 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     n_hdr = display.apply_header_hook(tree) if n_disp else 0
     n_btn = display.apply_button_hook(tree) if n_disp else 0
     n_menu = display.apply_menu_hook(tree) if n_disp else 0
+    n_rg = display.apply_rg_hook(
+        tree, [e for e in entries if e.ctxt == 'replace' and e.msgstr]) if n_disp else 0
 
     unsigned = os.path.join(repo_root, 'build', 'rebuilt.apk')
     if os.path.exists(unsigned):
@@ -207,6 +209,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     print('header:  %d hook' % n_hdr)
     print('button:  %d hook' % n_btn)
     print('menu:    %d hook' % n_menu)
+    print('rg:      %d hooks' % n_rg)
     print('built', out)
     if not keep_tree:
         shutil.rmtree(tree, ignore_errors=True)

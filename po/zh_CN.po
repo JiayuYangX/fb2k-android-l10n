@@ -22812,3 +22812,51 @@ msgstr "取消"
 msgctxt "display"
 msgid "Done"
 msgstr "完成"
+
+msgctxt "elf"
+msgid "None"
+msgstr "无"
+
+msgctxt "display"
+msgid "Scan"
+msgstr "扫描"
+
+msgctxt "display"
+msgid "Clear"
+msgstr "清除"
+
+msgctxt "display"
+msgid "Reload from tags"
+msgstr "从标签重载"
+
+msgctxt "display"
+msgid "Save to tags"
+msgstr "保存到标签"
+
+msgctxt "display"
+msgid "Show items that need scanning"
+msgstr "显示需要扫描的项目"
+
+msgctxt "replace"
+msgid " album already has ReplayGain information."
+msgstr " 专辑已有播放增益信息。"
+
+msgctxt "replace"
+msgid " albums already have ReplayGain information."
+msgstr " 专辑已有播放增益信息。"
+
+msgctxt "replace"
+msgid " album needs scanning."
+msgstr " 专辑需要扫描。"
+
+msgctxt "replace"
+msgid " albums need scanning."
+msgstr " 专辑需要扫描。"
+
+msgctxt "replace"
+msgid " album needs scanning"
+msgstr " 专辑需要扫描"
+
+msgctxt "replace"
+msgid " albums need scanning"
+msgstr " 专辑需要扫描"
