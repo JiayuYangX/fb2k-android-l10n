@@ -22900,3 +22900,7 @@ msgstr " 次"
 msgctxt "replace"
 msgid " CPU cores detected"
 msgstr " CPU 核心"
+
+msgctxt "elf"
+msgid " CPU cores detected"
+msgstr " CPU 核心"
