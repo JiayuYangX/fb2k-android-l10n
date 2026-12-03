@@ -30,7 +30,8 @@ HOOKS = ('getTitle', 'getSubTitle')
 
 
 def _escape(s):
-    return s.replace('\\', '\\\\').replace('"', '\\"')
+    return (s.replace('\\', '\\\\').replace('"', '\\"')
+             .replace('\n', '\\n').replace('\r', '\\r').replace('\t', '\\t'))
 
 
 def build_method(pairs):

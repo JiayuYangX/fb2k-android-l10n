@@ -241,8 +241,28 @@ def apply(b, elf, translations, verbose=True):
 
     todo = {}
     missing = []
+    suffix_hit = {}
     for en, zh in translations.items():
         if en not in by_text:
+            # Some UI strings sit at the tail of a packed blob (they are
+            # preceded by non-printable bytes, so the scanner sees "junk+text"
+            # as one literal).  Fall back to a suffix match and overwrite just
+            # the tail in place.
+            best = None
+            for s, vas in by_text.items():
+                if len(s) > len(en) and s.endswith(en):
+                    head = s[:len(s) - len(en)]
+                    # Only trust the suffix when the text is really a separate
+                    # string glued to junk.  'Address' inside 'deviceIPAddress'
+                    # or 'Status' inside 'refreshStatus' are identifiers - never
+                    # touch those.
+                    if head and (head[-1].isalnum() or head[-1] in '_$/'):
+                        continue
+                    if best is None or len(s) < len(best[0]):
+                        best = (s, vas[0])
+            if best is not None:
+                suffix_hit[en] = best[1] + len(best[0]) - len(en)
+                continue
             missing.append(en)
             continue
         todo[en] = by_text[en]
@@ -370,6 +390,15 @@ def apply(b, elf, translations, verbose=True):
             patched_one = True
         if patched_one:
             inplace.append(en)
+
+    for en, va in suffix_hit.items():
+        zh = translations[en].encode('utf-8')
+        if len(zh) > len(en.encode('utf-8')):
+            continue
+        off = elf.va2off(va)
+        out[off:off + len(zh)] = zh
+        out[off + len(zh)] = 0
+        inplace.append(en)
 
     # ---- fix hard-coded string lengths at the call sites
     #

@@ -15765,7 +15765,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "This item will be irreversibly deleted. Continue?"
-msgstr "此项目将被永久删除。继续？"
+msgstr "此项目将被永久删除。是否继续"
 
 #: elf:0x2111ec
 #. refs=1
@@ -22367,7 +22367,7 @@ msgstr "只会移除播放列表，不会删除其中的歌曲。"
 
 msgctxt "elf"
 msgid "Continue?"
-msgstr "继续？"
+msgstr "是否继续"
 
 msgctxt "elf"
 msgid "Icon URL for:"
@@ -23083,7 +23083,7 @@ msgstr "最佳音质, 129dB 信噪比, 97% 带宽"
 
 msgctxt "elf"
 msgid "This playlist will be deleted.\nThis removes only the playlist, not the songs present in the playlist.\n\nContinue?"
-msgstr "此播放列表将被删除。\n只会移除播放列表，不会删除其中的歌曲。\n\n继续？"
+msgstr "此播放列表将被删除。\n这只会移除播放列表，不会删除其中的歌曲。\n\n是否继续"
 
 msgctxt "elf"
 msgid "Rename playlist:\n"
