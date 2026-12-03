@@ -10821,7 +10821,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "More in: "
-msgstr "更多属于: "
+msgstr "属于: "
 
 #: elf:0x200944
 #. refs=1
@@ -13113,7 +13113,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "More by: "
-msgstr "更多来自: "
+msgstr "来自: "
 
 #: elf:0x207e69
 #. refs=1
