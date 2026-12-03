@@ -203,6 +203,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
     n_hdr = display.apply_header_hook(tree) if n_disp else 0
     n_btn = display.apply_button_hook(tree) if n_disp else 0
     n_menu = display.apply_menu_hook(tree) if n_disp else 0
+    n_cover = display.apply_cover_label_hook(tree) if n_disp else 0
     n_sub2 = display.apply_subtitle_hook(tree) if n_disp else 0
     n_adv = display.apply_settext_hook(tree, 'PrefsAdvanced.smali',
                                        'makeButtonRow') if n_disp else 0
@@ -265,6 +266,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
     print('header:  %d hook' % n_hdr)
     print('button:  %d hook' % n_btn)
     print('menu:    %d hook' % n_menu)
+    print('cover:   %d hook' % n_cover)
     print('rg:      %d hooks' % n_rg)
     print('subtitle:%d hook' % n_sub2)
     print('adv:     %d hook' % n_adv)

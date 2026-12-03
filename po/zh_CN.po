@@ -2631,13 +2631,13 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Front Cover"
-msgstr "封面"
+msgstr ""
 
 #: elf:0x1e6437
 #. refs=1
 msgctxt "elf"
 msgid "Back Cover"
-msgstr "封底"
+msgstr ""
 
 #: elf:0x1e6442
 #. refs=1
@@ -5193,7 +5193,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Icon"
-msgstr "图标"
+msgstr ""
 
 #: elf:0x1edf5f
 #. refs=1
@@ -8163,7 +8163,7 @@ msgstr ""
 #. refs=5
 msgctxt "elf"
 msgid "Disc"
-msgstr "碟片"
+msgstr ""
 
 #: elf:0x1f7786
 #. refs=1
@@ -12717,7 +12717,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Artist"
-msgstr "艺术家"
+msgstr ""
 
 #: elf:0x206789
 #. refs=1
@@ -22007,7 +22007,7 @@ msgstr "未知艺术家"
 #: smali:PlaybackMenu
 msgctxt "smali"
 msgid "Show "
-msgstr "显示"
+msgstr "Show "
 
 #: smali:PlaybackViewSkinned
 msgctxt "smali"
@@ -22579,7 +22579,7 @@ msgstr "。"
 
 msgctxt "smali"
 msgid " full-size"
-msgstr "（完整尺寸）"
+msgstr " full-size"
 
 msgctxt "smali"
 msgid "file already exists"
@@ -23324,3 +23324,47 @@ msgstr " 抖动"
 msgctxt "elf"
 msgid " tracks"
 msgstr " 音轨"
+
+msgctxt "display"
+msgid "(Unknown Conductor)"
+msgstr "(未知指挥)"
+
+msgctxt "display"
+msgid "Front Cover"
+msgstr "封面"
+
+msgctxt "display"
+msgid "Back Cover"
+msgstr "封底"
+
+msgctxt "display"
+msgid "Artist"
+msgstr "艺术家"
+
+msgctxt "display"
+msgid "Disc"
+msgstr "碟片"
+
+msgctxt "display"
+msgid "Icon"
+msgstr "图标"
+
+msgctxt "display"
+msgid "Show front cover full-size"
+msgstr "显示封面（完整尺寸）"
+
+msgctxt "display"
+msgid "Show back cover full-size"
+msgstr "显示封底（完整尺寸）"
+
+msgctxt "display"
+msgid "Show artist full-size"
+msgstr "显示艺术家（完整尺寸）"
+
+msgctxt "display"
+msgid "Show disc full-size"
+msgstr "显示碟片（完整尺寸）"
+
+msgctxt "display"
+msgid "Show icon full-size"
+msgstr "显示图标（完整尺寸）"

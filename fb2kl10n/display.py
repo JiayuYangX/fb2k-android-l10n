@@ -661,3 +661,49 @@ def apply_header_hook(tree):
     text += ARRAY_HELPER
     open(path, 'w', encoding='utf-8', newline='\n').write(text)
     return hits[0]
+
+
+def apply_cover_label_hook(tree):
+    """Translate the playback menu entry "Show <type> full-size".
+
+    PlaybackMenu.setupAA builds it with a StringBuilder from English fragments plus
+    the picture-type name, then hands it to Menu.add.  The type name itself cannot be
+    translated in the .so: the same string is passed to the native
+    Utility.canShowCurrentCover, which looks it up in its own table - a translated
+    name makes that call return false and the entry disappears.
+
+    The label is therefore translated here, after it has been built, via l10ntr.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, 'PlaybackMenu.smali')
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    if 'fb2kl10n cover label' in text:
+        return 0
+    m = re.search(r'\.method public static setupAA\([^\n]*\n(.*?)\n\.end method',
+                  text, re.S)
+    if not m:
+        return 0
+    body_text = m.group(1)
+    # 顺序必须是：toString -> move-result-object -> 我们的调用，
+    # 否则 move-result 拿不到结果，校验器直接拒绝。
+    target = re.search(
+        r'(invoke-virtual \{v\d+\}, Ljava/lang/StringBuilder;->toString\(\)Ljava/lang/String;\n)'
+        r'((?:\s*\.line \d+\n|\s)*)(move-result-object (v\d+))', body_text)
+    if not target:
+        return 0
+    call, between, move, reg = (target.group(1), target.group(2),
+                                target.group(3), target.group(4))
+    insert = (
+        call + between + move +
+        '\n    # fb2kl10n cover label\n'
+        '    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+        'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
+        '    move-result-object %s' % (reg, reg))
+    body_text = body_text[:target.start()] + insert + body_text[target.end():]
+    text = text[:m.start(1)] + body_text + text[m.end(1):]
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
