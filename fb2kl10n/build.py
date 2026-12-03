@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import zipfile
 
-from . import elf, po, scan, width, display
+from . import elf, po, scan, width, display, skin
 
 SO_NAME = scan.SO_NAME
 TEXT_RE = scan.TEXT_RE
@@ -158,6 +158,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
     n_vals = write_values(tree, lang, [e for e in entries
                                        if e.ctxt == 'arsc' and e.msgstr])
     n_layout = apply_layouts(tree, tr.get('layout', {}))
+    n_skin, n_skin_txt = skin.apply_skins(tree, tr.get('skin', {}))
     n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {}))
     n_disp = display.apply_display(
         tree, [(e.msgid, e.msgstr) for e in entries
@@ -212,6 +213,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False):
              report.get('relocs', 0), report.get('phdr', 'skipped')))
     print('arsc:    %d strings' % n_vals)
     print('layout:  %d files touched' % n_layout)
+    print('skin:    %d files, %d strings' % (n_skin, n_skin_txt))
     print('smali:   %d const-string replaced in %d files' % (n_smali, n_smali_files))
     print('display: %d entries, %d getters hooked' % (
         len([e for e in entries if e.ctxt == 'display' and e.msgstr]), n_disp))

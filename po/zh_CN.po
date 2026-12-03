@@ -23284,3 +23284,11 @@ msgstr "(未知乐器)"
 msgctxt "display"
 msgid "(Unknown Period)"
 msgstr "(未知时期)"
+
+msgctxt "skin"
+msgid "Next: "
+msgstr "下一首: "
+
+msgctxt "skin"
+msgid "Not Playing"
+msgstr "未播放"
