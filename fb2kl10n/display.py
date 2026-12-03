@@ -400,6 +400,36 @@ DIALOG_HELPER = '''
 '''
 
 
+def apply_arg_hook(tree, class_file, method_name, reg):
+    """Map one String parameter of a method through the exact dictionary.
+
+    Used for `PrefsAdvanced.setTextVal(View, String)` - the right-hand value of
+    a settings row (e.g. the Speex quality currently selected).
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, class_file)
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    marker = 'fb2kl10n arg %s' % method_name
+    if marker in text:
+        return 0
+    m = re.search(r'(\.method [^\n]* %s\([^)\n]*Ljava/lang/String;\)[^\n]*\n\s*\.locals \d+\n)'
+                  % re.escape(method_name), text)
+    if not m:
+        return 0
+    insert = (m.group(1) +
+              '\n    # %s\n'
+              '    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+              'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
+              '    move-result-object %s\n' % (marker, reg, reg))
+    text = text[:m.start(1)] + insert + text[m.end(1):]
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return 1
+
+
 def apply_dialog_hook(tree):
     """Translate the items of the native-driven choice dialog (`Ldg;`).
 

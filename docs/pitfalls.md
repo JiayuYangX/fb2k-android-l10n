@@ -107,6 +107,11 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 | 8 | `PrefsReplayGainData.getRowTitle/getRowSubTitle()` | 整串 + 拼接 | 回放增益扫描器（`扫描`/`清除`） |
 | 9 | `PrefsAdvanced.makeButtonRow()` 的 `setText` 参数 | 拼接 | `图片缓存: 336 files` |
 | 10 | `Ldg;->a()` 里的 `setSingleChoiceItems` 数组 | 整串 | 单选对话框选项（Speex 音质、重采样质量…） |
+| 11 | `PrefsAdvanced.setTextVal()` 的 String 参数 | 整串 | 设置行的"当前值"（`较好音质, 94dB 信噪比…`） |
+
+> **同一条文字可能被渲染三遍**：Speex 的音质选项在「弹出框选项」（钩 10）、
+> 「页面上当前值」（钩 11）和「行标题」（静态字面量）三个地方各走一条路径。
+> 所以遇到"这里翻了那里没翻"，先别怀疑字典，先找**第二条渲染路径**。
 
 #### 插入方式（三种）
 
