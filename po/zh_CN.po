@@ -23160,3 +23160,11 @@ msgstr "1 专辑已有播放增益信息。\n"
 msgctxt "elf"
 msgid "1 single track already has ReplayGain information.\n"
 msgstr "1 音轨已有播放增益信息。\n"
+
+msgctxt "elf"
+msgid " and "
+msgstr "和"
+
+msgctxt "elf"
+msgid " files and "
+msgstr " 文件和 "
