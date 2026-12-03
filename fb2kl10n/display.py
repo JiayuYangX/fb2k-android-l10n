@@ -144,6 +144,49 @@ def build_replace_method(pairs):
     return REPLACE_HELPER % ('\n'.join(body))
 
 
+def apply_button_hook(tree):
+    """Translate list-row buttons/titles built by the obfuscated adapters.
+
+    frida showed these chains:
+        FixedListView.onAttachedToWindow -> c1.getView -> ga.a -> setText("Reset")
+        FixedListView.onAttachedToWindow -> c1.getView -> ha.a -> setText("Edit Radio URL")
+
+    Both adapters live in the default package as `<x>.smali`, keep the label in
+    field `b` and push it straight into a TextView.  Insert a dictionary lookup
+    right after that field load - one rule per adapter file.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
+
+    pattern = re.compile(
+        r'(iget-object (p\d+|v\d+), p0, L[A-Za-z0-9_$]+;->b:Ljava/lang/String;)')
+    hits = 0
+    for name in sorted(os.listdir(smali_root)):
+        if not name.endswith('.smali'):
+            continue                      # default-package (obfuscated) classes only
+        path = os.path.join(smali_root, name)
+        text = open(path, encoding='utf-8', errors='replace').read()
+        if 'fb2kl10n button' in text:
+            continue
+        for m in pattern.finditer(text):
+            reg = m.group(2)
+            after = text[m.end():m.end() + 600]
+            if ('{%s, %s}' % ('p1', reg)) not in after or 'TextView;->setText' not in after:
+                continue
+            insert = (m.group(1) +
+                      '\n\n    # fb2kl10n button\n'
+                      '    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+                      'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                      '    move-result-object %s' % (reg, reg))
+            text = text[:m.start()] + insert + text[m.end():]
+            open(path, 'w', encoding='utf-8', newline='\n').write(text)
+            hits += 1
+            break
+    return hits
+
+
 def apply_replace_hook(tree, pairs):
     if not pairs:
         return 0

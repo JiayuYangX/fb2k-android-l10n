@@ -22796,3 +22796,19 @@ msgstr " 音轨"
 msgctxt "replace"
 msgid " albums"
 msgstr " 专辑"
+
+msgctxt "display"
+msgid "Reset"
+msgstr "重置"
+
+msgctxt "display"
+msgid "OK"
+msgstr "确定"
+
+msgctxt "display"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "display"
+msgid "Done"
+msgstr "完成"
