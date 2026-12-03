@@ -23108,3 +23108,39 @@ msgstr "增益+峰值"
 msgctxt "display"
 msgid "Peak"
 msgstr "峰值"
+
+msgctxt "display"
+msgid "mono"
+msgstr "单声道"
+
+msgctxt "display"
+msgid "stereo"
+msgstr "立体声"
+
+msgctxt "display"
+msgid "surround"
+msgstr "环绕声"
+
+msgctxt "display"
+msgid "linear"
+msgstr "线性"
+
+msgctxt "display"
+msgid "cubic"
+msgstr "三次"
+
+msgctxt "display"
+msgid "none"
+msgstr "无"
+
+msgctxt "display"
+msgid "default"
+msgstr "默认"
+
+msgctxt "display"
+msgid "infinite"
+msgstr "无限"
+
+msgctxt "replace"
+msgid " times"
+msgstr " 次"

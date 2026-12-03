@@ -341,6 +341,50 @@ def apply_settext_hook(tree, class_file, method_name):
     return 1
 
 
+def apply_argdict_hook(tree, class_file):
+    """Map `TextView.setText` arguments in one class through both dictionaries.
+
+    The slider dialog (`Lag;`) paints its value text there: 'none', 'default',
+    '9 times' ... - exact entries plus the substring rules must both apply.
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
+    path = os.path.join(smali_root, class_file)
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    marker = 'fb2kl10n argdict'
+    if marker in text:
+        return 0
+    pattern = re.compile(
+        r'invoke-virtual \{(p\d+|v\d+), (p\d+|v\d+)\}, '
+        r'Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)')
+    hits = [0]
+
+    def repl(m):
+        hits[0] += 1
+        view, arg = m.group(1), m.group(2)
+        return ('invoke-virtual {%s}, Ljava/lang/Object;->toString()Ljava/lang/String;\n\n'
+                '    move-result-object %s\n\n'
+                '    # %s\n'
+                '    invoke-static {%s}, Lcom/foobar2000/foobar2000/BrowseItem;->'
+                'l10ntr(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                '    move-result-object %s\n\n'
+                '    invoke-static {%s}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->'
+                'l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                '    move-result-object %s\n\n'
+                '    %s'
+                % (arg, arg, marker, arg, arg, arg, arg, m.group(0)))
+
+    text = pattern.sub(repl, text)
+    if not hits[0]:
+        return 0
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return hits[0]
+
+
 def apply_subtitle_hook(tree):
     """Route BrowseItem.getSubTitle() through the substring rules.
 
@@ -388,6 +432,8 @@ DIALOG_HELPER = '''
     aget-object v1, p0, v0
     if-eqz v1, :next
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object v1
+    invoke-static {v1}, Lcom/foobar2000/foobar2000/PrefsLibraryNSI;->l10nsub(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
     invoke-static {v1}, Lcom/foobar2000/foobar2000/BrowseItem;->l10ntr(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
