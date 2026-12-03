@@ -23168,3 +23168,27 @@ msgstr "和"
 msgctxt "elf"
 msgid " files and "
 msgstr " 文件和 "
+
+msgctxt "elf"
+msgid " albums already have ReplayGain information.\n"
+msgstr " 专辑已有播放增益信息。\n"
+
+msgctxt "elf"
+msgid " single tracks already have ReplayGain information.\n"
+msgstr " 音轨已有播放增益信息。\n"
+
+msgctxt "elf"
+msgid "1 album needs scanning.\n"
+msgstr "1 专辑需要扫描。\n"
+
+msgctxt "elf"
+msgid "1 single track needs scanning.\n"
+msgstr "1 音轨需要扫描。\n"
+
+msgctxt "elf"
+msgid " need scanning.\n"
+msgstr " 待扫描。\n"
+
+msgctxt "elf"
+msgid " already have ReplayGain information.\n"
+msgstr " 已有播放增益信息。\n"
