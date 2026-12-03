@@ -7563,7 +7563,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "ReplayGain: items to rescan"
-msgstr ""
+msgstr "播放增益: 重扫列表"
 
 #: elf:0x1f5730
 #. refs=1
@@ -17571,7 +17571,7 @@ msgstr "隐藏"
 #. refs=1
 msgctxt "elf"
 msgid "Albums"
-msgstr ""
+msgstr "专辑"
 
 #: elf:0x216d0b
 #. refs=1
@@ -23320,3 +23320,7 @@ msgstr "图标地址:\n"
 msgctxt "elf"
 msgid " dithered"
 msgstr " 抖动"
+
+msgctxt "elf"
+msgid " tracks"
+msgstr " 音轨"
