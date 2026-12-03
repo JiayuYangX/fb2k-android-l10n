@@ -80,30 +80,75 @@ foobar2000 安卓版**没有** `values-zh-rCN/strings.xml`，文案分散在五�
 ### 1.6 `display`：只在"显示前"替换
 
 有些文本是运行时算出来的（浏览树的条目名就是），任何字面量替换都碰不到它们。
-但它们**最终都要经过 Java 的 getter 才显示**，所以可以在那一层做替换：
+但它们**最终都要经过 Java 才显示**，所以可以在那一层做替换。
+
+先把字符串分成三种形态，每种对应一个钩子函数：
+
+| 形态 | 特征 | 钩子 | 例子 |
+|---|---|---|---|
+| **整串** | 原生返回一个完整的英文串 | `l10ntr()` 整串查表 | `Volume`、`Edit Radio URL`、`RESET` |
+| **拼接** | 数值/前后缀由原生拼上去，常见"半中半英" | `l10nsub()` 子串替换 | `图片缓存: 336 files`、`0 tracks`、`Status: idle` |
+| **数组** | 一次性返回一组标签 | `l10narr()` 逐个映射 | 页面头部按钮 |
+
+> **识别技巧**：一行里已经有中文、剩下英文没翻 → 一定是拼接的。
+> 字面量替换只能整句生效，不可能"翻一半"。
+
+#### 目前的九处挂载点
+
+| # | 挂载点 | 形态 | 覆盖 |
+|---|---|---|---|
+| 1 | `BrowseItem.getTitle()` | 整串 | 浏览树、工具页各行（`Volume`、`White`/`Black`） |
+| 2 | `BrowseItem.getSubTitle()` | 拼接 | `0 tracks` → `0 音轨` |
+| 3 | `PrefsLibraryNSI.getStatusText()` | 拼接 | 媒体库状态栏（`状态: 空闲`、`240 音轨, 78 专辑`） |
+| 4 | `BrowseNSI.headerButtonNames()` 调用点 | 数组 | 页面头部按钮 |
+| 5 | 默认包适配器 `ga.a` | 整串 | `RESET` |
+| 6 | 默认包适配器 `ha.a` | 整串 | `Edit Radio URL` 等页面标题 |
+| 7 | `Fb2kViewPager.onCreateContextMenu()` | 整串 | 长按快捷菜单 |
+| 8 | `PrefsReplayGainData.getRowTitle/getRowSubTitle()` | 整串 + 拼接 | 回放增益扫描器（`扫描`/`清除`） |
+| 9 | `PrefsAdvanced.makeButtonRow()` 的 `setText` 参数 | 拼接 | `图片缓存: 336 files` |
+
+#### 插入方式（三种）
+
+**A. getter 返回值**（1、2、3、8）
 
 ```smali
-.method public getTitle()Ljava/lang/String;
-    iget-wide v0, p0, ...->mNativeObj:J
-    invoke-direct {p0, v0, v1}, ...->getTitleN(J)Ljava/lang/String;
-    move-result-object p0
-    invoke-static {p0}, ...->l10ntr(Ljava/lang/String;)Ljava/lang/String;   ← 插入
-    move-result-object p0
-    return-object p0
-.end method
+invoke-direct {p0, v0, v1}, ...->getTitleN(J)Ljava/lang/String;
+move-result-object p0
+invoke-static {p0}, ...->l10ntr(Ljava/lang/String;)Ljava/lang/String;   ← 插入
+move-result-object p0
+return-object p0
 ```
 
-`l10ntr()` 由构建脚本生成（一串 `equals` → 返回译文），内容来自 PO 里
-`msgctxt "display"` 的条目。原生代码里的英文标识符**一个字都没动**，所以：
+**B. 调用点返回值**（4、5、6、7、8）——钩 `invoke` 之后的 `move-result-object`：
 
-- 字段名、皮肤 id、命令名照常参与比较和查表；
+```smali
+invoke-direct {p0}, ...->headerButtonNames()[Ljava/lang/String;
+move-result-object v0
+invoke-static {v0}, ...->l10narr(...)     ← 插入
+move-result-object v0
+```
+
+**C. `setText` 的参数**（9）——直接改传进去的寄存器：
+
+```smali
+invoke-static {v2}, ...->l10nsub(...)     ← 插入
+move-result-object v2
+invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(...)
+```
+
+`l10ntr/l10nsub/l10narr` 都由构建脚本生成，内容来自 PO 的
+`msgctxt "display"`（整串）和 `msgctxt "replace"`（拼接）两类条目。
+原生代码里的英文标识符**一个字都没动**，所以：
+
+- 字段名、皮肤 id、命令名、菜单 id 照常参与比较和查表；
 - 只有渲染出来的字符串变了。
-
-目前挂在 `BrowseItem.getTitle()` 上，解决的就是浏览树那一屏（含 Advanced Search 的 12 项）。
 
 > **写 smali 的坑**：这版 apktool 只认 `.end method`（中间有空格），
 > 写成 `.endmethod` 会报 `Error for input '.endmethod': Invalid directive`，
 > 而且报错行号指向方法末尾，很容易误判成语法/标签/编码问题。
+
+> **定位方法**：静态分析查不到"文本从哪来"时，用 Frida 钩 `TextView.setText`
+> 打印调用栈，一次就能看到确切的类和方法。见 [`frida.md`](frida.md)。
 
 ---
 
@@ -278,6 +323,64 @@ tunefusion_pairing_status.xml  Pairing with / status
 
 如果按全大写去搜，经常搜不到——这也是"找不到字面量"的常见原因。
 
+### 坑 16：给 native 方法改名 = 启动就崩
+
+想 hook 一个 `native` 方法时，很自然会把原方法改名、再写个同名 Java 包装：
+
+```smali
+.method private native headerButtonNamesN()[Ljava/lang/String;   ← 改名
+.method private headerButtonNames()[Ljava/lang/String;           ← 包装
+```
+
+**结果：App 一打开就崩。**
+
+原因：**JNI 是按方法名绑定的**。`.so` 里导出的符号是
+
+```
+Java_com_foobar2000_foobar2000_BrowseNSI_headerButtonNames
+```
+
+方法改名后，这个名字对不上任何导出符号 → `UnsatisfiedLinkError`。
+
+**正确做法**：保持 `native` 方法名不动，只改**调用点**：
+
+```smali
+invoke-direct {p0}, ...->headerButtonNames()[Ljava/lang/String;   ← 原名
+move-result-object v0
+invoke-static {v0}, ...->l10narr(...)                            ← 插入
+move-result-object v0
+```
+
+> 这条比坑 9（`.endmethod`）危险得多：那个是编译失败，这个是**运行时崩**，
+> 而且只有真机跑起来才暴露。
+
+### 坑 17：钩错 `move-result-object` 也会崩
+
+给 getter 挂钩子时，如果用"找第一个 `move-result-object`"的正则，会踩这个：
+
+```smali
+invoke-direct {p0}, ...->getStatusLines()[Ljava/lang/String;
+move-result-object p0        ← 第一个：这是 String[]！
+...
+invoke-virtual {p1, p2}, ...->join(...)
+move-result-object p0        ← 第二个：这才是要处理的 String
+return-object p0
+```
+
+把 `String[]` 传给只接受 `String` 的方法 → 校验失败 → 崩溃。
+
+**正确做法**：先找 `return-object`，再往回找**同一寄存器**最近的
+`move-result-object`：
+
+```python
+returns = list(re.finditer(r'return-object (p\d+|v\d+)', body))
+ret = returns[-1]
+pat = r'\n\s*move-result-object (%s)\b' % ret.group(1)
+m = [x for x in re.finditer(pat, body) if x.start() < ret.start()][-1]
+```
+
+（实现见 `fb2kl10n/display.py` 的 `_return_value_match`。）
+
 ---
 
 ## 三、四类"翻不了"的东西
@@ -303,12 +406,16 @@ D 类再细分三种成因：
 
 按"卡住的原因"分组，便于以后逐个攻。
 
-### 4.1 标识符大写化（D-2）
+### 4.1 标识符大写化（D-2）——已用 `display` 层解决
 
 | 界面 | 显示 | 实际来源 | 为什么不动 |
 |---|---|---|---|
 | 工具 → 播放控制 | `Volume` | 播放控制类型名（`volume`） | 是 id，翻了对不上控件 |
 | 选择皮肤 | `White` / `Black` | 皮肤 id（`white`/`black`，见 `Utility.smali`） | 翻了破坏皮肤加载 |
+
+**结论**：这两类是**标识符**，原生侧必须保持英文；界面上的中文由
+`BrowseItem.getTitle()` 的字典给出（`Volume`→`音量`、`White`→`白色`、`Black`→`黑色`），
+功能完全正常。下面是当初排除法留下的记录，保留备查。
 
 `Volume` 的排查范围（已全部排除）：`.so`（5 份副本，引用 + 原地覆盖都试过）、
 smali（不区分大小写搜 `volume`，只命中 androidx 的 `ParcelableVolumeInfo`）、
@@ -324,32 +431,41 @@ smali（不区分大小写搜 `volume`，只命中 androidx 的 `ParcelableVolum
 - 皮肤名：把 `skindef.txt` 的 `name: White Skin` 改成 `CESHI PIFU`，选择页仍显示 `White`
   → **不是从 skindef 读的**。
 
-### 4.2 内联立即数（C）
+### 4.2 内联立即数（C）——已绕开
 
-| 界面 | 显示 | 卡点 |
+| 界面 | 显示 | 曾经的卡点 |
 |---|---|---|
-| 媒体库 → 状态 | `状态: idle` | `idle` 是立即数；`Status: idle` 前 8 字节可替换，后 4 字节 `idle` 写死 |
+| 媒体库 → 状态 | `Status: idle` | `idle` 是立即数；前 8 字节可替换，后 4 字节 `idle` 写死 |
 | 媒体库 → 状态 | `Status: indexing...` | 前 16 字节可替换，尾部 `g...` 写死；长度 19 写死 |
 
-`Status: idle` 之所以能显示成 `状态: idle`，是因为把译文正好做成 **8 字节**（`状态: `），
-和前 8 字节的拷贝长度对齐。
+**现在的做法**：不再碰机器码，改成在 `PrefsLibraryNSI.getStatusText()` 上做子串替换：
 
-### 4.3 零引用 + 长度不够（B）
+```
+Status:  → 状态:
+idle     → 空闲
+indexing → 索引中
+```
 
-| 界面 | 原文 | 字节 | 译文 | 结论 |
-|---|---|---|---|---|
-| 回放增益扫描 | `Scan` | 4 | `扫描`(6) | ❌ 塞不下 |
-| 回放增益扫描 | `Clear` | 5 | `清除`(6) | ❌ 塞不下 |
-| 回放增益扫描 | `Save to tags` | 12 | `保存标签`(12) | ✅ 靠缩写做到等长 |
-| 回放增益扫描 | `Reload from tags` | 16 | `从标签重载`(15) | ✅ |
+一次性解决全部状态形态（`idle` / `indexing` / 未来新增的），也不需要动长度立即数。
 
-同页的**说明文字**都已经翻好（`扫描音乐库，补全缺失的播放增益信息。` 等），
-因为它们够长、缩一缩就能塞下句号。
+### 4.3 零引用 + 长度不够（B）——已绕开
+
+| 界面 | 原文 | 字节 | 译文 | 原地覆盖 | 现在 |
+|---|---|---|---|---|---|
+| 回放增益扫描 | `Scan` | 4 | `扫描`(6) | ❌ 塞不下 | ✅ `getRowTitle` 钩子 |
+| 回放增益扫描 | `Clear` | 5 | `清除`(6) | ❌ 塞不下 | ✅ 同上 |
+| 回放增益扫描 | `Save to tags` | 12 | `保存标签`(12) | ✅ | ✅ |
+| 回放增益扫描 | `Reload from tags` | 16 | `从标签重载`(15) | ✅ | ✅ |
+| 更多设置 → 图片缓存 | `None` | 4 | `无`(3) | ✅ | ✅（**这种就该用原地覆盖**） |
+
+> 判断标准：**能塞下就走原地覆盖（零成本），塞不下就上钩子**。
+> `None` 是塞得下的典型，直接改字节即可，不必引入运行时逻辑。
 
 还差的：
 
-- `1 album already has ReplayGain information.` / `4 albums need scanning.`
-  （**复数模板**，`%d album(s) …` 之类，还没定位）
+- `78 albums need scanning.`（回放增益页顶部的汇总句）
+  规则已加（` albums need scanning.` → ` 专辑需要扫描。`），但还没找到它走哪个方法；
+  用 Frida 钩 `setText` 匹配 `need scanning` 即可定位。
 
 ### 4.4 运行时拼接（D-3）——已用 `display` 层解决
 
@@ -409,8 +525,23 @@ switch**，每个分支把该条目的图标名装进 `x1` 然后跳到公共块
 
 | 界面 | 文本 | 查过的位置 | 现状 |
 |---|---|---|---|
-| DSP 页右上角 | `RESET` | `.so`（只有 `SMB2_STATUS_CONNECTION_RESET` 这类误报）/ `.data` / `.data.rel.ro` / smali / 布局 / values / 皮肤布局 txt | ❌ 仍未定位 |
 | 添加网络位置 | `Unauthorized (401)` | `.so` | ❌ 服务器返回的 HTTP 状态文本，不是字面量 |
+
+**`RESET` 已解决**（曾经查遍 `.so`/`.data`/smali/布局/values/皮肤都没找到）：
+它来自原生数组 `BrowseNSI.headerButtonNames()`，**根本不在字符串表里**。
+用 Frida 钩 `setText` 拿到调用栈：
+
+```
+TextView.setText
+  at ga.a(...)                        ← 按钮适配器
+  at c1.getView(...)
+  at FixedListView.onAttachedToWindow(...)
+```
+
+`ga.a` 从字段 `Lga;->b:Ljava/lang/String` 取标签直接 `setText`，
+所以在取字段之后插一层字典就能翻（见 1.6 的挂载点 5、6）。
+顺带发现**实际字符串是 `Reset`（title-case）**，界面上的 `RESET` 是按钮
+`textAllCaps` 渲染的——只往字典里加 `RESET` 是没用的。
 
 **已经解决的**（记录一下当时的误判）：
 
@@ -452,7 +583,19 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
              └─ 都没有 → 字段名 / 标识符 / 拼接（见第三节 D 类）
                         不过别急着写"无解"：如果它最终要经过某个 Java getter
                         才显示，可以挂到 `display` 层（见 1.6）在显示前替换
+
+2. 还是找不到？——上运行时（见 frida.md）
+   ├─ 钩 TextView.setText，按关键词（"Reset" / " files"）过滤
+   ├─ 拿到调用栈 → 第一层非 android.* 的帧就是设置文字的代码
+   ├─ 整串 → l10ntr；带数字/半中半英 → l10nsub；数组 → l10narr
+   └─ 改**调用点**，永远不要给 native 方法改名（坑 16）
 ```
+
+> 三个高频误判，先自查：
+> 1. **大小写**：界面 `RESET`，源码是 `Reset`（`textAllCaps`，坑 15）；
+> 2. **半中半英**：说明是拼接串，整串查表永远匹配不到；
+> 3. **"翻译没生效" vs "规则没挂上"**：`replace` 规则加了但没挂载点，等于没加——
+>    每次加规则都要能说出它经由哪个钩子生效。
 
 ### 覆盖率报告：一次列出所有"漏掉的界面文本"
 
