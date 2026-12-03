@@ -94,12 +94,12 @@ jobs:
 
       - name: checksums
         run: |
-          cd build && sha256sum *.apk | tee ../checksums.txt
+          cd build && sha256sum *-zh_CN-r*.apk | tee ../checksums.txt
 
       - uses: actions/upload-artifact@v4
         with:
           name: apk-${{ inputs.version }}-r${{ inputs.release }}
-          path: build/*.apk
+          path: build/*-zh_CN-r*.apk
 
       - name: create draft release
         if: inputs.publish
@@ -116,6 +116,6 @@ jobs:
             echo
             echo "安装前需卸载官方版本（签名不同）；卸载前先在官方版本中导出配置。"
           } > notes.md
-          gh release create "$TAG" build/*.apk --draft \
+          gh release create "$TAG" build/*-zh_CN-r*.apk --draft \
             --title "${{ inputs.version }}-r${{ inputs.release }}" \
             --notes-file notes.md
