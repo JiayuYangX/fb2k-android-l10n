@@ -394,6 +394,27 @@ tunefusion_pairing_status.xml  Pairing with / status
 
 如果按全大写去搜，经常搜不到——这也是"找不到字面量"的常见原因。
 
+**分组标题也一样**（列表里的灰色小标题）：
+
+| 界面显示 | 源码里的字面量 | 在哪 |
+|---|---|---|
+| `BOOKMARKS` | `Bookmarks` | `elf`（`.so`） |
+| `LOCAL NETWORK` | `Local network` | `elf` |
+| `MEDIA FOLDERS` | `MEDIA FOLDERS` | `smali`（这个真是全大写） |
+
+`BOOKMARKS` 这条特别容易绕远：我先按全大写搜 `.so` 和 smali 都没有，就以为是运行时生成、
+往 `display` 字典里加条目——当然不生效。真正的线索是**隔壁那条已经翻好的**
+`Local network`：它在 `elf` 层，说明同一页的分组标题都来自 `.so` 的 title-case 字面量，
+于是搜 `Bookmarks` 立刻命中（译文还空着）。
+
+**排查顺序**（省时间的那个）：
+
+```
+1. 界面上看到全大写 → 先按 title-case 搜（Bookmarks / Reset / Start）
+2. 还是没有 → 看同一页**已经翻好的**相邻条目挂在哪个层，照着搜
+3. 全都没有 → 才是运行时（display）
+```
+
 ### 坑 16：给 native 方法改名 = 启动就崩
 
 想 hook 一个 `native` 方法时，很自然会把原方法改名、再写个同名 Java 包装：

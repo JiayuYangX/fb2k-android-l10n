@@ -8607,7 +8607,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Location already bookmarked."
-msgstr ""
+msgstr "该位置已收藏。"
 
 #: elf:0x1f8e84
 #. refs=1
@@ -12591,7 +12591,7 @@ msgstr "需要用户名和密码"
 #. refs=2
 msgctxt "elf"
 msgid "Add to bookmarks"
-msgstr ""
+msgstr "添加到书签"
 
 #: elf:0x206356
 #. refs=1
@@ -18717,7 +18717,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Bookmarks"
-msgstr ""
+msgstr "书签"
 
 #: elf:0x262646
 #. refs=2
