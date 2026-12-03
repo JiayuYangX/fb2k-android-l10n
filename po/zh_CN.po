@@ -23224,3 +23224,63 @@ msgstr " [随机播放音轨]"
 msgctxt "display"
 msgid " [Shuffle Albums]"
 msgstr " [随机播放专辑]"
+
+msgctxt "display"
+msgid "Yes"
+msgstr "是"
+
+msgctxt "display"
+msgid "No"
+msgstr "否"
+
+msgctxt "display"
+msgid "(No Album Artist)"
+msgstr "(无专辑艺术家)"
+
+msgctxt "display"
+msgid "(Unknown Album)"
+msgstr "(未知专辑)"
+
+msgctxt "display"
+msgid "(Unknown Artist)"
+msgstr "(未知艺术家)"
+
+msgctxt "display"
+msgid "(Unknown Composer)"
+msgstr "(未知作曲)"
+
+msgctxt "display"
+msgid "(Unknown Genre)"
+msgstr "(未知流派)"
+
+msgctxt "display"
+msgid "(Unknown Style)"
+msgstr "(未知风格)"
+
+msgctxt "display"
+msgid "(Bit Depth Not Set)"
+msgstr "(位深未设置)"
+
+msgctxt "display"
+msgid "(Unknown Constructor)"
+msgstr "(未知制作者)"
+
+msgctxt "display"
+msgid "(Unknown Chorus)"
+msgstr "(未知合唱)"
+
+msgctxt "display"
+msgid "(Unknown Orchestra)"
+msgstr "(未知乐团)"
+
+msgctxt "display"
+msgid "(Unknown Soloists)"
+msgstr "(未知独奏)"
+
+msgctxt "display"
+msgid "(Unknown Instrument)"
+msgstr "(未知乐器)"
+
+msgctxt "display"
+msgid "(Unknown Period)"
+msgstr "(未知时期)"
