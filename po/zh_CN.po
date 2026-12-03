@@ -23092,3 +23092,19 @@ msgstr "重命名列表:\n"
 msgctxt "elf"
 msgid "\nto:"
 msgstr "\n改为:"
+
+msgctxt "display"
+msgid "Track"
+msgstr "音轨"
+
+msgctxt "display"
+msgid "Gain"
+msgstr "增益"
+
+msgctxt "display"
+msgid "Gain+Peak"
+msgstr "增益+峰值"
+
+msgctxt "display"
+msgid "Peak"
+msgstr "峰值"
