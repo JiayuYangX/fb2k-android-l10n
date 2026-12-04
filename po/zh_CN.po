@@ -8103,7 +8103,7 @@ msgstr "媒体服务器: 发现 SMB"
 #. refs=1
 msgctxt "elf"
 msgid "Cache images"
-msgstr "缓存图片"
+msgstr "缓存图像"
 
 #: elf:0x1f7598
 #. refs=1
@@ -9699,7 +9699,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Image cache"
-msgstr "图片缓存"
+msgstr "图像缓存"
 
 #: elf:0x1fcd09
 #. refs=1
@@ -15825,7 +15825,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Image cache: "
-msgstr ""
+msgstr "图像缓存: "
 
 #: elf:0x21130d
 #. refs=1
@@ -21727,7 +21727,7 @@ msgstr "重置"
 #: smali:f
 msgctxt "smali"
 msgid "Image size: "
-msgstr "图片尺寸: "
+msgstr "图像尺寸: "
 
 #: smali:f
 msgctxt "smali"
@@ -23379,4 +23379,4 @@ msgstr " [专辑]"
 
 msgctxt "replace"
 msgid "Image cache: "
-msgstr "图片缓存: "
+msgstr "图像缓存: "

@@ -22,3 +22,4 @@ Buffer length	缓冲区长度
 Output device	输出设备	
 Console	控制台	用户偏好。注意：实测这一行会被截成「控制_」，见 README 已知问题
 foobar2000 mobile	foobar2000 移动版	产品名统一译法
+Image	图像	指图片/封面这类位图，不用「图片」
