@@ -106,14 +106,21 @@ def apply_layouts(tree, translations):
     if not translations:
         return 0
     n = 0
-    layout_dir = os.path.join(tree, 'res', 'layout')
-    if not os.path.isdir(layout_dir):
+    res_dir = os.path.join(tree, 'res')
+    if not os.path.isdir(res_dir):
         return 0
+    # 除 res/layout 外，还有 layout-land / layout-large / layout-large-land /
+    # layout-television / layout-watch 等限定符目录，横屏向导就放在 layout-land。
+    dirs = [os.path.join(res_dir, d) for d in os.listdir(res_dir)
+            if d.startswith('layout') and os.path.isdir(os.path.join(res_dir, d))]
     attrs = ('text', 'hint', 'title', 'summary', 'contentDescription')
-    for name in os.listdir(layout_dir):
-        if not name.endswith('.xml'):
-            continue
-        path = os.path.join(layout_dir, name)
+    paths = []
+    for d in dirs:
+        for name in os.listdir(d):
+            if name.endswith('.xml'):
+                paths.append(os.path.join(d, name))
+    for path in paths:
+        name = os.path.basename(path)
         txt = open(path, encoding='utf-8').read()
         out = txt
         for en, zh in translations.items():

@@ -21202,7 +21202,7 @@ msgstr "之后可以在设置中更改。"
 #: layout:first_run_music.xml
 msgctxt "layout"
 msgid "foobar2000 mobile setup"
-msgstr "foobar2000 移动版设置"
+msgstr "foobar2000 mobile 设置"
 
 #: layout:first_run_transfer.xml
 msgctxt "layout"
@@ -23388,3 +23388,15 @@ msgstr "当前播完后停止\n开启"
 msgctxt "elf"
 msgid "Stop after current\nOFF"
 msgstr "当前播完后停止\n关闭"
+
+msgctxt "layout"
+msgid "Next >>"
+msgstr "下一步 >>"
+
+msgctxt "layout"
+msgid "&lt;&lt; Back"
+msgstr "<< 返回"
+
+msgctxt "layout"
+msgid "Transfer music"
+msgstr "传输音乐"
