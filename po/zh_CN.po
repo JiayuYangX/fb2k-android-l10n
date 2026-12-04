@@ -4347,7 +4347,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Playback Controls"
-msgstr "播放控制"
+msgstr "播放控件"
 
 #: elf:0x1eb92c
 #. refs=1
@@ -7449,7 +7449,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Switch to dimmed screen"
-msgstr "切换到暗屏模式"
+msgstr "切换到暗屏界面"
 
 #: elf:0x1f5375
 #. refs=2
@@ -8049,7 +8049,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show playback controls"
-msgstr "显示播放控制"
+msgstr "显示播放控件"
 
 #: elf:0x1f7404
 #. refs=1
@@ -13719,7 +13719,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show dimmed screen with system time instead of playback controls"
-msgstr "显示暗屏模式，用系统时间替代播放控制"
+msgstr "显示暗屏界面，用系统时间替代播放控件"
 
 #: elf:0x209d8e
 #. refs=1
@@ -17025,7 +17025,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Shows playback controls."
-msgstr "显示播放控制。"
+msgstr "显示播放控件。"
 
 #: elf:0x2150c0
 #. refs=2
@@ -21752,7 +21752,7 @@ msgstr "继续"
 #: smali:Fb2kViewPager
 msgctxt "smali"
 msgid "Show playback controls"
-msgstr "显示播放控制"
+msgstr "显示播放控件"
 
 #: smali:FileSystem
 msgctxt "smali"
