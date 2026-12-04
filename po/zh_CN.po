@@ -7449,7 +7449,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Switch to dimmed screen"
-msgstr "切换到暗色屏幕"
+msgstr "切换到暗屏模式"
 
 #: elf:0x1f5375
 #. refs=2
@@ -13719,7 +13719,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Show dimmed screen with system time instead of playback controls"
-msgstr "显示暗色屏幕并用系统时间替代播放控制"
+msgstr "显示暗屏模式，用系统时间替代播放控制"
 
 #: elf:0x209d8e
 #. refs=1
