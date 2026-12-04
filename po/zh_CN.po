@@ -15321,7 +15321,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "All matches for: "
-msgstr ""
+msgstr "所有匹配: "
 
 #: elf:0x20f4eb
 #. refs=1
@@ -15783,7 +15783,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Top matches for: "
-msgstr ""
+msgstr "最佳匹配: "
 
 #: elf:0x21124b
 #. refs=1
@@ -23139,11 +23139,11 @@ msgstr " 已有播放增益信息。\n"
 
 msgctxt "display"
 msgid "[All Tracks]"
-msgstr "[全部音轨]"
+msgstr "[所有音轨]"
 
 msgctxt "display"
 msgid "[All Albums]"
-msgstr "[全部专辑]"
+msgstr "[所有专辑]"
 
 msgctxt "display"
 msgid "[Shuffle Tracks]"
@@ -23155,11 +23155,11 @@ msgstr "[随机播放专辑]"
 
 msgctxt "display"
 msgid " [All Tracks]"
-msgstr " [全部音轨]"
+msgstr " [所有音轨]"
 
 msgctxt "display"
 msgid " [All Albums]"
-msgstr " [全部专辑]"
+msgstr " [所有专辑]"
 
 msgctxt "display"
 msgid " [Shuffle Tracks]"
