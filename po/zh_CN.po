@@ -17025,7 +17025,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Shows playback controls."
-msgstr ""
+msgstr "显示播放控制。"
 
 #: elf:0x2150c0
 #. refs=2

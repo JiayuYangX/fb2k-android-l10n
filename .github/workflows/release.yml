@@ -155,7 +155,9 @@ jobs:
           # 发布草稿会创建 tag，从而再触发一次 push；同名 Release 已存在时直接跳过，
           # 避免出现第二个草稿
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "release $TAG 已存在，跳过创建"
+            # 同一个 tag 重新构建时，把新产物覆盖到已有 Release，避免"构建成功但资产还是旧的"
+            echo "release $TAG 已存在，更新其中的资产"
+            gh release upload "$TAG" build/*-zh_CN-r*.apk --clobber
             exit 0
           fi
           {
