@@ -21202,7 +21202,7 @@ msgstr "之后可以在设置中更改。"
 #: layout:first_run_music.xml
 msgctxt "layout"
 msgid "foobar2000 mobile setup"
-msgstr "foobar2000 mobile 设置"
+msgstr "foobar2000 移动版设置"
 
 #: layout:first_run_transfer.xml
 msgctxt "layout"
