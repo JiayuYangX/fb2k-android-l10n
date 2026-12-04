@@ -681,7 +681,7 @@ def apply_playback_menu_hook(tree):
     if not os.path.exists(path):
         return 0
     text = open(path, encoding='utf-8').read()
-    if 'fb2kl10n cover label' in text:
+    if 'fb2kl10n cover menu' in text:
         return 0
     m = re.search(r'\.method public static setupAA\([^\n]*\n(.*?)\n\.end method',
                   text, re.S)
