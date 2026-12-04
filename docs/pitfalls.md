@@ -652,6 +652,50 @@ D 类再细分三种成因：
 2. **标识符大写化**：`volume` → `Volume`、`white` → `White`。值是 id，翻了会破坏功能；
 3. **运行时拼接**：`Album Artist / Album` = `capitalize(album artist) + " / " + capitalize(album)`。
 
+### 问题 25：搜索页分类标题里的字段名
+
+搜索页的分组标题形如：
+
+```
+最佳匹配: ALBUM
+所有匹配: TITLE
+```
+
+前缀 `Top matches for: ` / `All matches for: ` 是 `.so` 里的字面量，可以直接翻（现译
+`最佳匹配: ` / `所有匹配: `）。**后面的字段名改不动**，保留了英文。
+
+搜索支持的字段（实测，共九项）：
+
+```
+title  artist  album  album artist  composer  conductor  soloists  orchestra  chorus
+```
+
+排查过程与本项目其它 D 类问题不同的地方在于：两条最直觉的路都不通。
+
+| 尝试 | 做法 | 结果 |
+|---|---|---|
+| 翻全大写字面量 | `.so` 里有 `ALBUM`、`TITLE`、`ARTIST`、`ALBUM ARTIST`、`COMPOSER`，逐个改成中文 | 界面无变化 |
+| 翻首字母大写字面量 | `Album`、`Title`、`Artist`、`Album Artist`、`Composer`、`Conductor`、`Chorus` | 界面无变化，且这些串在属性页等处另有用途，已撤回 |
+| Frida 钩 `TextView.setText` | 见 [frida.md](frida.md) | 零命中，说明是原生绘制 |
+| 反汇编 `Top matches for: ` 的引用点 | 前缀由 16 字节 `ldr q0` 内联拷贝 + 一个空格拼成，长度固定写成 17；字段名来自另一处计算 | 确认字段名不是字面量 |
+
+反汇编片段（前缀部分）：
+
+```asm
+adrp x9, #0x211000
+add  x9, x9, #0x239        ; x9 = "Top matches for: "
+ldr  q0, [x9]              ; 拷 16 字节
+strh w9, [x8, #0x10]       ; 末尾补空格与 NUL
+mov  w9, #0x11             ; 长度 17
+str  q0, [x8]
+```
+
+结论：字段名由原生代码按**字段 ID** 生成，二进制里没有对应字面量，也没有经过 Java 文本接口。
+要翻只能定位原生的「字段 ID → 名称」映射表，属于 Ghidra 级工作，暂不处理。
+
+`Soloists` 与 `Orchestra` 连字面量都不存在（只有 `(Unknown Soloists)` 这类占位串），
+进一步说明名称来自原生内部表。
+
 ---
 
 ## 四、未解决的问题清单
@@ -853,6 +897,7 @@ DSP 的 `RESET`：均衡器那个能翻，是因为它走 Java 的 `Reset`；其
 | 更多设置里各弹窗的单选框选项 + `OK` | `OK` 有三处来源：布局 `android:text="OK"`（已翻）、smali `const-string "OK"`（已翻）、`android.R.string.ok`（**系统字符串**，跟设备语言走，简中系统上本来就是「确定」）。单选项文字部分还没系统排查 |
 | `Edit radio URL` 标题 | 见问题 10，必须保持英文。注意有两个变体：菜单项 `Edit radio URL`（小写 r）和页面标题 `Edit Radio URL`（大写 R），后者是命令名渲染的 |
 | 控制台日志 | `Monitoring: …`、`Media library: scan beginning` 等是日志格式串，属诊断信息，一般保留英文 |
+| 搜索页分类标题的字段名 | 前缀已翻（`最佳匹配: ` / `所有匹配: `），字段名 `ALBUM` / `TITLE` / … 由原生按字段 ID 生成，两条字面量路线都不通，详见问题 25 |
 
 ---
 
