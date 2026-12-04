@@ -23376,3 +23376,7 @@ msgstr "[专辑]"
 msgctxt "display"
 msgid " [Album]"
 msgstr " [专辑]"
+
+msgctxt "replace"
+msgid "Image cache: "
+msgstr "图片缓存: "
