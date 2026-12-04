@@ -23380,3 +23380,11 @@ msgstr " [专辑]"
 msgctxt "replace"
 msgid "Image cache: "
 msgstr "图像缓存: "
+
+msgctxt "elf"
+msgid "Stop after current\nON"
+msgstr "当前播完后停止\n开启"
+
+msgctxt "elf"
+msgid "Stop after current\nOFF"
+msgstr "当前播完后停止\n关闭"
