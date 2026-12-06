@@ -23415,4 +23415,4 @@ msgstr "浏览"
 
 msgctxt "elf"
 msgid "Bookmarked:\n"
-msgstr ""
+msgstr "已添加: \n"

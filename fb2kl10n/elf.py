@@ -404,16 +404,19 @@ def apply(b, elf, translations, verbose=True):
 
     # ---- 尾部 4 字节被写成立即数的字符串（见 INLINE_TAIL）
     tail_fixed = 0
-    for en, (old_tail, new_tail) in INLINE_TAIL.items():
+    for en, old_tail in INLINE_TAIL.items():
         if en not in todo:
             continue
+        zh = translations[en].encode('utf-8')
+        if len(zh) != 12:
+            print('  !! %r 译文需正好 12 字节（现 %d），跳过尾部补丁'
+                  % (en, len(zh)))
+            continue
+        new_tail = zh[8:12]
         for p_ in pairs:
             if old_text.get(p_['tgt']) == en:
                 if _fix_inline_tail(out, elf, p_['add_addr'], old_tail, new_tail):
                     tail_fixed += 1
-        zh = translations[en].encode('utf-8')
-        if len(zh) > 8:
-            print('  !! %r 译文超过 8 字节，尾部立即数补丁会错位' % en)
 
     # ---- fix hard-coded string lengths at the call sites
     #
@@ -458,8 +461,10 @@ def apply(b, elf, translations, verbose=True):
 #
 # 指针重定向后，前 8 字节是译文，尾部仍是原文字节，拼出来半中半英。
 # 这张表给出 (原文尾部 4 字节, 译文尾部 4 字节)，构建时改写那两条立即数。
+# 值只给原文的尾部 4 字节；新尾部由译文自动取 [8:12]，
+# 因此译文必须正好 12 字节（例如「已添加：」= 3+3+3+3）。
 INLINE_TAIL = {
-    'Bookmarked:\n': (b'ed:\n', b':\n\x00\x00'),
+    'Bookmarked:\n': b'ed:\n',
 }
 
 
