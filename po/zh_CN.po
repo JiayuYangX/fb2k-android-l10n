@@ -117,7 +117,7 @@ msgstr "播放增益扫描器"
 #. refs=1
 msgctxt "elf"
 msgid "Analyzing library content..."
-msgstr ""
+msgstr "正在分析媒体库内容…"
 
 #: elf:0x1de18d
 #. refs=1
@@ -591,7 +591,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Add user server"
-msgstr ""
+msgstr "添加用户服务器"
 
 #: elf:0x1dfd01
 #. refs=1
@@ -1935,7 +1935,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "No audio files here."
-msgstr ""
+msgstr "此处没有音频文件。"
 
 #: elf:0x1e4033
 #. refs=1
@@ -3147,7 +3147,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Please wait..."
-msgstr ""
+msgstr "请稍候…"
 
 #: elf:0x1e7d64
 #. refs=1
@@ -4455,7 +4455,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Cannot play DRM-protected files"
-msgstr ""
+msgstr "无法播放受 DRM 保护的文件"
 
 #: elf:0x1ebbd7
 #. refs=2
@@ -5133,7 +5133,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Broken file, cannot retag"
-msgstr ""
+msgstr "文件损坏，无法修改标签"
 
 #: elf:0x1edd92
 #. refs=3
@@ -6861,7 +6861,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Could not connect to server"
-msgstr ""
+msgstr "无法连接到服务器"
 
 #: elf:0x1f35ee
 #. refs=1
@@ -7509,7 +7509,7 @@ msgstr "该 UPnP 设备不是媒体服务器"
 #. refs=1
 msgctxt "elf"
 msgid "Local Folders"
-msgstr ""
+msgstr "本地文件夹"
 
 #: elf:0x1f55b9
 #. refs=1
@@ -8013,7 +8013,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "No sub-folders"
-msgstr ""
+msgstr "没有子文件夹"
 
 #: elf:0x1f7369
 #. refs=1
@@ -9645,7 +9645,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Access denied"
-msgstr ""
+msgstr "拒绝访问"
 
 #: elf:0x1fcb94
 #. refs=1
@@ -11445,7 +11445,7 @@ msgstr "复制"
 #. refs=1
 msgctxt "elf"
 msgid "Add radio bookmark"
-msgstr ""
+msgstr "添加电台书签"
 
 #: elf:0x2025be
 #. refs=1
@@ -13707,7 +13707,7 @@ msgstr ""
 #. refs=4
 msgctxt "elf"
 msgid "Folders"
-msgstr ""
+msgstr "文件夹"
 
 #: elf:0x209cf5
 #. refs=1
@@ -15813,7 +15813,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Files"
-msgstr ""
+msgstr "文件"
 
 #: elf:0x2112cd
 #. refs=1
@@ -16491,7 +16491,7 @@ msgstr "显示"
 #. refs=1
 msgctxt "elf"
 msgid "Choose folder for TuneFUSION content"
-msgstr ""
+msgstr "为 TuneFUSION 内容选择文件夹"
 
 #: elf:0x213376
 #. refs=1
@@ -17175,7 +17175,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Access denied."
-msgstr ""
+msgstr "拒绝访问。"
 
 #: elf:0x215644
 #. refs=1
@@ -18075,7 +18075,7 @@ msgstr "官网"
 #. refs=1
 msgctxt "elf"
 msgid "Directory not empty"
-msgstr ""
+msgstr "目录非空"
 
 #: elf:0x218b9f
 #. refs=1
@@ -23404,3 +23404,7 @@ msgstr "传输音乐"
 msgctxt "display"
 msgid "Edit URL"
 msgstr "编辑地址"
+
+msgctxt "elf"
+msgid "\n\nPlease wait...."
+msgstr "\n\n请稍候…"
