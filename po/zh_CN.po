@@ -23416,7 +23416,3 @@ msgstr "浏览"
 msgctxt "elf"
 msgid "Bookmarked:\n"
 msgstr "已加入书签:\n"
-
-msgctxt "elf"
-msgid "disc number"
-msgstr "碟片编号"
