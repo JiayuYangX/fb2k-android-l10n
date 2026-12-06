@@ -792,6 +792,42 @@ str  x10, [x8]         ; 缓冲[0..8) = 前 8 字节
 
 ---
 
+## 六、发布流程里的坑
+
+### 发布 1：草稿转正时 tag 可能没绑上
+
+如果 Release 对象是在**没有 tag 的状态下创建**的（比如先建草稿、后来才补 tag，中间还删过重建），
+转正时 GitHub 会给它一个 `untagged-…` 身份：
+
+```
+https://github.com/<owner>/<repo>/releases/tag/untagged-044d0cc216ba3cc67b3d
+```
+
+后果很隐蔽：
+
+| 视角 | 现象 |
+|---|---|
+| 仓库所有者（已登录）| Release 正常显示，还能看到下载数 |
+| 未登录 / InPrivate | **这个 Release 根本不出现** |
+
+而且列表顺序也会乱——所有者的视图里它可能压在更新的版本上面。
+
+**判据**：`gh release edit` 的返回链接里出现 `untagged-` 就是它。
+
+**修法**：转回草稿再转正一次，让它重新绑定 tag：
+
+```bash
+gh release edit v2.26.3-r2 --draft=true
+gh release edit v2.26.3-r2 --draft=false
+```
+
+转正后链接会变成正常的 `/releases/tag/v2.26.3-r2`，下载计数保留。
+
+**预防**：先把 tag 推到远端，再触发构建。这样 Release 一出生就带着 tag，不会出现
+untagged 状态。
+
+---
+
 ## 四、未解决的问题清单
 
 按"卡住的原因"分组，便于以后逐个攻。
