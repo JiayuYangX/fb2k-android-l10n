@@ -5217,7 +5217,7 @@ msgstr ""
 #. refs=2
 msgctxt "elf"
 msgid "Browse"
-msgstr "浏览"
+msgstr ""
 
 #: elf:0x1edff0
 #. refs=1
@@ -23408,3 +23408,7 @@ msgstr "编辑地址"
 msgctxt "elf"
 msgid "\n\nPlease wait...."
 msgstr "\n\n请稍候…"
+
+msgctxt "display"
+msgid "Browse"
+msgstr "浏览"

@@ -185,7 +185,10 @@ def stamp_version(tree, release):
 
 
 def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
-          release=None):
+          release=None, skip=None):
+    # skip: 逗号分隔的层名，用于排查问题时逐层关闭
+    # 可选 elf / arsc / layout / skin / smali / display
+    off = set(x.strip() for x in (skip or '').split(',') if x.strip())
     po_path = os.path.join(repo_root, 'po', '%s.po' % lang)
     entries = po.load(po_path)
     if not entries:
@@ -195,18 +198,23 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
     tree = scan.decode(apk, os.path.join(repo_root, 'build', 'apktool'))
     if release:
         stamp_version(tree, release)
-    report = repack_elf(apk, tree, tr.get('elf', {}))
-    n_vals = write_values(tree, lang, [e for e in entries
-                                       if e.ctxt == 'arsc' and e.msgstr])
-    n_layout = apply_layouts(tree, tr.get('layout', {}))
-    n_skin, n_skin_txt = skin.apply_skins(tree, tr.get('skin', {}))
-    n_smali_files, n_smali = apply_smali(tree, tr.get('smali', {}))
-    n_disp = display.apply_display(
+    report = ({} if 'elf' in off
+              else repack_elf(apk, tree, tr.get('elf', {})))
+    n_vals = (0 if 'arsc' in off else
+              write_values(tree, lang, [e for e in entries
+                                        if e.ctxt == 'arsc' and e.msgstr]))
+    n_layout = (0 if 'layout' in off
+                else apply_layouts(tree, tr.get('layout', {})))
+    n_skin, n_skin_txt = ((0, 0) if 'skin' in off
+                          else skin.apply_skins(tree, tr.get('skin', {})))
+    n_smali_files, n_smali = ((0, 0) if 'smali' in off
+                              else apply_smali(tree, tr.get('smali', {})))
+    n_disp = (0 if 'display' in off else display.apply_display(
         tree, [(e.msgid, e.msgstr) for e in entries
-               if e.ctxt == 'display' and e.msgstr])
-    n_sub = display.apply_replace_hook(
+               if e.ctxt == 'display' and e.msgstr]))
+    n_sub = (0 if 'display' in off else display.apply_replace_hook(
         tree, [(e.msgid, e.msgstr) for e in entries
-               if e.ctxt == 'replace' and e.msgstr])
+               if e.ctxt == 'replace' and e.msgstr]))
     n_hdr = display.apply_header_hook(tree) if n_disp else 0
     n_btn = display.apply_button_hook(tree) if n_disp else 0
     n_menu = display.apply_menu_hook(tree) if n_disp else 0

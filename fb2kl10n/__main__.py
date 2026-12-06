@@ -45,6 +45,7 @@ def cmd_build(a):
     for i, apk in enumerate(jobs):
         out = a.out if len(jobs) == 1 else None
         build_mod.build(apk, a.lang, ROOT, out=out, keep_tree=a.keep_tree,
+                    skip=a.skip,
                         release=a.release)
     return 0
 
@@ -179,6 +180,9 @@ def main(argv=None):
     b.add_argument('--lang', default='zh_CN')
     b.add_argument('-o', '--out')
     b.add_argument('--keep-tree', action='store_true')
+    b.add_argument('--skip', default='', metavar='LAYERS',
+                   help='逗号分隔的层名，构建时跳过'
+                        '（elf/arsc/layout/skin/smali/display），用于排查问题')
     b.set_defaults(func=cmd_build)
 
     l = sub.add_parser('lint', help='check the PO, glossary and doc links')

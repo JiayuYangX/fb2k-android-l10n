@@ -411,6 +411,9 @@ def apply(b, elf, translations, verbose=True):
     # length (that is why "Console" -> "控制台" rendered as "控制_").  Rewrite
     # the immediate to the new byte length.
     len_fixed = 0
+    import os
+    if os.environ.get('FB2K_NO_LENFIX'):
+        pairs = []          # 调试用：跳过长度立即数改写
     for p in pairs:
         new_len = len(new_for_va_text[p['tgt']].encode('utf-8'))
         if new_len > 0xffff:
