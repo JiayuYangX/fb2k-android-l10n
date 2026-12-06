@@ -3219,7 +3219,7 @@ msgstr "允许不受信任的 HTTPS 来源"
 #. refs=1
 msgctxt "elf"
 msgid "Show bookmarks inline"
-msgstr "内嵌显示书签"
+msgstr "在主界面显示书签"
 
 #: elf:0x1e7f57
 #. refs=5
@@ -8607,7 +8607,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Location already bookmarked."
-msgstr "该位置已收藏。"
+msgstr "该位置已在书签中。"
 
 #: elf:0x1f8e84
 #. refs=1
@@ -15843,7 +15843,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Extract disc number from album title"
-msgstr "从专辑名提取碟号"
+msgstr "从专辑名提取碟片编号"
 
 #: elf:0x211372
 #. refs=3
@@ -23412,3 +23412,11 @@ msgstr "\n\n请稍候…"
 msgctxt "display"
 msgid "Browse"
 msgstr "浏览"
+
+msgctxt "elf"
+msgid "Bookmarked:\n"
+msgstr "已加入书签:\n"
+
+msgctxt "elf"
+msgid "disc number"
+msgstr "碟片编号"
