@@ -18,6 +18,8 @@ This module is import-only; see patch_cli.py for the command line.
 """
 import struct
 
+import capstone
+
 PAGE = 0x4000          # 16 KiB: Android 15+ requires 16 KiB page alignment
 PT_LOAD = 1
 R_AARCH64_RELATIVE = 1027
@@ -400,6 +402,19 @@ def apply(b, elf, translations, verbose=True):
         out[off + len(zh)] = 0
         inplace.append(en)
 
+    # ---- 尾部 4 字节被写成立即数的字符串（见 INLINE_TAIL）
+    tail_fixed = 0
+    for en, (old_tail, new_tail) in INLINE_TAIL.items():
+        if en not in todo:
+            continue
+        for p_ in pairs:
+            if old_text.get(p_['tgt']) == en:
+                if _fix_inline_tail(out, elf, p_['add_addr'], old_tail, new_tail):
+                    tail_fixed += 1
+        zh = translations[en].encode('utf-8')
+        if len(zh) > 8:
+            print('  !! %r 译文超过 8 字节，尾部立即数补丁会错位' % en)
+
     # ---- fix hard-coded string lengths at the call sites
     #
     # Some call sites pass the literal *and* its byte length as an immediate:
@@ -428,10 +443,67 @@ def apply(b, elf, translations, verbose=True):
                   adrp_adrps=len(per_adrp), adds=patched_adds, relocs=len(relocs),
                   inplace=len(inplace),
                   len_immediates=len_fixed,
+                  inline_tails=tail_fixed,
                   blob=len(blob), seg_off=base_off, seg_va=base_va,
                   phdr=phdr_mode,
                   missing=missing, bad=bad, new_va=new_va)
     return bytes(out), report
+
+
+# 有些字符串的尾部 4 字节不是从指针读的，而是写死在 mov/movk 立即数里：
+#
+#     ldr  x10, [x10]        ; 前 8 字节走指针
+#     mov  w9, #0x6465       ; 'e' 'd'
+#     movk w9, #0xa3a, lsl16 ; ':' '\n'
+#
+# 指针重定向后，前 8 字节是译文，尾部仍是原文字节，拼出来半中半英。
+# 这张表给出 (原文尾部 4 字节, 译文尾部 4 字节)，构建时改写那两条立即数。
+INLINE_TAIL = {
+    'Bookmarked:\n': (b'ed:\n', b':\n\x00\x00'),
+}
+
+
+def _fix_inline_tail(out, elf, add_addr, old_tail, new_tail):
+    """改写 add_addr 之后那对 mov/movk 立即数，返回是否命中。"""
+    md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    start = add_addr
+    off = elf.va2off(start)
+    lo = struct.unpack_from('<H', old_tail[:2])[0]
+    hi = struct.unpack_from('<H', old_tail[2:])[0]
+    new_lo = struct.unpack_from('<H', new_tail[:2])[0]
+    new_hi = struct.unpack_from('<H', new_tail[2:])[0]
+    mov_addr = movk_addr = None
+    for ins in md.disasm(out[off:off + 0x40], start):
+        if ins.mnemonic == 'mov' and mov_addr is None and ins.op_str.startswith('w'):
+            try:
+                imm = int(ins.op_str.split('#')[1], 0)
+            except (IndexError, ValueError):
+                continue
+            if imm == lo:
+                mov_addr = ins.address
+        elif ins.mnemonic == 'movk' and mov_addr and movk_addr is None:
+            try:
+                imm = int(ins.op_str.split('#')[1].split(',')[0], 0)
+            except (IndexError, ValueError):
+                continue
+            if imm == hi:
+                movk_addr = ins.address
+                break
+    if not (mov_addr and movk_addr):
+        return False
+
+    def _write_movz(addr, imm16):
+        o = elf.va2off(addr)
+        word = struct.unpack_from('<I', out, o)[0]
+        hw = (word >> 21) & 3
+        word &= ~(0xFFFF << 5)
+        word |= (imm16 & 0xFFFF) << 5
+        struct.pack_into('<I', out, o, word)
+        return hw
+
+    _write_movz(mov_addr, new_lo)
+    _write_movz(movk_addr, new_hi)
+    return True
 
 
 def apply_bytes(b, translations):
