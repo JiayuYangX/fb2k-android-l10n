@@ -5613,7 +5613,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Empty folder"
-msgstr ""
+msgstr "空文件夹"
 
 #: elf:0x1efabc
 #. refs=1
@@ -7503,7 +7503,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "This UPnP device is not a media server"
-msgstr ""
+msgstr "该 UPnP 设备不是媒体服务器"
 
 #: elf:0x1f555a
 #. refs=1
@@ -12627,7 +12627,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Found UPnP media server"
-msgstr ""
+msgstr "发现 UPnP 媒体服务器"
 
 #: elf:0x206424
 #. refs=1
@@ -21347,7 +21347,7 @@ msgstr "清除"
 #: layout:rename_item.xml
 msgctxt "layout"
 msgid "Rename:"
-msgstr ""
+msgstr "重命名:"
 
 #: layout:rename_item.xml
 msgctxt "layout"
@@ -21362,7 +21362,7 @@ msgstr ""
 #: layout:rename_item.xml
 msgctxt "layout"
 msgid "To:"
-msgstr ""
+msgstr "改为:"
 
 #: layout:rename_item.xml
 msgctxt "layout"
@@ -23400,3 +23400,7 @@ msgstr "<< 返回"
 msgctxt "layout"
 msgid "Transfer music"
 msgstr "传输音乐"
+
+msgctxt "display"
+msgid "Edit URL"
+msgstr "编辑地址"
