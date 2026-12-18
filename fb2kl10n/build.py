@@ -229,7 +229,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
                                    'p2') if n_disp else 0
     n_slider = display.apply_method_text_hook(tree, 'PrefsAdvanced.smali',
                                               'editItemSlider') if n_disp else 0
-    n_slider2 = display.apply_argdict_hook(tree, 'ag.smali') if n_disp else 0
+    n_slider2 = display.apply_argdict_hook(tree) if n_disp else 0
     n_rg = display.apply_rg_hook(
         tree, [e for e in entries if e.ctxt == 'replace' and e.msgstr]) if n_disp else 0
 

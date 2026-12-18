@@ -344,17 +344,55 @@ def apply_settext_hook(tree, class_file, method_name):
     return 1
 
 
-def apply_argdict_hook(tree, class_file):
+def _find_smali_by(tree, needles):
+    """按内容找被混淆的顶层类，返回 (路径, 类描述符) 或 None。
+
+    R8 每次发版都会重命名这些类（2.26.3 的 dg/ag 到了 2.26.4 变成 eg/bg），
+    所以钩子不能写死文件名，只能按被挂钩的方法里的固定特征去找。
+    """
+    package = _app_package(tree)
+    if package is None:
+        return None
+    smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
+    if not os.path.isdir(smali_root):
+        return None
+    for name in sorted(os.listdir(smali_root)):
+        if not name.endswith('.smali'):
+            continue
+        path = os.path.join(smali_root, name)
+        try:
+            text = open(path, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        if all(n in text for n in needles):
+            m = re.search(r'^\.class[^\n]* (L[^;\s]+;)', text, re.M)
+            if m:
+                return path, m.group(1)
+    return None
+
+
+def apply_argdict_hook(tree, class_file=None):
     """Map `TextView.setText` arguments in one class through both dictionaries.
 
-    The slider dialog (`Lag;`) paints its value text there: 'none', 'default',
+    The slider dialog paints its value text there: 'none', 'default',
     '9 times' ... - exact entries plus the substring rules must both apply.
+    The class is obfuscated (ag in 2.26.3, bg in 2.26.4), so when `class_file`
+    is None it is located by the shape of its fields and listener interface.
     """
     package = _app_package(tree)
     if package is None:
         return 0
-    smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
-    path = os.path.join(smali_root, class_file)
+    if class_file is None:
+        found = _find_smali_by(tree, (
+            'implements Landroid/widget/SeekBar$OnSeekBarChangeListener;',
+            '.field public final synthetic b:Landroid/widget/SeekBar;',
+            '.field public final synthetic e:Landroid/widget/TextView;'))
+        if not found:
+            return 0
+        path = found[0]
+    else:
+        smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
+        path = os.path.join(smali_root, class_file)
     if not os.path.exists(path):
         return 0
     text = open(path, encoding='utf-8').read()
@@ -527,7 +565,7 @@ def apply_arg_hook(tree, class_file, method_name, reg):
 
 
 def apply_dialog_hook(tree):
-    """Translate the items of the native-driven choice dialog (`Ldg;`).
+    """Translate the items of the native-driven choice dialog.
 
     The DSP option lists (Speex quality, ...) are handed to
     `AlertDialog.Builder.setSingleChoiceItems`, built inside `dg.a` from an
@@ -537,10 +575,12 @@ def apply_dialog_hook(tree):
     package = _app_package(tree)
     if package is None:
         return 0
-    smali_root = os.path.abspath(os.path.join(package, '..', '..', '..'))
-    path = os.path.join(smali_root, 'dg.smali')
-    if not os.path.exists(path):
+    find_ = _find_smali_by(tree, (
+        'check-cast p1, [Ljava/lang/CharSequence;',
+        'setSingleChoiceItems([Ljava/lang/CharSequence;I'))
+    if not find_:
         return 0
+    path, cls = find_
     text = open(path, encoding='utf-8').read()
     if 'fb2kl10n dialog' in text:
         return 0
@@ -549,9 +589,9 @@ def apply_dialog_hook(tree):
         return 0
     insert = (needle +
               '\n\n    # fb2kl10n dialog\n'
-              '    invoke-static {p1}, Ldg;->l10narrcs([Ljava/lang/CharSequence;)'
+              '    invoke-static {p1}, %s->l10narrcs([Ljava/lang/CharSequence;)'
               '[Ljava/lang/CharSequence;\n\n'
-              '    move-result-object p1')
+              '    move-result-object p1' % cls)
     text = text.replace(needle, insert, 1)
     text += DIALOG_HELPER
     open(path, 'w', encoding='utf-8', newline='\n').write(text)
