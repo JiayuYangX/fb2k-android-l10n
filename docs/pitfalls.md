@@ -823,6 +823,29 @@ slider2: 0 hook      （2.26.3 是 1）
 **教训**：升级上游版本后，先对比两版构建日志里的钩子数量；某个 `0 hook` 往往不是
 不需要，而是找不到目标类了。名字会变，代码形状（调用的方法、字段类型）不变。
 
+### 问题 30：设置行的文字会被“重画”，钩在创建方法上不够
+
+设置页「图像缓存: 406 文件, 143 MB」这一行，初次由 `PrefsAdvanced.makeButtonRow` 创建并
+`setText`——那条调用套了 `l10nsub`，所以显示是「406 文件」。点「清除」之后变成：
+
+```
+图像缓存: 0 files, 0 B
+```
+
+原因：点击回调 `lambda$makeButtonRow$8` 又调了一次 `buttonStatus()`，把新串 `setText` 回同一个
+TextView，而这条路不经过 `makeButtonRow`。前缀「图像缓存: 」是 `.so` 里静态翻好的所以仍是中文；
+`" files"` 只靠显示层的 `replace` 规则，没挂钩子就露出英文。
+
+同类的「动作后刷新」方法还有 `buttonAction`、`toggleItem`、`makeFilePickerRow`、
+`lambda$makeFilePickerRow$10`，它们的 `setText` 参数都是 String（`buttonStatus` / `buttonDetail` /
+`Long.toString` / `stringGet` 的结果）。
+
+修法：`display.apply_status_text_hooks` 把这些方法里的每一个 `TextView.setText` 参数都套上
+`l10nsub`（2.26.5 上共 9 处），日志里多一行 `status: 9 hook`。
+
+**教训**：带按钮 / 开关的设置行，除了创建时的文本，还要看**操作之后重画文本的那条路径**；
+只钩创建方法，静态文本正确，刷新后却又回到英文。
+
 ---
 
 ## 六、发布流程里的坑

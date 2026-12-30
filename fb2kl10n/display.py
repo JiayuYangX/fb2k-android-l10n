@@ -426,6 +426,60 @@ def apply_argdict_hook(tree, class_file=None):
     return hits[0]
 
 
+STATUS_TEXT_METHODS = ('lambda$makeButtonRow$8', 'buttonAction', 'toggleItem',
+                       'makeFilePickerRow', 'lambda$makeFilePickerRow$10')
+
+
+def apply_status_text_hooks(tree, class_file, method_names):
+    """Wrap every TextView.setText argument of the given methods with l10nsub.
+
+    设置里的状态行画好之后还会被重画：点「清除」会再次调 buttonStatus() 并把结果
+    setText 回捕获的 TextView，这条路不经过 makeButtonRow，所以刷新后的
+    "Image cache: 0 files, 0 B" 只剩前缀是中文（那是 .so 里翻好的），
+    " files" 仍是英文。这些 lambda / 动作方法就是刷新路径。
+
+    这些 setText 的参数都是 Java String（buttonStatus / buttonDetail /
+    Long.toString / stringGet 的结果），可以直接过 l10nsub（其内部对 null 安全）。
+    """
+    package = _app_package(tree)
+    if package is None:
+        return 0
+    path = os.path.join(package, class_file)
+    if not os.path.exists(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    call_re = re.compile(
+        r'invoke-virtual \{(?P<view>p\d+|v\d+), (?P<arg>p\d+|v\d+)\}, '
+        r'Landroid/widget/TextView;->setText\(Ljava/lang/CharSequence;\)V')
+    total = 0
+    for name in method_names:
+        marker = 'fb2kl10n status %s' % name
+        if marker in text:
+            continue
+        m = re.search(r'\.method [^\n]* %s\([^\n]*\n(.*?)\n\.end method'
+                      % re.escape(name), text, re.S)
+        if not m:
+            continue
+        hits = [0]
+
+        def repl(mm):
+            hits[0] += 1
+            arg = mm.group('arg')
+            return ('# ' + marker + '\n'
+                    '    invoke-static {' + arg + '}, Lcom/foobar2000/foobar2000/'
+                    'PrefsLibraryNSI;->l10nsub(Ljava/lang/String;)Ljava/lang/String;\n\n'
+                    '    move-result-object ' + arg + '\n\n    ' + mm.group(0))
+
+        body = call_re.sub(repl, m.group(1))
+        if not hits[0]:
+            continue
+        text = text[:m.start(1)] + body + text[m.end(1):]
+        total += hits[0]
+    if total:
+        open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    return total
+
+
 def apply_method_text_hook(tree, class_file, method_name):
     """Wrap the `TextView.setText` arguments inside one method with both
     dictionaries (exact entries first, then the substring rules)."""

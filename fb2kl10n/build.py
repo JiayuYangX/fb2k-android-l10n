@@ -224,6 +224,9 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
                                        'makeButtonRow') if n_disp else 0
     n_bench = display.apply_settext_hook(tree, 'BenchmarkNSI.smali',
                                          'setRowText') if n_disp else 0
+    n_status = (display.apply_status_text_hooks(
+        tree, 'PrefsAdvanced.smali', display.STATUS_TEXT_METHODS)
+        if n_disp else 0)
     n_dlg = display.apply_dialog_hook(tree) if n_disp else 0
     n_val = display.apply_arg_hook(tree, 'PrefsAdvanced.smali', 'setTextVal',
                                    'p2') if n_disp else 0
@@ -286,6 +289,7 @@ def build(apk, lang='zh_CN', repo_root='.', out=None, keep_tree=False,
     print('subtitle:%d hook' % n_sub2)
     print('adv:     %d hook' % n_adv)
     print('bench:   %d hook' % n_bench)
+    print('status:  %d hook' % n_status)
     print('dialog:  %d hook' % n_dlg)
     print('rowval:  %d hook' % n_val)
     print('slider:  %d hook' % n_slider)
