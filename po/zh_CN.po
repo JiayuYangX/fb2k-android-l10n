@@ -1929,7 +1929,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Non-audio files"
-msgstr ""
+msgstr "非音频文件"
 
 #: elf:0x1e401e
 #. refs=1
@@ -4353,7 +4353,7 @@ msgstr "播放控件"
 #. refs=1
 msgctxt "elf"
 msgid "Archives"
-msgstr ""
+msgstr "压缩包"
 
 #: elf:0x1eb935
 #. refs=1
@@ -6909,7 +6909,7 @@ msgstr "无专辑封面"
 #. refs=1
 msgctxt "elf"
 msgid "Tracks"
-msgstr ""
+msgstr "音轨"
 
 #: elf:0x1f3735
 #. refs=1
@@ -14757,7 +14757,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Other files"
-msgstr ""
+msgstr "其他文件"
 
 #: elf:0x20d482
 #. refs=1
