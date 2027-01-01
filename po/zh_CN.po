@@ -1317,7 +1317,7 @@ msgstr ""
 #. refs=3
 msgctxt "elf"
 msgid "Utilities"
-msgstr "实用工具"
+msgstr "工具"
 
 #: elf:0x1e1b2f
 #. refs=1
@@ -5097,7 +5097,7 @@ msgstr "未找到输出模块"
 #. refs=2
 msgctxt "elf"
 msgid "Stop after current"
-msgstr "当前播完后停止"
+msgstr "当前音轨结束后停止"
 
 #: elf:0x1edb96
 #. refs=1
@@ -6897,7 +6897,7 @@ msgstr "在通知/锁屏显示专辑封面"
 #. refs=1
 msgctxt "elf"
 msgid "Monitor music folders for changes"
-msgstr "监视音乐文件夹的变动"
+msgstr "监视音乐文件夹变动"
 
 #: elf:0x1f3679
 #. refs=1
@@ -8073,7 +8073,7 @@ msgstr ""
 #. refs=1
 msgctxt "elf"
 msgid "Buffer length"
-msgstr "缓冲区长度"
+msgstr "缓冲长度"
 
 #: elf:0x1f74c7
 #. refs=1
@@ -12153,7 +12153,7 @@ msgstr "启用 UPnP 远程控制"
 #. refs=1
 msgctxt "elf"
 msgid "Preamp with ReplayGain"
-msgstr "有播放增益时的前置放大"
+msgstr "带播放增益时的前置放大"
 
 #: elf:0x204649
 #. refs=1
@@ -13227,7 +13227,7 @@ msgstr "媒体服务器: 发现 FTP"
 #. refs=1
 msgctxt "elf"
 msgid "Processing"
-msgstr "处理方式"
+msgstr "处理模式"
 
 #: elf:0x2080e7
 #. refs=2
@@ -23383,11 +23383,11 @@ msgstr "图像缓存: "
 
 msgctxt "elf"
 msgid "Stop after current\nON"
-msgstr "当前播完后停止\n开启"
+msgstr "当前音轨结束后停止\n开启"
 
 msgctxt "elf"
 msgid "Stop after current\nOFF"
-msgstr "当前播完后停止\n关闭"
+msgstr "当前音轨结束后停止\n关闭"
 
 msgctxt "layout"
 msgid "Next >>"
@@ -23416,3 +23416,7 @@ msgstr "浏览"
 msgctxt "elf"
 msgid "Bookmarked:\n"
 msgstr "已添加: \n"
+
+msgctxt "smali"
+msgid "Powered by <a href=\"https://www.radio-browser.info\">radio-browser</a>"
+msgstr "由 <a href=\"https://www.radio-browser.info\">radio-browser</a> 提供技术支持"
